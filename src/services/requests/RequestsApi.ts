@@ -8,6 +8,27 @@ import type {
   TimelineEvent,
 } from '@/types/requests';
 
+export type PreferredTimeline = 'ASAP' | 'WITHIN_1_MONTH' | 'ONE_TO_THREE_MONTHS' | 'FLEXIBLE';
+
+/** What a customer sends to start a request. The server assigns the professional; the customer never picks one. */
+export interface NewRequest {
+  requestType: 'FULL_HOME_PROJECT' | 'INDIVIDUAL_SERVICE';
+  /** Required for an individual service. For a full home it is optionally the room. */
+  categoryId?: number;
+  /** ISO instant, in the future. */
+  scheduledAt: string;
+  location?: string;
+  preferredTimeline?: PreferredTimeline;
+  budgetMin?: number;
+  budgetMax?: number;
+  preferredStyle?: string;
+  notes?: string;
+  /** Public image URLs, from POST /api/uploads or the design library. */
+  inspirationImageUrls?: string[];
+  /** A time-sensitive problem. Flags the request and moves it up the queue; it is not an emergency call-out. */
+  urgent?: boolean;
+}
+
 export interface ListParams {
   /** Repeatable server filter. Empty or omitted means every status. */
   status?: readonly BookingStatus[];
@@ -23,6 +44,7 @@ export interface ListParams {
  * means the network is unreachable); an answer the app cannot use is a `ContractError`.
  */
 export interface RequestsApi {
+  create(input: NewRequest): Promise<Booking>;
   list(params?: ListParams): Promise<Page<Booking>>;
   counts(): Promise<BookingCounts>;
   /** 404 when the request does not exist or is not yours: the server does not say which. */

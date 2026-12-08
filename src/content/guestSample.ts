@@ -38,4 +38,5 @@ export const sampleRequest: Booking = {
   quotationValidUntil: null,
   reviewed: false,
   cancellationReason: null,
+  urgent: false,
 };

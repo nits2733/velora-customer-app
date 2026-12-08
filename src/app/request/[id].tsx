@@ -9,6 +9,7 @@ import { ProgressSteps } from '@/components/requests/ProgressSteps';
 import { QuotationView } from '@/components/requests/QuotationView';
 import { ReviewPrompt } from '@/components/requests/ReviewPrompt';
 import { StatusPill } from '@/components/requests/StatusPill';
+import { Badge } from '@/components/ui/Badge';
 import { StatusTimeline } from '@/components/requests/StatusTimeline';
 import { SupportCard } from '@/components/requests/SupportCard';
 import { RequestsError } from '@/components/requests/states';
@@ -169,6 +170,7 @@ function RequestDetailContent() {
               </AppText>
               <View style={styles.pills}>
                 <StatusPill state={state.key} tone={state.tone} icon={state.icon} />
+                {data.urgent ? <Badge label="URGENT" tone="clay" /> : null}
                 {state.chip ? (
                   <View style={[styles.chip, { backgroundColor: tonePalette[state.chip.tone].bg }]}>
                     <AppText variant="captionStrong" color={tonePalette[state.chip.tone].fg} maxFontSizeMultiplier={1.5}>

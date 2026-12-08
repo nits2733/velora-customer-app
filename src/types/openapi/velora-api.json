@@ -2725,7 +2725,7 @@
             "format": "date-time"
           },
           "notes": {
-            "maxLength": 1000,
+            "maxLength": 4000,
             "minLength": 0,
             "type": "string"
           },
@@ -2767,6 +2767,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "urgent": {
+            "type": "boolean"
           }
         }
       },
@@ -2877,6 +2880,9 @@
           },
           "cancellationReason": {
             "type": "string"
+          },
+          "urgent": {
+            "type": "boolean"
           }
         }
       },
@@ -3501,6 +3507,8 @@
           "type": {
             "type": "string",
             "enum": [
+              "BOOKING_NEW_REQUEST",
+              "BOOKING_SUBMITTED",
               "BOOKING_ASSIGNED",
               "BOOKING_STATUS_CHANGED",
               "BOOKING_CANCELLED",

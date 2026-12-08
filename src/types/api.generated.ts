@@ -980,6 +980,7 @@ export interface components {
             preferredTimeline?: "ASAP" | "WITHIN_1_MONTH" | "ONE_TO_THREE_MONTHS" | "FLEXIBLE";
             location?: string;
             inspirationImageUrls?: string[];
+            urgent?: boolean;
         };
         BookingResponse: {
             /** Format: int64 */
@@ -1017,6 +1018,7 @@ export interface components {
             /** Format: date-time */
             quotationValidUntil?: string;
             cancellationReason?: string;
+            urgent?: boolean;
         };
         PortfolioItemSummaryResponse: {
             /** Format: int64 */
@@ -1224,7 +1226,7 @@ export interface components {
             /** Format: int64 */
             id?: number;
             /** @enum {string} */
-            type?: "BOOKING_ASSIGNED" | "BOOKING_STATUS_CHANGED" | "BOOKING_CANCELLED" | "QUOTATION_SENT" | "QUOTATION_ACCEPTED" | "QUOTATION_REJECTED";
+            type?: "BOOKING_NEW_REQUEST" | "BOOKING_SUBMITTED" | "BOOKING_ASSIGNED" | "BOOKING_STATUS_CHANGED" | "BOOKING_CANCELLED" | "QUOTATION_SENT" | "QUOTATION_ACCEPTED" | "QUOTATION_REJECTED";
             title?: string;
             body?: string;
             /** Format: int64 */

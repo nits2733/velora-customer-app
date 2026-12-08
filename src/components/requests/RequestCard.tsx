@@ -12,6 +12,7 @@ import { presentRequest } from '@/utils/requestState';
 import { ProfessionalInline } from './ProfessionalLine';
 import { ProgressSteps, progressLabel } from './ProgressSteps';
 import { RequestMenu, type MenuItem } from './RequestMenu';
+import { Badge } from '@/components/ui/Badge';
 import { StatusPill } from './StatusPill';
 
 export type CardIntent = 'quotation' | 'review' | 'cancel';
@@ -93,6 +94,7 @@ export const RequestCard = memo(function RequestCard({ booking, onOpen, onSuppor
 
         <View style={styles.status}>
           <StatusPill state={state.key} tone={state.tone} icon={state.icon} />
+          {booking.urgent ? <Badge label="URGENT" tone="clay" /> : null}
           {state.chip ? (
             <AppText variant="captionStrong" color={colors.inkSoft}>
               {strings.requests.chip[state.chip.key]}

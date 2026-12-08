@@ -70,6 +70,40 @@ function conflict(message: string): never {
 }
 
 export const mockRequestsApi: RequestsApi = {
+  async create(input) {
+    await gate();
+    if (input.requestType === 'INDIVIDUAL_SERVICE' && input.categoryId === undefined) {
+      throw new ApiError('Individual service requests must specify a category', 400);
+    }
+    if (new Date(input.scheduledAt).getTime() <= Date.now()) throw new ApiError('scheduledAt must be a future date', 400);
+    const id = Math.max(0, ...records.map((r) => r.booking.id ?? 0)) + 1;
+    const now = new Date().toISOString();
+    const record: MockRecord = {
+      booking: {
+        id,
+        requestType: input.requestType,
+        status: 'PENDING_ASSIGNMENT',
+        customerName: 'You',
+        preferredStyle: input.preferredStyle,
+        budgetMin: input.budgetMin,
+        budgetMax: input.budgetMax,
+        location: input.location,
+        scheduledAt: input.scheduledAt,
+        notes: input.notes,
+        inspirationImageUrls: [],
+        createdAt: now,
+        updatedAt: now,
+        reviewed: false,
+        urgent: input.urgent ?? false,
+      } as MockRecord['booking'],
+      quotation: null,
+      timeline: [],
+    };
+    event(record, 'SUBMITTED', 'PENDING_ASSIGNMENT');
+    records = [record, ...records];
+    return parseBooking(record.booking);
+  },
+
   async list({ status, actionNeeded, page = 0, size = 20 }: ListParams = {}) {
     await gate();
     const wanted: readonly string[] = status?.length ? status : BOOKING_STATUSES;

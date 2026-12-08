@@ -31,6 +31,8 @@ export interface NotificationItem {
 }
 
 const notificationTypes: Record<NotificationType, true> = {
+  BOOKING_SUBMITTED: true,
+  BOOKING_NEW_REQUEST: true,
   BOOKING_ASSIGNED: true,
   BOOKING_STATUS_CHANGED: true,
   BOOKING_CANCELLED: true,

@@ -1,181 +1,151 @@
-import { Feather } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
-import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { InspirationGallery, designsFor } from '@/components/serviceDetail/InspirationGallery';
+import { ServiceConfigurator } from '@/components/serviceDetail/ServiceConfigurator';
+import { ServiceDesignGallery } from '@/components/serviceDetail/ServiceDesignGallery';
+import { ServiceHeroGallery } from '@/components/serviceDetail/ServiceHeroGallery';
+import { PricingGuidance, ProjectTimeline, RelatedServices, SafetyNotice, SectionBlock, WhatsIncluded } from '@/components/serviceDetail/ServiceSections';
+import { STICKY_CTA_HEIGHT, StickyServiceCTA } from '@/components/serviceDetail/StickyServiceCTA';
+import { FAQAccordion } from '@/components/services/FAQAccordion';
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { ErrorState } from '@/components/ui/ErrorState';
-import { Pressable } from '@/components/ui/Pressable';
-import { RemoteImage } from '@/components/ui/RemoteImage';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { IMG } from '@/content/home';
-import { FULL_HOME_ID, defaultServiceIcon, fullHome, serviceMeta, steps, type IconName } from '@/content/services';
+import { resolveConfig, routeIdFor } from '@/content/serviceDetails';
+import { priorityIds, selectedItems, selectedRooms } from '@/utils/projectBrief';
 import { useAsync } from '@/hooks/useAsync';
 import { categoryService } from '@/services/categoryService';
-import { colors, radius, screenGutter } from '@/theme';
-
-const HERO_H = 260;
-
-interface Detail {
-  name: string;
-  description: string;
-  icon: IconName;
-  /** Bulleted scope; only facts the API provides. */
-  scopeTitle: string;
-  scope: string[];
-}
+import { briefStore, hasProgress, useBrief } from '@/state/briefStore';
+import { colors, screenGutter } from '@/theme';
 
 /**
- * Shared detail template for every service. Content comes from the categories API; there is no
- * per-service detail endpoint. BACKEND GAP: booking (POST /api/bookings) needs a signed-in
- * CUSTOMER and this app has no auth or request screens yet, so the next step is not wired.
+ * One page for every service, driven by `content/serviceDetails`. The configurator here writes to the same draft the
+ * request form reads, so nothing is asked twice. Pricing is guidance only: Velora's quotation is the only price.
  */
 export default function ServiceDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
   const categories = useAsync(categoryService.list);
 
-  const detail = useMemo<Detail | null>(() => {
-    const list = categories.data ?? [];
-    if (id === FULL_HOME_ID) {
-      return {
-        name: fullHome.name,
-        description: fullHome.tagline,
-        icon: 'home',
-        scopeTitle: 'Spaces covered',
-        scope: list.filter((c) => c.serviceGroup === 'HOME_PROJECT').map((c) => c.name),
-      };
-    }
-    const c = list.find((x) => String(x.id) === id && x.serviceGroup === 'INDIVIDUAL_SERVICE');
-    if (!c) return null;
-    const meta = serviceMeta[c.name.toLowerCase()];
-    return {
-      name: c.name,
-      description: c.description ?? '',
-      icon: meta?.icon ?? defaultServiceIcon,
-      scopeTitle: 'Category',
-      scope: [meta?.group ?? c.name],
-    };
-  }, [categories.data, id]);
+  const list = useMemo(() => categories.data ?? [], [categories.data]);
+  const config = useMemo(() => resolveConfig(id, list), [id, list]);
+  const brief = useBrief(config?.key ?? id ?? '');
+  const designs = useMemo(
+    () => (config ? designsFor(config.inspiration, selectedRooms(config, brief.answers).map((r) => r.label)) : []),
+    [config, brief.answers],
+  );
 
-  const loading = categories.loading && !categories.data;
+  const loading = categories.loading && !categories.data && id !== 'full-home';
+  const failed = categories.error && !categories.data && id !== 'full-home';
+
+  if (loading) {
+    return (
+      <View style={styles.root}>
+        <Skeleton height={340} />
+        <View style={styles.pad}>
+          <Skeleton height={28} width="60%" />
+          <Skeleton height={80} />
+        </View>
+      </View>
+    );
+  }
+
+  if (failed || !config) {
+    return (
+      <View style={[styles.root, styles.pad, { paddingTop: insets.top + 24 }]}>
+        {failed ? (
+          <ErrorState error={categories.error!} onRetry={categories.reload} />
+        ) : (
+          <>
+            <AppText variant="h2">Service not found</AppText>
+            <AppText variant="body" color={colors.inkSoft}>
+              This service is no longer available.
+            </AppText>
+            <Button label="Back to Services" onPress={() => router.replace('/services')} />
+          </>
+        )}
+      </View>
+    );
+  }
+
+  const start = () => router.push({ pathname: '/request/new', params: { service: id } });
+  const explore = () =>
+    router.push(config.inspiration.rooms.length === 1 ? { pathname: '/explore', params: { room: config.inspiration.rooms[0] } } : '/explore');
 
   return (
     <View style={styles.root}>
-      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 32 }} showsVerticalScrollIndicator={false}>
-        <View style={styles.hero}>
-          <RemoteImage src={id === FULL_HOME_ID ? IMG.livingWarm : IMG.livingModern} width={width} height={HERO_H} style={StyleSheet.absoluteFill} />
-          <LinearGradient colors={['rgba(8,24,16,0.4)', 'transparent']} style={styles.topFade} />
-          <Pressable
-            style={[styles.back, { top: insets.top + 8 }]}
-            onPress={() => router.back()}
-            accessibilityRole="button"
-            accessibilityLabel="Back"
-          >
-            <Feather name="arrow-left" size={20} color={colors.ink} />
-          </Pressable>
+      <ScrollView contentContainerStyle={{ paddingBottom: STICKY_CTA_HEIGHT + insets.bottom + 24 }} showsVerticalScrollIndicator={false}>
+        <ServiceHeroGallery images={config.heroImages} title={config.name} category={config.category} tagline={config.tagline} />
+
+        <View style={styles.pad}>
+          <AppText variant="body" color={colors.inkSoft}>
+            {config.overview}
+          </AppText>
         </View>
 
-        <View style={styles.body}>
-          {loading ? (
-            <>
-              <Skeleton height={32} width="70%" />
-              <Skeleton height={64} />
-            </>
-          ) : categories.error && !categories.data ? (
-            <ErrorState error={categories.error} onRetry={categories.reload} />
-          ) : !detail ? (
-            <>
-              <AppText variant="h2">Service not found</AppText>
-              <AppText variant="body" color={colors.inkSoft}>
-                This service is no longer available.
+        <WhatsIncluded config={config} />
+        {config.safetyNotice ? <SafetyNotice text={config.safetyNotice} /> : null}
+
+        <SectionBlock eyebrow="Your requirements" title="Tell us what you need">
+          <View style={styles.pad}>
+            <AppText variant="caption" color={colors.inkSoft}>
+              Your choices are saved and carried into your request, so you will not need to enter them again.
+            </AppText>
+            <ServiceConfigurator config={config} answers={brief.answers} roomWork={brief.roomWork} brief={brief} onAnswer={(q, v) => briefStore.answer(config.key, q, v)} />
+          </View>
+        </SectionBlock>
+
+        {config.showDesignsWhen && !config.showDesignsWhen(brief.answers) ? null : config.inspiration.designs?.length ? (
+          <SectionBlock eyebrow="Design inspiration" title={config.inspirationTitle ?? 'Ideas for this service'}>
+            <ServiceDesignGallery
+              designs={config.inspiration.designs}
+              categories={config.inspiration.categories ?? []}
+              priorityItems={[...selectedItems(config, brief.answers).map((i) => i.id), ...priorityIds(config, brief.answers)]}
+              selected={brief.designs}
+              onToggle={(d) => briefStore.toggleDesign(config.key, d)}
+            />
+            {brief.designs.length ? (
+              <AppText variant="caption" color={colors.forestDeep} style={styles.pad}>
+                {brief.designs.length} design{brief.designs.length === 1 ? '' : 's'} will be attached to your request.
               </AppText>
-              <Button label="Back to Services" onPress={() => router.back()} style={styles.gap} />
-            </>
-          ) : (
-            <>
-              <View style={styles.icon}>
-                <Feather name={detail.icon} size={22} color={colors.forest} />
-              </View>
-              <AppText variant="h1" accessibilityRole="header">
-                {detail.name}
+            ) : null}
+          </SectionBlock>
+        ) : designs.length ? (
+          <SectionBlock eyebrow="Design inspiration" title="Ideas for this service">
+            <InspirationGallery designs={designs} selected={brief.designs} onToggle={(d) => briefStore.toggleDesign(config.key, d)} />
+            {brief.designs.length ? (
+              <AppText variant="caption" color={colors.forestDeep} style={styles.pad}>
+                {brief.designs.length} design{brief.designs.length === 1 ? '' : 's'} will be attached to your request.
               </AppText>
-              {detail.description ? (
-                <AppText variant="body" color={colors.inkSoft}>
-                  {detail.description}
-                </AppText>
-              ) : null}
+            ) : null}
+          </SectionBlock>
+        ) : null}
 
-              {detail.scope.length ? (
-                <View style={styles.block}>
-                  <AppText variant="eyebrow" color={colors.clay}>
-                    {detail.scopeTitle}
-                  </AppText>
-                  <View style={styles.tags}>
-                    {detail.scope.map((t) => (
-                      <View key={t} style={styles.tag}>
-                        <AppText variant="captionStrong" color={colors.forestDeep}>
-                          {t}
-                        </AppText>
-                      </View>
-                    ))}
-                  </View>
-                </View>
-              ) : null}
+        <PricingGuidance config={config} />
+        <ProjectTimeline config={config} />
 
-              <View style={styles.block}>
-                <AppText variant="eyebrow" color={colors.clay}>
-                  How it works
-                </AppText>
-                {steps.map((st) => (
-                  <View key={st.n} style={styles.step}>
-                    <View style={styles.stepNum}>
-                      <AppText variant="captionStrong" color={colors.white}>
-                        {st.n}
-                      </AppText>
-                    </View>
-                    <View style={styles.stepCopy}>
-                      <AppText variant="bodyStrong">{st.title}</AppText>
-                      <AppText variant="caption" color={colors.inkSoft}>
-                        {st.body}
-                      </AppText>
-                    </View>
-                  </View>
-                ))}
-              </View>
+        {config.faqs.length ? (
+          <SectionBlock title="Questions people ask">
+            <FAQAccordion items={config.faqs} />
+          </SectionBlock>
+        ) : null}
 
-              <View style={styles.note}>
-                <Feather name="info" size={16} color={colors.forest} />
-                <AppText variant="caption" color={colors.inkSoft} style={styles.noteText}>
-                  Online requests are not available in the app yet. Pricing is shared in the quotation after a professional is assigned.
-                </AppText>
-              </View>
-              <Button label="Browse Design Ideas" onPress={() => router.push('/explore')} />
-            </>
-          )}
-        </View>
+        <RelatedServices config={config} resolveRoute={(key) => routeIdFor(key, list)} />
       </ScrollView>
+
+      <StickyServiceCTA
+        primaryLabel={hasProgress(brief) ? 'Continue your request' : 'Plan your project'}
+        onPrimary={start}
+        secondaryLabel="Explore designs"
+        onSecondary={explore}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
-  hero: { height: HERO_H, backgroundColor: colors.surfaceMuted },
-  topFade: { ...StyleSheet.absoluteFill, height: 120 },
-  back: { position: 'absolute', left: screenGutter, width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.92)', alignItems: 'center', justifyContent: 'center' },
-  body: { padding: screenGutter, paddingTop: 20, gap: 12 },
-  icon: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: colors.forestSoft, alignItems: 'center', justifyContent: 'center' },
-  block: { gap: 10, marginTop: 8 },
-  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  tag: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.sm, backgroundColor: colors.forestSoft },
-  step: { flexDirection: 'row', gap: 14, alignItems: 'flex-start' },
-  stepNum: { width: 28, height: 28, borderRadius: 14, backgroundColor: colors.forest, alignItems: 'center', justifyContent: 'center' },
-  stepCopy: { flex: 1, gap: 2 },
-  note: { flexDirection: 'row', gap: 10, padding: 14, borderRadius: radius.md, backgroundColor: colors.surfaceMuted, marginTop: 8 },
-  noteText: { flex: 1 },
-  gap: { marginTop: 12 },
+  pad: { padding: screenGutter, gap: 12 },
 });

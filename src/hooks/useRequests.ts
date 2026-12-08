@@ -1,6 +1,6 @@
 import { onlineManager, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSyncExternalStore } from 'react';
-import { requestsApi } from '@/services/requests';
+import { requestsApi, type NewRequest } from '@/services/requests';
 import { ApiError } from '@/services/apiClient';
 import { ACTIVE_STATUSES, PAST_STATUSES, type RequestTab } from '@/utils/requestState';
 import { strings } from '@/content/strings';
@@ -95,4 +95,13 @@ export function useRequestActions(id: number) {
       ...options,
     }),
   };
+}
+
+/** Starts a request. Every list and count is stale afterwards, so they all refetch. */
+export function useCreateRequest() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (input: NewRequest) => requestsApi.create(input),
+    onSuccess: () => client.invalidateQueries({ queryKey: requestKeys.all }),
+  });
 }

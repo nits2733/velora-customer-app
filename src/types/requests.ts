@@ -81,6 +81,8 @@ export interface Booking {
   reviewed: boolean;
   /** Only present for the customer and admins. */
   cancellationReason: string | null;
+  /** The customer flagged this as time-sensitive. It orders the admin queue; it promises no response time. */
+  urgent: boolean;
 }
 
 export interface QuotationLineItem {
@@ -187,6 +189,7 @@ export function parseBooking(dto: Schemas['BookingResponse']): Booking {
     quotationValidUntil: quotationStatus ? orNull(dto.quotationValidUntil) : null,
     reviewed: dto.reviewed ?? false,
     cancellationReason: orNull(dto.cancellationReason),
+    urgent: dto.urgent ?? false,
   };
 }
 

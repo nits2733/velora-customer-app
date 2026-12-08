@@ -20,6 +20,12 @@ const reasonBody = (reason?: string) => {
 };
 
 export const httpRequestsApi: RequestsApi = {
+  async create(input) {
+    return parseBooking(
+      await request<Schemas['BookingResponse']>('/api/bookings', { method: 'POST', body: input satisfies Schemas['BookingRequest'] }),
+    );
+  },
+
   async list({ status, actionNeeded, page = 0, size = 20 } = {}) {
     const dto = await request<Schemas['PageResponseBookingResponse']>('/api/bookings', {
       query: { status, actionNeeded: actionNeeded ? true : undefined, page, size },
