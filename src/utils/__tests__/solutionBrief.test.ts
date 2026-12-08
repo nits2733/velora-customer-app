@@ -96,10 +96,10 @@ describe('Small Home, Smarter Living', () => {
     expect(small.benefits).toHaveLength(4);
     expect(small.problem.title).toBe('Is your home running out of space?');
     expect(small.problem.situations.map((s) => s.title)).toEqual([
-      'Not enough room to move around',
-      'Things are always lying around',
-      'One room has too many responsibilities',
-      'Unused corners and spaces',
+      'Cramped layouts',
+      'Everyday clutter',
+      'Multiple purposes',
+      'Unused spaces',
     ]);
     for (const s of small.problem.situations) expect(s.body.length).toBeGreaterThan(20);
     expect(small.ideasTitle).toBe('Smart ideas that make more room');

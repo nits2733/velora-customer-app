@@ -44,6 +44,8 @@ export interface RoomLook {
   looks: string[];
   /** Who this room suits, in a sentence. */
   suits: string;
+  /** A photo of this room in the style, shown when the room gallery has no design in it. */
+  image?: string;
 }
 
 export interface Intensity {

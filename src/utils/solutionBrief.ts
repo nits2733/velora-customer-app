@@ -16,7 +16,9 @@ export function designMatches(design: RoomDesign, match: DesignMatch): boolean {
 
 /** Real designs from one room's gallery that suit the solution, at most `limit`. Empty when the room has none. */
 export function designsForRoom(solution: Solution, room: string, limit = 3): RoomDesign[] {
-  return (roomConfigFor(room)?.designs ?? []).filter((d) => designMatches(d, solution.match)).slice(0, limit);
+  const matched = (roomConfigFor(room)?.designs ?? []).filter((d) => designMatches(d, solution.match));
+  // Photographed designs first, so the gallery is never led by a colour-swatch card.
+  return [...matched.filter((d) => d.image), ...matched.filter((d) => !d.image)].slice(0, limit);
 }
 
 /** The first sentence of a design's description, which says what the design is. */

@@ -1,4 +1,5 @@
 import { IMG } from '@/content/home';
+import { CLOUD_IMG } from '@/content/images';
 import type { Solution } from './types';
 
 const faq = (id: string, question: string, answer: string) => ({ id, question, answer });
@@ -16,6 +17,14 @@ export const smallHome: Solution = {
   headline: 'A little more room for everything that matters.',
   description:
     'Make your home feel more spacious without needing more square footage. Discover clever furniture, hidden storage and practical layouts that help you make better use of every corner.',
+  heroTitle: 'Small Home. Smarter Living. More Room to Breathe.',
+  heroDescription:
+    'Make every square foot count with clever storage, multifunctional furniture and thoughtfully planned layouts designed around the way you live.',
+  heroImage: CLOUD_IMG.popularFullhomeLivingDiningZoned,
+  closing: {
+    title: 'Make more room for the life you love.',
+    body: "Your home doesn't need more space. It needs a smarter plan. Tell Velora what you want to improve.",
+  },
   icon: 'maximize-2',
   tint: '#DCE9DA',
   // The photo that already sat in this slot on Home. It is a kitchen and dining area; the other solutions show no photo.
@@ -30,10 +39,10 @@ export const smallHome: Solution = {
     title: 'Is your home running out of space?',
     body: 'A small home does not necessarily need more furniture or bigger rooms. Sometimes it needs a better arrangement. When furniture takes up too much floor space, storage is poorly planned and one room has to serve several purposes, everyday living becomes difficult.',
     situations: [
-      { title: 'Not enough room to move around', body: 'Large furniture, poorly arranged layouts and unnecessary pieces make rooms feel cramped.' },
-      { title: 'Things are always lying around', body: 'Without dedicated storage, everyday belongings end up on tables, countertops and other surfaces.' },
-      { title: 'One room has too many responsibilities', body: 'Your bedroom needs to accommodate sleeping and working, or your living room has to double as a dining and study area.' },
-      { title: 'Unused corners and spaces', body: 'Corners, wall areas and awkward spaces remain unused even though your home needs more storage.' },
+      { title: 'Cramped layouts', image: CLOUD_IMG.popularScBedroomKidsLoft, body: 'Furniture leaves little room to move.', icon: 'minimize-2' },
+      { title: 'Everyday clutter', image: CLOUD_IMG.popularCarpentryWardrobeStorage, body: 'Not enough organised storage.', icon: 'archive' },
+      { title: 'Multiple purposes', image: CLOUD_IMG.popularFullhomeStudyWoodPanelNook, body: 'One room needs to do everything.', icon: 'layers' },
+      { title: 'Unused spaces', image: CLOUD_IMG.popularFullhomeTerracottaCorner, body: 'Valuable corners go to waste.', icon: 'crop' },
     ],
   },
   ideasTitle: 'Smart ideas that make more room',
@@ -41,6 +50,8 @@ export const smallHome: Solution = {
   ideas: [
     {
       id: 'space-saving',
+      image: CLOUD_IMG.popularScLivingCompactWallUnit,
+      short: 'Furniture that leaves more usable floor space.',
       title: 'Space-saving furniture',
       body: 'Choose furniture designed around the available space. Slim cabinets, wall-mounted units and appropriately sized furniture can leave more room to move.',
       icon: 'minimize-2',
@@ -48,6 +59,8 @@ export const smallHome: Solution = {
     },
     {
       id: 'multifunction',
+      image: CLOUD_IMG.popularAiCarpHydraulicBed,
+      short: 'One piece, multiple everyday uses.',
       title: 'Foldable and multifunctional furniture',
       body: 'Make one piece of furniture serve several purposes. Think fold-down desks, extendable dining tables, sofa beds and beds with built-in storage.',
       icon: 'copy',
@@ -55,6 +68,8 @@ export const smallHome: Solution = {
     },
     {
       id: 'built-in',
+      image: CLOUD_IMG.popularWmBedroomWardrobeWall,
+      short: 'Make use of walls, alcoves and corners.',
       title: 'Built-in storage',
       body: 'Use wall space, alcoves and unused corners for fitted wardrobes, overhead cabinets and concealed storage.',
       icon: 'archive',
@@ -62,6 +77,8 @@ export const smallHome: Solution = {
     },
     {
       id: 'compact-kitchen',
+      image: CLOUD_IMG.popularKitchenCompactL,
+      short: 'Better organisation without wasting space.',
       title: 'Compact kitchen solutions',
       body: 'Make a smaller kitchen more functional with tall cabinets, organised drawers, corner storage and thoughtfully planned countertops.',
       icon: 'grid',
@@ -69,6 +86,8 @@ export const smallHome: Solution = {
     },
     {
       id: 'workspace',
+      image: CLOUD_IMG.popularScOfficeStudentBright,
+      short: 'Create a workspace without another room.',
       title: 'Integrated workspaces',
       body: 'Create a dedicated work or study area within a bedroom or living room using a compact desk, shelves and organised storage.',
       icon: 'briefcase',
@@ -76,6 +95,8 @@ export const smallHome: Solution = {
     },
     {
       id: 'layout',
+      image: CLOUD_IMG.popularScDiningBenchNook,
+      short: 'Improve movement and define functional zones.',
       title: 'Smarter room layouts',
       body: 'Rearrange furniture and storage to improve movement, make better use of the space and give every area a clear purpose.',
       icon: 'layout',

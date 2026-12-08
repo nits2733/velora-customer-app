@@ -9,6 +9,7 @@
  */
 import type { Feather } from '@expo/vector-icons';
 import { IMG } from './home';
+import { CLOUD_IMG } from './images';
 
 export type IconName = keyof typeof Feather.glyphMap;
 
@@ -30,12 +31,12 @@ interface ServiceMeta {
 }
 
 export const serviceMeta: Record<string, ServiceMeta> = {
-  'modular kitchen': { icon: 'grid', group: 'Kitchens & Wardrobes', keywords: ['kitchen', 'cabinet', 'wardrobe', 'storage', 'modular'], image: IMG.kitchen, blurb: 'Storage-smart kitchens planned around how you cook.' },
-  painting: { icon: 'edit-3', group: 'Painting & Finishes', keywords: ['paint', 'wall', 'limewash', 'texture', 'finish', 'interior', 'exterior'], image: IMG.livingModern, blurb: 'Fresh walls and clean finishes in colours that suit your light.' },
-  'false ceiling': { icon: 'layers', group: 'Painting & Finishes', keywords: ['ceiling', 'lighting', 'cove', 'gypsum', 'finish'], image: IMG.lounge, blurb: 'Layered ceilings with concealed lighting for a finished look.' },
-  carpentry: { icon: 'tool', group: 'Furniture & Joinery', keywords: ['furniture', 'wood', 'woodwork', 'joinery', 'custom', 'bespoke', 'storage'], image: IMG.bedroom, blurb: 'Made-to-measure wood furniture and storage for your rooms.' },
-  plumbing: { icon: 'droplet', group: 'Bathrooms & Essential Works', keywords: ['bathroom', 'pipe', 'fitting', 'fixture', 'water', 'leak'], image: IMG.bathroom, blurb: 'Leak-free fittings and fixtures for kitchens and bathrooms.' },
-  electrical: { icon: 'zap', group: 'Bathrooms & Essential Works', keywords: ['wiring', 'lighting', 'switch', 'fan', 'power', 'electric'], image: IMG.lounge2, blurb: 'Safe, tidy wiring, switches and lighting.' },
+  'modular kitchen': { icon: 'grid', group: 'Kitchens & Wardrobes', keywords: ['kitchen', 'cabinet', 'wardrobe', 'storage', 'modular'], image: CLOUD_IMG.popularKitchenLHandleless, blurb: 'Storage-smart kitchens planned around how you cook.' },
+  painting: { icon: 'edit-3', group: 'Painting & Finishes', keywords: ['paint', 'wall', 'limewash', 'texture', 'finish', 'interior', 'exterior'], image: CLOUD_IMG.popularPaintingLimewash, blurb: 'Fresh walls and clean finishes in colours that suit your light.' },
+  'false ceiling': { icon: 'layers', group: 'Painting & Finishes', keywords: ['ceiling', 'lighting', 'cove', 'gypsum', 'finish'], image: CLOUD_IMG.popularCeilingLayeredStepped, blurb: 'Layered ceilings with concealed lighting for a finished look.' },
+  carpentry: { icon: 'tool', group: 'Furniture & Joinery', keywords: ['furniture', 'wood', 'woodwork', 'joinery', 'custom', 'bespoke', 'storage'], image: CLOUD_IMG.popularCarpentryWardrobeStorage, blurb: 'Made-to-measure wood furniture and storage for your rooms.' },
+  plumbing: { icon: 'droplet', group: 'Bathrooms & Essential Works', keywords: ['bathroom', 'pipe', 'fitting', 'fixture', 'water', 'leak'], image: CLOUD_IMG.servicesPlumbing1, blurb: 'Leak-free fittings and fixtures for kitchens and bathrooms.' },
+  electrical: { icon: 'zap', group: 'Bathrooms & Essential Works', keywords: ['wiring', 'lighting', 'switch', 'fan', 'power', 'electric'], image: CLOUD_IMG.servicesElectrical1, blurb: 'Safe, tidy wiring, switches and lighting.' },
 };
 
 export const defaultServiceIcon: IconName = 'tool';
@@ -65,8 +66,8 @@ export interface HeroPromo {
 /** Hero carousel. No price or timeline badges: the backend exposes neither. Promos whose target is not in the live catalogue are dropped. */
 export const heroPromos: HeroPromo[] = [
   { id: FULL_HOME_ID, eyebrow: 'Featured service', title: fullHome.name, promise: fullHome.tagline, cta: 'Explore Renovation', image: IMG.livingWarm, target: { kind: 'home' } },
-  { id: 'kitchen', eyebrow: 'Kitchens & Wardrobes', title: 'Kitchen Makeover', promise: 'A storage-smart kitchen planned around how you cook.', cta: 'Explore Kitchens', image: IMG.kitchen, target: { kind: 'service', name: 'modular kitchen' } },
-  { id: 'refresh', eyebrow: 'Painting & Finishes', title: 'Quick Refresh', promise: 'Repaint and add a false ceiling to freshen your rooms without a full renovation.', cta: 'See Finishes', image: IMG.bedroomSoft, target: { kind: 'group', group: 'Painting & Finishes' } },
+  { id: 'kitchen', eyebrow: 'Kitchens & Wardrobes', title: 'Kitchen Makeover', promise: 'A storage-smart kitchen planned around how you cook.', cta: 'Explore Kitchens', image: CLOUD_IMG.popularKitchenIslandCountertop, target: { kind: 'service', name: 'modular kitchen' } },
+  { id: 'refresh', eyebrow: 'Painting & Finishes', title: 'Quick Refresh', promise: 'Repaint and add a false ceiling to freshen your rooms without a full renovation.', cta: 'See Finishes', image: CLOUD_IMG.popularPaintingRollerLadder, target: { kind: 'group', group: 'Painting & Finishes' } },
 ];
 
 /** Only claims the current request flow backs up. Add more here once the backend supports them. */

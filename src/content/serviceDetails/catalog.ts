@@ -5,8 +5,8 @@ import { CLOUD_IMG } from '@/content/images';
  * accepts or declines. BUSINESS REVIEW NEEDED: confirm each service's scope and exclusions before launch.
  *
  * No prices, ratings, project counts or completed-project claims live here. Carpentry, Electrical, Plumbing, False Ceiling and
- * Modular Kitchen have their own photographs of that work (content/images.ts). Painting and Full Home still reuse the app's
- * general image library, so swap in service-specific photography by editing `heroImages` / `image`.
+ * Modular Kitchen and Painting have their own photographs of that work (content/images.ts); Full Home uses the room and trade photographs.
+ * Swap in photography by editing `heroImages` / `image`.
  */
 import { IMG } from '@/content/home';
 import { carpentryCategories, carpentryDesigns } from './carpentryDesigns';
@@ -79,12 +79,12 @@ const fullHome: ServiceConfig = {
   tagline: 'One brief, one managed project. Velora coordinates the whole home.',
   overview:
     'Tell us which rooms you want to change and what each needs. Velora reviews your brief, assigns a suitable professional and shares one quotation covering the scope you chose.',
-  heroImages: [IMG.livingWarm, IMG.villa, IMG.living, IMG.bedroom],
+  heroImages: [CLOUD_IMG.popularCarpentryTvUnitWall, CLOUD_IMG.popularKitchenWhiteLayout, CLOUD_IMG.popularCeilingLayeredStepped, CLOUD_IMG.popularCarpentryWardrobeWalkin],
   included: [
-    { title: 'Room-by-room planning', body: 'Layout and design direction for each space you select.', image: IMG.livingWarm },
-    { title: 'Civil, flooring and painting', body: 'Structural changes, floor finishes and wall finishes as your brief requires.', image: IMG.livingModern },
-    { title: 'Electrical and plumbing', body: 'Rewiring, lighting, fittings and drainage that go with the new layout.', image: IMG.lounge2 },
-    { title: 'Carpentry, storage and kitchen', body: 'Wardrobes, units and modular kitchens made for your rooms.', image: IMG.kitchenDining },
+    { title: 'Room-by-room planning', body: 'Layout and design direction for each space you select.', image: CLOUD_IMG.popularCarpentryTvUnitWall },
+    { title: 'Civil, flooring and painting', body: 'Structural changes, floor finishes and wall finishes as your brief requires.', image: CLOUD_IMG.popularFlooringTiling },
+    { title: 'Electrical and plumbing', body: 'Rewiring, lighting, fittings and drainage that go with the new layout.', image: CLOUD_IMG.popularElecWiring },
+    { title: 'Carpentry, storage and kitchen', body: 'Wardrobes, units and modular kitchens made for your rooms.', image: CLOUD_IMG.popularKitchenLHandleless },
   ],
   addOns: ['Modular kitchen', 'False ceiling and lighting design', 'Custom furniture', 'Balcony and outdoor makeover'],
   customisation: ['Design style and palette', 'Materials and finishes', 'Phasing: all rooms together or in stages'],
@@ -223,10 +223,10 @@ const carpentry: ServiceConfig = {
     'From custom wardrobes and TV units to furniture, partitions and repairs, plan carpentry work that fits your space. Choose your furniture type, preferred materials and finishes. Velora assigns a suitable professional who measures your space and shares an itemised quotation.',
   heroImages: [CLOUD_IMG.servicesCarpentry1, CLOUD_IMG.servicesCarpentry2, CLOUD_IMG.servicesCarpentry3, CLOUD_IMG.servicesCarpentry4],
   included: [
-    { title: 'Wardrobes and storage', body: 'Sliding or hinged wardrobes, shelves, drawers and storage solutions designed around your space.', image: IMG.bedroom },
-    { title: 'TV units and wall units', body: 'Floating, wall-mounted and floor-standing units with integrated storage and space for cables and equipment.', image: IMG.lounge },
-    { title: 'Custom furniture', body: 'Beds, study tables, dining tables, desks, bookshelves and other furniture made to your requirements.', image: IMG.bedroomSoft },
-    { title: 'Doors, partitions and repairs', body: 'New doors, wooden partitions and modifications or repairs to existing furniture and woodwork.', image: IMG.livingModern },
+    { title: 'Wardrobes and storage', body: 'Sliding or hinged wardrobes, shelves, drawers and storage solutions designed around your space.', image: CLOUD_IMG.popularCarpentryWardrobeStorage },
+    { title: 'TV units and wall units', body: 'Floating, wall-mounted and floor-standing units with integrated storage and space for cables and equipment.', image: CLOUD_IMG.popularCarpentryTvUnitWoodPanel },
+    { title: 'Custom furniture', body: 'Beds, study tables, dining tables, desks, bookshelves and other furniture made to your requirements.', image: CLOUD_IMG.popularCarpentryStudyBookshelves },
+    { title: 'Doors, partitions and repairs', body: 'New doors, wooden partitions and modifications or repairs to existing furniture and woodwork.', image: CLOUD_IMG.popularCarpentrySlatPartition },
   ],
   addOns: ['Internal unit lighting', 'Soft-close hinges and drawer channels', 'Premium handles and hardware', 'Mirrors and integrated storage accessories', 'Polishing or repainting existing furniture'],
   customisation: ['Material and finish', 'Furniture dimensions and layout', 'Handles and hardware', 'Internal storage configuration', 'Design and colour preferences'],
@@ -369,9 +369,9 @@ const falseCeiling: ServiceConfig = {
     'Transform your rooms with ceiling designs that complement your interiors. Choose your preferred ceiling style, materials and lighting requirements. Velora assigns a suitable professional who assesses ceiling height, existing services and installation requirements before sharing an itemised quotation.',
   heroImages: [CLOUD_IMG.servicesFalseCeiling1, CLOUD_IMG.servicesFalseCeiling2, CLOUD_IMG.servicesFalseCeiling3],
   included: [
-    { title: 'Ceiling framing and boards', body: 'Ceiling framework, gypsum or POP boards, joints and surface finishing for a clean, level appearance, as specified in your quotation.', image: IMG.lounge },
-    { title: 'Layered and cove designs', body: 'Single-level, multi-level, recessed and stepped ceiling designs with provision for concealed lighting.', image: IMG.lounge2 },
-    { title: 'Lighting integration', body: 'Planning for spotlights, profile lights, cove lighting and other lighting arrangements within the ceiling design. This covers provisions and cut-outs in the ceiling, not the electrical work itself.', image: IMG.living },
+    { title: 'Ceiling framing and boards', body: 'Ceiling framework, gypsum or POP boards, joints and surface finishing for a clean, level appearance, as specified in your quotation.', image: CLOUD_IMG.popularCeilingDrywallBoards },
+    { title: 'Layered and cove designs', body: 'Single-level, multi-level, recessed and stepped ceiling designs with provision for concealed lighting.', image: CLOUD_IMG.popularCeilingLayeredStepped },
+    { title: 'Lighting integration', body: 'Planning for spotlights, profile lights, cove lighting and other lighting arrangements within the ceiling design. This covers provisions and cut-outs in the ceiling, not the electrical work itself.', image: CLOUD_IMG.popularCeilingCoveSlat },
   ],
   addOns: ['Cove and profile lighting', 'Supply and installation of light fittings', 'Painting of the finished ceiling', 'Decorative ceiling panels and wood accents', 'Existing ceiling dismantling and removal'],
   customisation: ['Ceiling material and design style', 'Number of levels and ceiling layout', 'Lighting layout and placement', 'Colour and surface finish'],
@@ -507,10 +507,10 @@ const electrical: ServiceConfig = {
     'From new wiring and switchboard installations to lighting, fans and electrical repairs, tell us what your home needs. Share the condition of your existing electrical installation and your preferred requirements. Velora assigns a suitable electrician who inspects the site before preparing an itemised quotation.',
   heroImages: [CLOUD_IMG.servicesElectrical1, CLOUD_IMG.servicesElectrical2, CLOUD_IMG.servicesElectrical3, CLOUD_IMG.servicesElectrical4],
   included: [
-    { title: 'Wiring and rewiring', body: 'New concealed wiring, additional electrical points or replacement of existing wiring, based on the condition of your installation.', image: IMG.lounge2 },
-    { title: 'Switchboards and electrical points', body: 'New switchboards, sockets, switches and additional electrical points positioned according to your requirements.', image: IMG.livingModern },
-    { title: 'Lighting and fans', body: 'Installation of lighting fixtures, ceiling fans and other electrical fittings as specified in the quotation.', image: IMG.lounge },
-    { title: 'Distribution board and electrical safety', body: 'Installation, replacement or modification of distribution boards, MCBs and other appropriate protective devices based on the electrical requirements.', image: IMG.living },
+    { title: 'Wiring and rewiring', body: 'New concealed wiring, additional electrical points or replacement of existing wiring, based on the condition of your installation.', image: CLOUD_IMG.popularElecWiring },
+    { title: 'Switchboards and electrical points', body: 'New switchboards, sockets, switches and additional electrical points positioned according to your requirements.', image: CLOUD_IMG.popularElecSockets },
+    { title: 'Lighting and fans', body: 'Installation of lighting fixtures, ceiling fans and other electrical fittings as specified in the quotation.', image: CLOUD_IMG.popularElecCeilingFan },
+    { title: 'Distribution board and electrical safety', body: 'Installation, replacement or modification of distribution boards, MCBs and other appropriate protective devices based on the electrical requirements.', image: CLOUD_IMG.popularElecDistributionBoard },
   ],
   addOns: ['Smart switches and home-automation wiring', 'Inverter and backup-power wiring', 'Earthing inspection and related work', 'Premium modular switches and plates', 'Additional appliance connections'],
   customisation: ['Number and position of electrical points', 'Switchboard layout and switch styles', 'Lighting and fan placement', 'Preferred switch and plate designs', 'Smart-home and automation requirements'],
@@ -716,9 +716,9 @@ const modularKitchen: ServiceConfig = {
     'Design a kitchen that fits your space, cooking habits and storage needs. Choose your preferred layout, materials, finishes and accessories. Velora assigns a suitable professional who measures your kitchen and plans the design around your requirements before sharing an itemised quotation.',
   heroImages: [CLOUD_IMG.servicesModularKitchen1, CLOUD_IMG.servicesModularKitchen2, CLOUD_IMG.servicesModularKitchen3],
   included: [
-    { title: 'Layout planning', body: 'A kitchen layout designed around your available space, appliances, storage requirements and cooking preferences.', image: IMG.kitchen },
-    { title: 'Cabinets and shutters', body: 'Base cabinets, wall cabinets and tall units with the cabinet construction and shutter finish you choose.', image: IMG.kitchenDining },
-    { title: 'Countertop and backsplash', body: 'Countertop material and backsplash finishes selected to complement your kitchen design.', image: IMG.living },
+    { title: 'Layout planning', body: 'A kitchen layout designed around your available space, appliances, storage requirements and cooking preferences.', image: CLOUD_IMG.popularKitchenWhiteLayout },
+    { title: 'Cabinets and shutters', body: 'Base cabinets, wall cabinets and tall units with the cabinet construction and shutter finish you choose.', image: CLOUD_IMG.popularKitchenLHandleless },
+    { title: 'Countertop and backsplash', body: 'Countertop material and backsplash finishes selected to complement your kitchen design.', image: CLOUD_IMG.popularKitchenIslandCountertop },
     { title: 'Hardware and storage', body: 'Drawers, hinges, handles, organisers and storage accessories based on your requirements.' },
   ],
   addOns: ['Chimney and hob provision', 'Pull-out storage and organisers', 'Under-cabinet lighting', 'Breakfast counter or island', 'Tall pantry and appliance units', 'Premium hardware upgrades', 'Waste segregation and under-sink organisers'],
@@ -1049,11 +1049,11 @@ const painting: ServiceConfig = {
   tagline: 'Colours and finishes that suit your style, on walls that are properly prepared.',
   overview:
     'Refresh your home with colours and finishes that suit your style. Tell us what surfaces need painting, their current condition and the colours you prefer. Velora assigns a suitable professional who inspects the surfaces, assesses preparation requirements and shares an itemised quotation.',
-  heroImages: [IMG.livingModern, IMG.bedroomSoft, IMG.living],
+  heroImages: [CLOUD_IMG.popularPaintingAccentRed, CLOUD_IMG.popularPaintingLimewash, CLOUD_IMG.popularPaintingRoller, CLOUD_IMG.popularPaintingExterior],
   included: [
-    { title: 'Surface preparation', body: 'Scraping, sanding, filling, putty and priming as required to prepare the surfaces for painting. What is needed depends on the actual condition of your walls.', image: IMG.livingModern },
-    { title: 'Interior and exterior painting', body: 'Painting of interior and exterior walls, ceilings and other selected surfaces using suitable paint products.', image: IMG.bedroomSoft },
-    { title: 'Accent and textured finishes', body: 'Feature walls, limewash, decorative textures and specialty finishes in your preferred colours and styles.', image: IMG.living },
+    { title: 'Surface preparation', body: 'Scraping, sanding, filling, putty and priming as required to prepare the surfaces for painting. What is needed depends on the actual condition of your walls.', image: CLOUD_IMG.popularPaintingSurfacePrep },
+    { title: 'Interior and exterior painting', body: 'Painting of interior and exterior walls, ceilings and other selected surfaces using suitable paint products.', image: CLOUD_IMG.popularPaintingRollerLadder },
+    { title: 'Accent and textured finishes', body: 'Feature walls, limewash, decorative textures and specialty finishes in your preferred colours and styles.', image: CLOUD_IMG.popularPaintingLimewash },
   ],
   addOns: ['Dampness assessment and suitable waterproofing treatment', 'Wood polish or enamel painting for doors and furniture', 'Texture or limewash feature walls', 'Decorative wall finishes', 'Exterior protective coatings', 'Ceiling painting'],
   customisation: ['Colours and shades', 'Paint quality and product preferences', 'Finish: matt, satin, gloss and other available finishes', 'Texture and decorative treatments', 'Accent walls and colour combinations', 'Different colours for individual rooms'],
@@ -1297,8 +1297,8 @@ const plumbing: ServiceConfig = {
     'From leaking pipes and blocked drains to bathroom fittings and new pipeline installations, tell us what needs fixing or installing. Describe the issue, select the affected area and share photographs if available. Velora assigns a suitable plumber who inspects the work before preparing an itemised quotation.',
   heroImages: [CLOUD_IMG.servicesPlumbing1, CLOUD_IMG.servicesPlumbing2, CLOUD_IMG.servicesPlumbing3],
   included: [
-    { title: 'Leak detection and repair', body: 'Inspection and repair of leaks in pipes, taps, joints and plumbing connections.', image: IMG.bathroom },
-    { title: 'Bathroom and kitchen plumbing', body: 'Installation, replacement and repair of bathroom and kitchen fixtures, concealed pipework and drainage connections.', image: IMG.kitchen },
+    { title: 'Leak detection and repair', body: 'Inspection and repair of leaks in pipes, taps, joints and plumbing connections.', image: CLOUD_IMG.popularPlumbLeakPipe },
+    { title: 'Bathroom and kitchen plumbing', body: 'Installation, replacement and repair of bathroom and kitchen fixtures, concealed pipework and drainage connections.', image: CLOUD_IMG.servicesPlumbing1 },
     { title: 'Pipeline installation', body: 'New water supply, drainage and other plumbing lines based on your requirements.' },
     { title: 'Sanitary fittings', body: 'Installation and replacement of taps, showers, washbasins, toilets, flush systems and other sanitary fittings.' },
   ],

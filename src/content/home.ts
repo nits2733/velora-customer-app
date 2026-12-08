@@ -35,6 +35,9 @@ export const offer = {
   countdownSeconds: 3 * 3600 + 32 * 60 + 31,
 };
 
+/** Where a Home card goes: a service page (`full-home` or a service name) or a room page by name. */
+export type HomeTarget = { kind: 'service'; key: string } | { kind: 'room'; name: string };
+
 export const heroSlides = [
   {
     id: 'spring',
@@ -42,6 +45,8 @@ export const heroSlides = [
     eyebrow: 'Spring refresh edit',
     title: 'Your dream living space, crafted in 21 days.',
     image: IMG.living,
+    cta: 'Explore Full Home',
+    go: { kind: 'service', key: 'full-home' } as HomeTarget,
   },
   {
     id: 'kitchen',
@@ -49,6 +54,8 @@ export const heroSlides = [
     eyebrow: 'Bestseller edit',
     title: 'Kitchens built around how you cook.',
     image: IMG.kitchen,
+    cta: 'Explore Kitchens',
+    go: { kind: 'service', key: 'modular kitchen' } as HomeTarget,
   },
   {
     id: 'bedroom',
@@ -56,6 +63,8 @@ export const heroSlides = [
     eyebrow: 'Quiet luxury edit',
     title: 'Bedrooms that feel like a retreat.',
     image: IMG.bedroom,
+    cta: 'Explore Bedrooms',
+    go: { kind: 'room', name: 'Bedroom' } as HomeTarget,
   },
 ];
 
@@ -87,17 +96,14 @@ export const defaultServiceIcon = 'tool';
 export const beforeAfter = {
   eyebrow: 'Before • After spotlight',
   title: '3BHK Jubilee Hills Transformation',
-  before: IMG.shell,
-  after: IMG.villa,
+  before: CLOUD_IMG.popularBeforeAfterLivingBefore,
+  after: CLOUD_IMG.popularBeforeAfterLivingAfter,
   turnaround: '28 Days',
   budget: '₹18.4 Lakhs',
 };
 
-export const featuredProjects = [
-  { id: 'p1', tag: 'Living & Balcony', title: 'The Serene Japandi Flat', price: '₹14.2 L', where: 'Kokapet Penthouse • 3 BHK', days: 24, image: IMG.living },
-  { id: 'p2', tag: 'Full Turnkey', title: 'Warm Minimalist Villa', price: '₹28.5 L', where: 'Jubilee Hills • 4 BHK', days: 35, image: IMG.livingWarm },
-  { id: 'p3', tag: 'Terrace Lounge', title: 'Biophilic Balcony Haven', price: '₹4.8 L', where: 'Gachibowli High-rise • Terrace Lounge', days: 12, image: IMG.lounge },
-];
+/** Fresh Inspiration: real designs from the room galleries, each opening its own design page. Ids must exist in `src/content/rooms`. */
+export const freshDesignIds = ['kitchen-marble-island', 'living-arc-lamp', 'bathroom-spa-travertine', 'outdoor-terrace-entertain'];
 
 export const howItWorks = [
   { n: 1, title: 'Discover', body: 'Explore curated room styles, materials, and real project estimates upfront.' },

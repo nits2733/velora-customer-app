@@ -63,6 +63,8 @@ export interface RoomApplication {
   /** What the finished room could look like. Empty when none has been written for this room. */
   looks: string[];
   suits?: string;
+  /** A photo of the room in this style, for rooms with no gallery design to show. */
+  image?: string;
   /** Up to three real designs from that room's gallery in this aesthetic, to show instead of a description alone. */
   designs: RoomDesign[];
 }
@@ -86,6 +88,7 @@ export function roomApplications(aesthetic: Aesthetic): RoomApplication[] {
       blurb: look?.suits ?? `${aesthetic.short} ideas for your ${room.toLowerCase()}.`,
       looks: look?.looks ?? [],
       suits: look?.suits,
+      image: look?.image,
       designs: (config?.designs ?? []).filter((d) => aesthetic.roomStyles.includes(d.style)).slice(0, 3),
     };
   });

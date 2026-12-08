@@ -10,6 +10,10 @@ export interface SolutionIdea {
   /** What it does and how it helps, in everyday words. */
   body: string;
   icon: IconName;
+  /** One short line for the card. The full `body` stays as the spoken description. */
+  short?: string;
+  /** A photo of the idea at work. Without one the card shows its icon. */
+  image?: string;
   /** Work ids from the full-home request (carpentry, painting, ceiling, electrical, kitchen, flooring...). Only the ones a room offers are added. */
   work: string[];
 }
@@ -18,6 +22,9 @@ export interface SolutionIdea {
 export interface Situation {
   title: string;
   body: string;
+  icon?: IconName;
+  /** Photograph shown on the card. */
+  image?: string;
 }
 
 /** How the solution shows up in one room. */
@@ -60,8 +67,16 @@ export interface Solution {
   tagline: string;
   /** A closing line for the hero, under the description. */
   headline?: string;
-  /** Hero text on the page and the featured card. */
+  /** Text on the featured card and as the page description when `heroDescription` is not set. */
   description: string;
+  /** The page headline, when it should read differently from the card title. */
+  heroTitle?: string;
+  /** A shorter introduction for the page hero. */
+  heroDescription?: string;
+  /** A wide lifestyle photo for the page hero. Falls back to `image`, then to the tint and icon. */
+  heroImage?: string;
+  /** The closing call to action at the bottom of the page. */
+  closing?: { title: string; body: string };
   icon: IconName;
   /** Soft background colour for the card and hero when there is no photo. */
   tint: string;

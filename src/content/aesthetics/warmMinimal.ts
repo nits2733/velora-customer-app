@@ -125,6 +125,7 @@ export const warmMinimal: Aesthetic = {
     'Balcony/Outdoor': room(
       ['Natural-looking decking.', 'Simple seating.', 'Subtle greenery.'],
       'A simple, relaxed outdoor corner.',
+      CLOUD_IMG.popularWmBalconySunlitPlants,
     ),
   },
   roomStyles: ['Warm Minimal'],

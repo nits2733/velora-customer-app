@@ -11,9 +11,9 @@ const urls = Object.values(CLOUD_IMG);
 const roomNames = ['Living Room', 'Bedroom', 'Kitchen', 'Dining Room', 'Office/Study', 'Bathroom', 'Balcony/Outdoor'];
 
 describe('hosted photographs', () => {
-  it('all live on Cloudinary under velora/app, so the app bundle carries no photo files', () => {
-    expect(urls).toHaveLength(29);
-    for (const url of urls) expect(url).toMatch(/^https:\/\/res\.cloudinary\.com\/pcxvleoa\/image\/upload\/v\d+\/velora\/app\/(aesthetics|rooms|services)\/[a-z0-9-]+\.jpg$/);
+  it('all live on Cloudinary under velora/app or velora/popular-services, so the app bundle carries no photo files', () => {
+    expect(urls).toHaveLength(189);
+    for (const url of urls) expect(url).toMatch(/^https:\/\/res\.cloudinary\.com\/pcxvleoa\/image\/upload\/v\d+\/velora\/(app\/(aesthetics|rooms|services)|popular-services)\/[a-z0-9-]+\.jpg$/);
     expect(new Set(urls).size).toBe(urls.length);
   });
 
@@ -88,7 +88,7 @@ describe('room design photos', () => {
     }
     expect(designs.find((d) => d.id === 'bathroom-luxury-marble')?.image).toBe(DESIGN_IMG['bathroom-luxury-marble']);
     expect(designs.find((d) => d.id === 'kitchen-handleless-run')?.image).toBe(DESIGN_IMG['kitchen-handleless-run']);
-    expect(designs.find((d) => d.id === 'bedroom-japandi-master')?.image).toBeUndefined();
+    expect(designs.find((d) => d.id === 'bedroom-japandi-master')?.image).toBe(CLOUD_IMG.popularFullhomeBedroomWoodLinen);
   });
 
   it('never uses one photo for two designs, or a design photo as a hero', () => {
@@ -107,7 +107,7 @@ describe('room design photos', () => {
     expect(ordered.slice(firstWithout).every((d) => !d.image)).toBe(true);
     expect(ordered.slice(0, firstWithout).map((d) => d.id)).toEqual(bathroom.filter((d) => d.image).map((d) => d.id));
     expect(ordered.slice(firstWithout).map((d) => d.id)).toEqual(bathroom.filter((d) => !d.image).map((d) => d.id));
-    expect(firstWithout).toBe(7);
+    expect(firstWithout).toBe(13);
   });
 
   it('does not attach the photos that were looked at and rejected', () => {

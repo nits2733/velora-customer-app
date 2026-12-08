@@ -27,6 +27,7 @@ import { SolutionsSection } from '@/components/solutions/SolutionsSection';
 import { colors } from '@/theme';
 
 const goExplore = () => router.push('/explore');
+const goFindStyle = () => router.push('/aesthetic/find');
 const goServices = () => router.push('/services');
 
 export default function HomeScreen() {
@@ -75,7 +76,7 @@ export default function HomeScreen() {
           </View>
 
           <Section>
-            <HeroCarousel />
+            <HeroCarousel categories={categories.data ?? undefined} />
           </Section>
 
           <Section stagger>
@@ -114,22 +115,22 @@ export default function HomeScreen() {
             <SectionHeader
               title="Trending Aesthetics"
               subtitle="Design styles for Indian homes"
-              actionLabel="All Styles"
-              onAction={goExplore}
+              actionLabel="Find My Style"
+              onAction={goFindStyle}
             />
             <StylesCarousel />
           </Section>
 
           <Section>
-            <SectionHeader title="Ideas for Every Home" subtitle="Curated by need, budget and lifestyle" />
+            <SectionHeader title="Ideas for Every Home" subtitle="Ideas shaped around your home and lifestyle" />
             <SolutionsSection />
           </Section>
 
           <Section>
             <SectionHeader
               title="Fresh Inspiration"
-              subtitle="Real Hyderabad homes, zero overruns"
-              actionLabel="All Projects"
+              subtitle="Designs to save and reuse in your own home"
+              actionLabel="More Designs"
               onAction={goExplore}
             />
             <FreshInspiration />

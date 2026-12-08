@@ -13,7 +13,7 @@ export const g = (id: string, label: string, kind: MaterialGroup['kind'], summar
 });
 export const p = (title: string, body: string, icon: Pillar['icon']): Pillar => ({ title, body, icon });
 export const n = (what: string, means: string, icon: Notice['icon']): Notice => ({ what, means, icon });
-export const room = (looks: string[], suits: string): RoomLook => ({ looks, suits });
+export const room = (looks: string[], suits: string, image?: string): RoomLook => (image ? { looks, suits, image } : { looks, suits });
 export const faq = (id: string, question: string, answer: string): FAQItem => ({ id, question, answer });
 
 /** The turnkey package, line by line. The wording is an example for review, not a verified list of deliverables. */

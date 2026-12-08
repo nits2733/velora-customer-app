@@ -1,6 +1,5 @@
 import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, {
   Extrapolation,
@@ -15,6 +14,8 @@ import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { RemoteImage } from '@/components/ui/RemoteImage';
 import { heroSlides, heroStats } from '@/content/home';
+import type { Category } from '@/types/api';
+import { openHomeTarget } from '@/utils/homeLinks';
 import { colors, radius, screenGutter, shadow } from '@/theme';
 
 const IMAGE_HEIGHT = 300;
@@ -22,7 +23,7 @@ const GAP = 12;
 
 type Slide = (typeof heroSlides)[number];
 
-export function HeroCarousel() {
+export function HeroCarousel({ categories }: { categories?: Category[] }) {
   const { width } = useWindowDimensions();
   const cardW = width - screenGutter * 2 - 28; // leave a peek of the next card
   const step = cardW + GAP;
@@ -44,7 +45,7 @@ export function HeroCarousel() {
         scrollEventThrottle={16}
         contentContainerStyle={styles.list}
         ItemSeparatorComponent={Separator}
-        renderItem={({ item, index }) => <SlideCard item={item} index={index} width={cardW} step={step} scrollX={scrollX} />}
+        renderItem={({ item, index }) => <SlideCard item={item} index={index} width={cardW} step={step} scrollX={scrollX} categories={categories} />}
       />
       <View style={styles.dots} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {heroSlides.map((s, i) => (
@@ -63,7 +64,9 @@ function SlideCard({
   width,
   step,
   scrollX,
+  categories,
 }: {
+  categories?: Category[];
   item: Slide;
   index: number;
   width: number;
@@ -106,8 +109,8 @@ function SlideCard({
           </AppText>
         </View>
         <Button
-          label="Explore Catalog"
-          onPress={() => router.push('/explore')}
+          label={item.cta}
+          onPress={() => openHomeTarget(item.go, categories)}
           right={<Feather name="arrow-right" size={16} color={colors.white} />}
           style={styles.cta}
         />

@@ -1,11 +1,11 @@
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { DesignPicture } from '@/components/room/DesignCard';
-import { PaletteBands } from '@/components/serviceDetail/Swatches';
 import { AestheticPicture } from './AestheticPicture';
 import { AppText } from '@/components/ui/AppText';
 import { Pressable } from '@/components/ui/Pressable';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { aesthetics, type Aesthetic } from '@/content/aesthetics';
 import type { Category } from '@/types/api';
 import { colors, radius, screenGutter, shadow } from '@/theme';
@@ -68,45 +68,69 @@ export function RoomApplications({ aesthetic, categories }: { aesthetic: Aesthet
     <View style={styles.list}>
       {roomApplications(aesthetic).map((r) => (
         <View key={r.room} style={styles.room} accessible={false}>
-          <PaletteBands colours={aesthetic.palette} height={10} />
-          <View style={styles.roomBody}>
-            <AppText variant="h3">
-              {aesthetic.short} {r.room}
-            </AppText>
-            <AppText variant="caption" color={colors.inkSoft}>
-              {r.looks.length ? r.looks.slice(0, 3).map((l) => l.replace(/.$/, '')).join(' · ') : r.blurb}
-            </AppText>
-            {r.designs.length ? (
-              <View style={styles.designs}>
-                {r.designs.map((d) => (
-                  <Pressable
-                    key={d.id}
-                    style={styles.design}
-                    onPress={() => router.push({ pathname: '/room/design/[id]', params: { id: d.id } })}
-                    accessibilityRole="link"
-                    accessibilityLabel={`${d.title}. View details`}
-                  >
-                    <DesignPicture design={d} width={150} height={96} />
-                    <AppText variant="caption" numberOfLines={2} style={styles.designTitle}>
+          <View style={styles.roomHead}>
+            <View style={styles.flex}>
+              <AppText variant="h3">
+                {aesthetic.short} {r.room}
+              </AppText>
+              <AppText variant="caption" color={colors.inkSoft} numberOfLines={2}>
+                {r.looks.length ? r.looks.slice(0, 3).map((l) => l.replace(/.$/, '')).join(' · ') : r.blurb}
+              </AppText>
+            </View>
+            <View style={styles.dots} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+              {aesthetic.palette.slice(0, 4).map((c) => (
+                <View key={c} style={[styles.dot, { backgroundColor: c }]} />
+              ))}
+            </View>
+          </View>
+          {r.designs.length || r.image ? (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.designs}>
+              {r.designs.map((d) => (
+                <Pressable
+                  key={d.id}
+                  style={styles.design}
+                  onPress={() => router.push({ pathname: '/room/design/[id]', params: { id: d.id } })}
+                  accessibilityRole="link"
+                  accessibilityLabel={`${d.title}. View details`}
+                >
+                  <DesignPicture design={d} width={210} height={132} />
+                  <View style={styles.designBody}>
+                    <AppText variant="bodyStrong" numberOfLines={2} style={styles.designTitle}>
                       {d.title}
                     </AppText>
-                  </Pressable>
-                ))}
-              </View>
-            ) : null}
-            {r.explorable ? (
-              <Pressable
-                onPress={() => open(r.room, r.style)}
-                accessibilityRole="link"
-                accessibilityLabel={`${r.exploreLabel}, ${r.count} designs`}
-                style={styles.link}
-              >
-                <AppText variant="captionStrong" color={colors.forest}>
-                  {r.exploreLabel} · {r.count} designs →
-                </AppText>
-              </Pressable>
-            ) : null}
-          </View>
+                  </View>
+                </Pressable>
+              ))}
+              {!r.designs.length && r.image ? (
+                <Pressable
+                  style={styles.design}
+                  onPress={() => open(r.room, r.style)}
+                  accessibilityRole="link"
+                  accessibilityLabel={`${aesthetic.short} ${r.room}. See ${r.room.toLowerCase()} designs`}
+                >
+                  <RemoteImage src={r.image} width={210} height={132} style={{ width: '100%', height: 132 }} />
+                  <View style={styles.designBody}>
+                    <AppText variant="bodyStrong" numberOfLines={2} style={styles.designTitle}>
+                      {(r.looks[0] ?? r.blurb).replace(/\.$/, '')}
+                    </AppText>
+                  </View>
+                </Pressable>
+              ) : null}
+            </ScrollView>
+          ) : null}
+          {r.explorable ? (
+            <Pressable
+              onPress={() => open(r.room, r.style)}
+              accessibilityRole="link"
+              accessibilityLabel={`${r.exploreLabel}, ${r.count} designs`}
+              style={styles.link}
+            >
+              <AppText variant="captionStrong" color={colors.forest} style={styles.flex}>
+                {r.exploreLabel} · {r.count} designs
+              </AppText>
+              <Feather name="arrow-right" size={16} color={colors.forest} />
+            </Pressable>
+          ) : null}
         </View>
       ))}
     </View>
@@ -221,12 +245,15 @@ const styles = StyleSheet.create({
   fitTag: { flexDirection: 'row', alignItems: 'center', gap: 4, minWidth: 92, paddingHorizontal: 8, paddingVertical: 3, borderRadius: radius.pill },
   fitGood: { backgroundColor: colors.forestSoft },
   fitConsider: { backgroundColor: colors.amberSoft },
-  room: { borderRadius: radius.lg, backgroundColor: colors.surface, overflow: 'hidden', ...shadow.card },
-  roomBody: { gap: 6, padding: 14 },
-  designs: { flexDirection: 'row', gap: 10 },
-  design: { flex: 1, maxWidth: 170, borderRadius: radius.md, overflow: 'hidden', backgroundColor: colors.bg },
-  designTitle: { padding: 8 },
-  link: { minHeight: 44, justifyContent: 'center' },
+  room: { gap: 12, paddingVertical: 14, borderRadius: radius.lg, backgroundColor: colors.surface, overflow: 'hidden', ...shadow.card },
+  roomHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingHorizontal: 14 },
+  dots: { flexDirection: 'row', marginTop: 4 },
+  dot: { width: 18, height: 18, borderRadius: 9, marginLeft: -5, borderWidth: 2, borderColor: colors.surface },
+  designs: { gap: 12, paddingHorizontal: 14 },
+  design: { width: 210, borderRadius: radius.md, overflow: 'hidden', backgroundColor: colors.bg },
+  designBody: { minHeight: 56, justifyContent: 'center', paddingHorizontal: 12, paddingVertical: 8 },
+  designTitle: { lineHeight: 20 },
+  link: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, marginHorizontal: 14, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: colors.forestSoft },
   compare: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, paddingHorizontal: screenGutter },
   level: { flexGrow: 1, flexBasis: '30%', minWidth: 150, gap: 6, padding: 14, borderRadius: radius.lg, backgroundColor: colors.surface, ...shadow.card },
   bars: { flexDirection: 'row', gap: 4 },

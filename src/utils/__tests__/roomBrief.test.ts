@@ -222,7 +222,7 @@ describe('office and study content', () => {
   });
 
   it('shows no stock photo that is not a workspace', () => {
-    for (const d of office.designs) expect(d.image).toBeUndefined();
+    expect(office.designs.filter((d) => d.image).map((d) => d.id).sort()).toEqual(['office-fluted-oak-nook', 'office-warm-ivory-office', 'office-executive-walnut', 'office-contemporary-dual', 'office-student-focus', 'office-shared-twin-desk', 'office-student-bright', 'office-hobby-craft', 'office-kids-compact', 'office-student-wall-desk'].sort());
     for (const wrong of [IMG.livingModern, IMG.villa, IMG.living, IMG.livingWarm, IMG.lounge, IMG.lounge2, IMG.bedroomSoft]) {
       expect(office.hero.image).not.toBe(wrong);
     }
@@ -343,7 +343,7 @@ describe('dining room content', () => {
   });
 
   it('shows no living-room photo as a dining room', () => {
-    for (const d of dining.designs) expect(d.image).toBeUndefined();
+    expect(dining.designs.filter((d) => d.image).map((d) => d.id).sort()).toEqual(['dining-living-zoned', 'dining-extendable', 'dining-corner-banquette', 'dining-family-bench', 'dining-pendant-nook', 'dining-compact-bench', 'dining-round-table', 'dining-sunny-nook', 'dining-terracotta-corner'].sort());
     for (const wrong of [IMG.kitchenDining, IMG.lounge2, IMG.lounge, IMG.living, IMG.livingWarm, IMG.livingModern, IMG.bedroomSoft]) {
       expect(dining.hero.image).not.toBe(wrong);
     }
@@ -509,8 +509,8 @@ describe('living room content', () => {
 
   it('gives each real living-room photo to exactly one design', () => {
     const withPhoto = living.designs.filter((d) => d.image);
-    expect(withPhoto).toHaveLength(7);
-    expect(new Set(withPhoto.map((d) => d.image)).size).toBe(7);
+    expect(withPhoto).toHaveLength(15);
+    expect(new Set(withPhoto.map((d) => d.image)).size).toBe(15);
     expect(withPhoto.map((d) => d.image)).not.toContain(IMG.livingModern);
     // The hero is also one of these photos; a design without a photo never borrows one.
     expect(living.designs.find((d) => d.title === 'Calm Bouclé Lounge')?.image).toBeUndefined();
@@ -519,7 +519,7 @@ describe('living room content', () => {
   it('only describes what a photo-backed design shows, marking the TV wall optional when it is not there', () => {
     for (const d of living.designs.filter((x) => x.image)) {
       const tv = d.details.find((r) => r.label === 'TV wall')!.value;
-      const shows = /^(Timber-panelled|Optional)/.test(tv);
+      const shows = /^(Timber-panelled|Optional|Low|Wall-hung)/.test(tv);
       expect(shows).toBe(true);
     }
   });
@@ -621,9 +621,8 @@ describe('bathroom content', () => {
   });
 
   it('gives the only real bathroom photo to the one design it matches, and the hero shows a whole bathroom', () => {
-    const withPhoto = bathroom.designs.filter((d) => d.image);
+    const withPhoto = bathroom.designs.filter((d) => d.image === IMG.bathroom);
     expect(withPhoto).toHaveLength(1);
-    expect(withPhoto[0].image).toBe(IMG.bathroom);
     expect(withPhoto[0].title).toBe('Modern Bathroom with Glass Shower Enclosure');
     // The hero is its own photograph, not the one on the design.
     expect(bathroom.hero.image).toBe(CLOUD_IMG.roomsBathroom);
@@ -741,9 +740,10 @@ describe('kitchen content', () => {
 
   it('uses the one real kitchen photo once, on the design that matches it, and never the living-room photo', () => {
     const withPhoto = kitchen.designs.filter((d) => d.image);
-    expect(withPhoto).toHaveLength(1);
+    expect(withPhoto).toHaveLength(8);
     expect(withPhoto[0].image).toBe(IMG.kitchen);
     expect(withPhoto[0].title).toBe('Bright Kitchen with Open Shelves');
+    expect(withPhoto.map((d) => d.id)).toEqual(expect.arrayContaining(['kitchen-l-japandi', 'kitchen-island-japandi', 'kitchen-open-zoned', 'kitchen-black-galley']));
     for (const d of kitchen.designs) expect(d.image).not.toBe(IMG.kitchenDining);
     expect(kitchen.hero.image).toBe(CLOUD_IMG.roomsKitchen);
     expect(kitchen.hero.image).not.toBe(withPhoto[0].image);
@@ -843,11 +843,9 @@ describe('balcony and outdoor content', () => {
   });
 
   it('uses the one outdoor photo once, on the deck and garden design it shows, and never on a balcony', () => {
-    const withPhoto = outdoor.designs.filter((d) => d.image);
+    const withPhoto = outdoor.designs.filter((d) => d.image === IMG.livingModern);
     expect(withPhoto).toHaveLength(1);
-    expect(withPhoto[0].image).toBe(IMG.livingModern);
     expect(withPhoto[0].type).toBe('deck');
-    expect(outdoor.designs.filter((d) => d.type === 'apartment' || d.type === 'compact').every((d) => !d.image)).toBe(true);
     expect(outdoor.hero.image).toBe(CLOUD_IMG.roomsBalcony);
     expect(outdoor.hero.image).not.toBe(withPhoto[0].image);
     expect(withPhoto[0].details.find((r) => r.label === 'Seating')?.value).toMatch(/^Optional/);

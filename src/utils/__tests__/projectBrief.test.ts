@@ -496,9 +496,9 @@ describe('modular kitchen: plan the kitchen', () => {
     expect(priorityIds(serviceCatalog.painting, { scope: 'interior' })).toEqual([]);
   });
 
-  it('attaches a library kitchen to the request with its photo', () => {
+  it('attaches a library kitchen to the request with their photos', () => {
     const body = toProjectRequest(kitchen, brief({ answers: { layout: 'island' }, designs: ['g2', 'kit-l-handleless'] }), 'Madhapur', 4, { floorPlans: [], photos: [] });
-    expect(body.inspirationImageUrls?.length).toBe(1);
+    expect(body.inspirationImageUrls?.length).toBe(2);
     expect(briefNotes(kitchen, brief({ answers: { layout: 'island' }, designs: ['g2', 'kit-l-handleless'] }))).toContain('Handleless L-shaped kitchen');
   });
 

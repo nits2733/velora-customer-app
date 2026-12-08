@@ -11,6 +11,8 @@
  * ratings, like counts or completed-project claims, because none are backed by data.
  */
 import { IMG } from './home';
+import { DESIGN_IMG } from './designImages';
+import { CLOUD_IMG } from './images';
 
 export type RoomName = 'Living Room' | 'Kitchen' | 'Bedroom' | 'Bathroom' | 'Dining Room' | 'Balcony/Outdoor' | 'Office/Study';
 
@@ -115,30 +117,30 @@ const d = (
 ): DesignItem => ({ id, rank, recency: 100 - rank, title, subtitle, room, label, image, ratio, tags });
 
 export const galleryItems: DesignItem[] = [
-  d('g1', 1, 'Calm Bouclé Lounge', 'Warm Minimal', 'Living Room', 'Living Room', IMG.living, 1.25, ['Warm Minimal', 'Limewash', 'Bouclé']),
-  d('g2', 2, 'Marble Island & Brass', 'Contemporary', 'Kitchen', 'Kitchen', IMG.kitchen, 1.5, ['Contemporary', 'Calacatta', 'Brass']),
-  d('g3', 3, 'Spa Ensuite with Travertine', 'Contemporary', 'Bathroom', 'Spa Ensuite', IMG.bathroom, 1.35, ['Contemporary', 'Travertine', 'Matte Black']),
-  d('g4', 4, 'Fluted Oak Study Nook', 'Japandi', 'Office/Study', 'Work Nook', IMG.livingModern, 1.15, ['Japandi', 'Rift Oak', 'Fluted Panel']),
-  d('g5', 5, 'Terracotta Sunroom', 'Biophilic', 'Balcony/Outdoor', 'Terrace', IMG.lounge, 1.45, ['Biophilic', 'Terracotta', 'Teak']),
-  d('g6', 6, 'Japandi Master Suite', 'Japandi', 'Bedroom', 'Master Suite', IMG.bedroomSoft, 1.3, ['Japandi', 'Rift Oak', 'Linen']),
-  d('g7', 7, 'Walnut Dining Hall', 'Classic', 'Dining Room', 'Dining', IMG.lounge2, 1.2, ['Classic', 'Smoked Walnut', 'Brass']),
-  d('g8', 8, 'Sage Plaster Living', 'Biophilic', 'Living Room', 'Living Room', IMG.livingWarm, 1.4, ['Biophilic', 'Sage Plaster', 'Linen']),
-  d('g9', 9, 'Handleless Kitchen Run', 'Contemporary', 'Kitchen', 'Kitchen', IMG.kitchenDining, 1.25, ['Contemporary', 'Rift Oak', 'Brushed Steel']),
-  d('g10', 10, 'Slate & Gold Powder Room', 'Classic', 'Bathroom', 'Powder Room', IMG.bathroom, 1.5, ['Classic', 'Slate', 'Brass']),
-  d('g11', 11, 'Reading Loft Bedroom', 'Warm Minimal', 'Bedroom', 'Bedroom', IMG.bedroom, 1.2, ['Warm Minimal', 'Rift Oak', 'Linen']),
-  d('g12', 12, 'Courtyard Study', 'Biophilic', 'Office/Study', 'Study', IMG.villa, 1.35, ['Biophilic', 'Smoked Walnut', 'Teak']),
-  d('g13', 13, 'Terrazzo Breakfast Counter', 'Warm Minimal', 'Kitchen', 'Compact Kitchen', IMG.kitchenDining, 1.4, ['Warm Minimal', 'Terrazzo', 'Brushed Steel']),
-  d('g14', 14, 'Velvet Corner Sofa', 'Classic', 'Living Room', 'Furniture', IMG.livingModern, 1.3, ['Classic', 'Velvet', 'Brass']),
-  d('g15', 15, 'Zellige Wash Basin', 'Contemporary', 'Bathroom', 'Finishes', IMG.bathroom, 1.2, ['Contemporary', 'Zellige', 'Brass']),
-  d('g16', 16, 'Pendant-Lit Dining Nook', 'Japandi', 'Dining Room', 'Lighting', IMG.lounge2, 1.45, ['Japandi', 'Rift Oak', 'Matte Black']),
-  d('g17', 17, 'Forest Green Feature Wall', 'Classic', 'Living Room', 'Paint', IMG.living, 1.5, ['Classic', 'Forest Green', 'Brass']),
-  d('g18', 18, 'Teak Deck Balcony', 'Biophilic', 'Balcony/Outdoor', 'Balcony', IMG.lounge, 1.25, ['Biophilic', 'Teak', 'Matte Black']),
-  d('g19', 19, 'Fluted Headboard Wall', 'Japandi', 'Bedroom', 'Wall Detail', IMG.bedroomSoft, 1.4, ['Japandi', 'Fluted Panel', 'Linen']),
-  d('g20', 20, 'Black Granite Galley', 'Contemporary', 'Kitchen', 'Kitchen', IMG.kitchen, 1.2, ['Contemporary', 'Black Granite', 'Matte Black']),
-  d('g21', 21, 'Limewash Hallway Console', 'Warm Minimal', 'Living Room', 'Entry', IMG.livingWarm, 1.3, ['Warm Minimal', 'Limewash', 'Rift Oak']),
-  d('g22', 22, 'Linen & Walnut Bedroom', 'Classic', 'Bedroom', 'Bedroom', IMG.bedroom, 1.35, ['Classic', 'Smoked Walnut', 'Linen']),
-  d('g23', 23, 'Terracotta Dining Corner', 'Biophilic', 'Dining Room', 'Dining', IMG.kitchenDining, 1.15, ['Biophilic', 'Terracotta', 'Teak']),
-  d('g24', 24, 'Warm Ivory Home Office', 'Warm Minimal', 'Office/Study', 'Work Nook', IMG.villa, 1.25, ['Warm Minimal', 'Warm Ivory', 'Rift Oak']),
+  d('g1', 1, 'Calm Bouclé Lounge', 'Warm Minimal', 'Living Room', 'Living Room', DESIGN_IMG['living-calm-boucle'], 1.25, ['Warm Minimal', 'Limewash', 'Bouclé']),
+  d('g2', 2, 'Marble Island & Brass', 'Contemporary', 'Kitchen', 'Kitchen', DESIGN_IMG['kitchen-marble-island'], 1.5, ['Contemporary', 'Calacatta', 'Brass']),
+  d('g3', 3, 'Spa Ensuite with Travertine', 'Contemporary', 'Bathroom', 'Spa Ensuite', CLOUD_IMG.popularFullhomeSpaStoneShower, 1.35, ['Contemporary', 'Travertine', 'Matte Black']),
+  d('g4', 4, 'Fluted Oak Study Nook', 'Japandi', 'Office/Study', 'Work Nook', CLOUD_IMG.popularFullhomeStudyWoodPanelNook, 1.15, ['Japandi', 'Rift Oak', 'Fluted Panel']),
+  d('g5', 5, 'Terracotta Sunroom', 'Biophilic', 'Balcony/Outdoor', 'Terrace', CLOUD_IMG.popularFullhomeSunroomTerracottaPorch, 1.45, ['Biophilic', 'Terracotta', 'Teak']),
+  d('g6', 6, 'Japandi Master Suite', 'Japandi', 'Bedroom', 'Master Suite', CLOUD_IMG.popularFullhomeBedroomWoodLinen, 1.3, ['Japandi', 'Rift Oak', 'Linen']),
+  d('g7', 7, 'Walnut Dining Hall', 'Classic', 'Dining Room', 'Dining', CLOUD_IMG.popularFullhomeDiningWalnutChandelier, 1.2, ['Classic', 'Smoked Walnut', 'Brass']),
+  d('g8', 8, 'Sage Plaster Living', 'Biophilic', 'Living Room', 'Living Room', CLOUD_IMG.popularFullhomeLivingSageSofa, 1.4, ['Biophilic', 'Sage Plaster', 'Linen']),
+  d('g9', 9, 'Handleless Kitchen Run', 'Contemporary', 'Kitchen', 'Kitchen', DESIGN_IMG['kitchen-handleless-run'], 1.25, ['Contemporary', 'Rift Oak', 'Brushed Steel']),
+  d('g10', 10, 'Slate & Gold Powder Room', 'Classic', 'Bathroom', 'Powder Room', CLOUD_IMG.popularPlumbBasinVanity, 1.5, ['Classic', 'Slate', 'Brass']),
+  d('g11', 11, 'Reading Loft Bedroom', 'Warm Minimal', 'Bedroom', 'Bedroom', CLOUD_IMG.popularFullhomeBedroomReadingShelf, 1.2, ['Warm Minimal', 'Rift Oak', 'Linen']),
+  d('g12', 12, 'Courtyard Study', 'Biophilic', 'Office/Study', 'Study', CLOUD_IMG.popularFullhomeStudyPlantsWindow, 1.35, ['Biophilic', 'Smoked Walnut', 'Teak']),
+  d('g13', 13, 'Terrazzo Breakfast Counter', 'Warm Minimal', 'Kitchen', 'Compact Kitchen', CLOUD_IMG.popularFullhomeKitchenTerrazzoCounter, 1.4, ['Warm Minimal', 'Terrazzo', 'Brushed Steel']),
+  d('g14', 14, 'Velvet Corner Sofa', 'Classic', 'Living Room', 'Furniture', CLOUD_IMG.popularFullhomeLivingVelvetSofa, 1.3, ['Classic', 'Velvet', 'Brass']),
+  d('g15', 15, 'Zellige Wash Basin', 'Contemporary', 'Bathroom', 'Finishes', CLOUD_IMG.popularFullhomeBathPatternedTileBasin, 1.2, ['Contemporary', 'Zellige', 'Brass']),
+  d('g16', 16, 'Pendant-Lit Dining Nook', 'Japandi', 'Dining Room', 'Lighting', CLOUD_IMG.popularElecPendantDining, 1.45, ['Japandi', 'Rift Oak', 'Matte Black']),
+  d('g17', 17, 'Forest Green Feature Wall', 'Classic', 'Living Room', 'Paint', CLOUD_IMG.popularFullhomeLivingGreenVelvet, 1.5, ['Classic', 'Forest Green', 'Brass']),
+  d('g18', 18, 'Teak Deck Balcony', 'Biophilic', 'Balcony/Outdoor', 'Balcony', CLOUD_IMG.roomsBalcony, 1.25, ['Biophilic', 'Teak', 'Matte Black']),
+  d('g19', 19, 'Fluted Headboard Wall', 'Japandi', 'Bedroom', 'Wall Detail', CLOUD_IMG.popularFullhomeBedroomPanelHeadboard, 1.4, ['Japandi', 'Fluted Panel', 'Linen']),
+  d('g20', 20, 'Black Granite Galley', 'Contemporary', 'Kitchen', 'Kitchen', CLOUD_IMG.popularFullhomeKitchenBlackGranite, 1.2, ['Contemporary', 'Black Granite', 'Matte Black']),
+  d('g21', 21, 'Limewash Hallway Console', 'Warm Minimal', 'Living Room', 'Entry', CLOUD_IMG.popularFullhomeHallwayConsole, 1.3, ['Warm Minimal', 'Limewash', 'Rift Oak']),
+  d('g22', 22, 'Linen & Walnut Bedroom', 'Classic', 'Bedroom', 'Bedroom', CLOUD_IMG.popularCeilingBedroomTray, 1.35, ['Classic', 'Smoked Walnut', 'Linen']),
+  d('g23', 23, 'Terracotta Dining Corner', 'Biophilic', 'Dining Room', 'Dining', CLOUD_IMG.popularFullhomeTerracottaCorner, 1.15, ['Biophilic', 'Terracotta', 'Teak']),
+  d('g24', 24, 'Warm Ivory Home Office', 'Warm Minimal', 'Office/Study', 'Work Nook', CLOUD_IMG.popularFullhomeOfficeWarmDesk, 1.25, ['Warm Minimal', 'Warm Ivory', 'Rift Oak']),
 ];
 
 export const spaceFilters = ['All', '1BHK', '2BHK', 'Studio'] as const;

@@ -1,4 +1,5 @@
 import { galleryItems } from '@/content/explore';
+import { CLOUD_IMG } from '@/content/images';
 import type { ServiceDesign } from './types';
 
 /**
@@ -30,20 +31,23 @@ const d = (id: string, category: string, itemId: string, title: string, descript
   tags,
 });
 
+/** A design with a photo from content/images.ts. Only used where the photo shows that design. */
+const di = (image: string, ...args: Parameters<typeof d>): ServiceDesign => ({ ...d(...args), image });
+
 export const plumbingDesigns: ServiceDesign[] = [
-  d('basin-counter', 'washbasins', 'bathroom', 'Countertop washbasin', 'A basin that sits on top of a counter or vanity.', ['Washbasin', 'Chrome tap', 'Countertop']),
-  d('basin-wall', 'washbasins', 'bathroom', 'Wall-mounted washbasin', 'A basin fixed to the wall, leaving the floor clear below.', ['Washbasin', 'Chrome tap', 'Wall-mounted']),
-  d('basin-pedestal', 'washbasins', 'bathroom', 'Pedestal washbasin', 'A classic basin on a pedestal that hides the pipes.', ['Washbasin', 'Chrome tap', 'Pedestal']),
-  d('faucet-chrome', 'faucets', 'bathroom', 'Chrome faucet', 'A bright, easy-to-match finish for taps and mixers.', ['Faucet', 'Chrome finish']),
-  d('faucet-black', 'faucets', 'bathroom', 'Matte black faucet', 'A dark, modern finish that stands out against light walls.', ['Faucet', 'Matte black finish']),
-  d('faucet-brass', 'faucets', 'bathroom', 'Brushed brass faucet', 'A warm metallic finish for a classic or luxury look.', ['Faucet', 'Brushed brass finish']),
-  d('shower-rain', 'showers', 'bathroom', 'Rain shower', 'A large overhead shower head for an even, gentle spray.', ['Shower', 'Overhead', 'Chrome finish']),
-  d('shower-hand', 'showers', 'bathroom', 'Handheld shower', 'A shower head on a hose that you can hold or mount.', ['Shower', 'Handheld', 'Chrome finish']),
-  d('shower-concealed', 'showers', 'bathroom', 'Concealed shower system', 'The valve and pipes sit inside the wall for a clean look.', ['Shower', 'Concealed', 'Matte black finish']),
-  d('wc-wall-hung', 'toilets', 'bathroom', 'Wall-hung toilet', 'A toilet fixed to the wall, with the cistern inside it, for easy floor cleaning.', ['Toilet', 'Wall-hung', 'Concealed cistern']),
-  d('wc-floor', 'toilets', 'bathroom', 'Floor-mounted toilet', 'A standard toilet that stands on the floor.', ['Toilet', 'Floor-mounted', 'External cistern']),
-  d('kitchen-sink', 'kitchen-fittings', 'kitchen', 'Kitchen sink', 'A single or double bowl sink set into the counter.', ['Kitchen sink', 'Stainless steel']),
-  d('kitchen-faucet', 'kitchen-fittings', 'kitchen', 'Kitchen faucet', 'A tall, swivelling faucet, with a pull-out spray if you want one.', ['Kitchen faucet', 'Brushed finish']),
+  di(CLOUD_IMG.popularPlumbBasinVanity, 'basin-counter', 'washbasins', 'bathroom', 'Countertop washbasin', 'A basin that sits on top of a counter or vanity.', ['Washbasin', 'Chrome tap', 'Countertop']),
+  di(CLOUD_IMG.popularPlumbBasinWall, 'basin-wall', 'washbasins', 'bathroom', 'Wall-mounted washbasin', 'A basin fixed to the wall, leaving the floor clear below.', ['Washbasin', 'Chrome tap', 'Wall-mounted']),
+  di(CLOUD_IMG.popularPlumbPedestalSink, 'basin-pedestal', 'washbasins', 'bathroom', 'Pedestal washbasin', 'A classic basin on a pedestal that hides the pipes.', ['Washbasin', 'Chrome tap', 'Pedestal']),
+  di(CLOUD_IMG.popularPlumbFaucetChrome, 'faucet-chrome', 'faucets', 'bathroom', 'Chrome faucet', 'A bright, easy-to-match finish for taps and mixers.', ['Faucet', 'Chrome finish']),
+  di(CLOUD_IMG.servicesPlumbing3, 'faucet-black', 'faucets', 'bathroom', 'Matte black faucet', 'A dark, modern finish that stands out against light walls.', ['Faucet', 'Matte black finish']),
+  di(CLOUD_IMG.popularPlumbFaucetBrass, 'faucet-brass', 'faucets', 'bathroom', 'Brushed brass faucet', 'A warm metallic finish for a classic or luxury look.', ['Faucet', 'Brushed brass finish']),
+  di(CLOUD_IMG.popularPlumbShowerRain, 'shower-rain', 'showers', 'bathroom', 'Rain shower', 'A large overhead shower head for an even, gentle spray.', ['Shower', 'Overhead', 'Chrome finish']),
+  di(CLOUD_IMG.popularPlumbShowerHandheld, 'shower-hand', 'showers', 'bathroom', 'Handheld shower', 'A shower head on a hose that you can hold or mount.', ['Shower', 'Handheld', 'Chrome finish']),
+  di(CLOUD_IMG.popularAiPlumbConcealedShower, 'shower-concealed', 'showers', 'bathroom', 'Concealed shower system', 'The valve and pipes sit inside the wall for a clean look.', ['Shower', 'Concealed', 'Matte black finish']),
+  di(CLOUD_IMG.popularPlumbToiletWallHung, 'wc-wall-hung', 'toilets', 'bathroom', 'Wall-hung toilet', 'A toilet fixed to the wall, with the cistern inside it, for easy floor cleaning.', ['Toilet', 'Wall-hung', 'Concealed cistern']),
+  di(CLOUD_IMG.popularPlumbToiletFloor, 'wc-floor', 'toilets', 'bathroom', 'Floor-mounted toilet', 'A standard toilet that stands on the floor.', ['Toilet', 'Floor-mounted', 'External cistern']),
+  di(CLOUD_IMG.popularPlumbKitchenSink, 'kitchen-sink', 'kitchen-fittings', 'kitchen', 'Kitchen sink', 'A single or double bowl sink set into the counter.', ['Kitchen sink', 'Stainless steel']),
+  di(CLOUD_IMG.popularPlumbKitchenFaucet, 'kitchen-faucet', 'kitchen-fittings', 'kitchen', 'Kitchen faucet', 'A tall, swivelling faucet, with a pull-out spray if you want one.', ['Kitchen faucet', 'Brushed finish']),
   fromLibrary('g3', 'bathroom', 'A spa-style bathroom with stone surfaces and dark fittings.', ['Bathroom design', 'Contemporary', 'Matte black fittings']),
   fromLibrary('g10', 'bathroom', 'A compact powder room with deep slate tones and brass details.', ['Bathroom design', 'Classic', 'Brass fittings']),
   fromLibrary('g15', 'bathroom', 'A washbasin area with handmade-look tiles and brass taps.', ['Bathroom design', 'Contemporary', 'Brass fittings']),

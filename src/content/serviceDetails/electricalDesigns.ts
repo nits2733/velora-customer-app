@@ -1,3 +1,4 @@
+import { CLOUD_IMG } from '@/content/images';
 import type { ServiceDesign } from './types';
 
 /**
@@ -23,17 +24,20 @@ const d = (id: string, category: string, itemId: string, title: string, descript
   tags,
 });
 
+/** A design with a photo from content/images.ts. Only used where the photo shows that design. */
+const di = (image: string, ...args: Parameters<typeof d>): ServiceDesign => ({ ...d(...args), image });
+
 export const electricalDesigns: ServiceDesign[] = [
-  d('plate-white', 'plates', 'switchboard', 'Flat white modular plates', 'Plain, flush plates that blend into the wall in any room.', ['Modular', 'Flush', 'White']),
-  d('plate-coloured', 'plates', 'switchboard', 'Coloured modular plates', 'Plates in a colour that matches or contrasts with the wall.', ['Modular', 'Coloured']),
-  d('premium-metal', 'premium', 'switchboard', 'Metal-finish switch plates', 'Brushed or polished metal plates with a more solid feel.', ['Premium', 'Metal finish']),
-  d('premium-glass', 'premium', 'switchboard', 'Glass-finish switch plates', 'Smooth glass-look plates with slim, flat switches.', ['Premium', 'Glass finish']),
-  d('smart-switch', 'smart', 'smart', 'Smart touch switches', 'Touch or app-controlled switches that replace the usual board.', ['Smart', 'Touch', 'App control']),
-  d('smart-panel', 'smart', 'smart', 'Smart control panel', 'One panel that controls lights, fans and scenes for a room.', ['Smart', 'Scenes', 'Control panel']),
-  d('decor-pendant', 'decorative', 'lighting', 'Pendant lights', 'Hanging lights that act as a feature over a table or stairwell.', ['Decorative', 'Pendant']),
-  d('decor-wall', 'decorative', 'lighting', 'Wall lights', 'Wall-mounted lights for accent and soft ambient light.', ['Decorative', 'Wall-mounted']),
-  d('recessed-spot', 'recessed', 'lighting', 'Recessed spotlights', 'Small round lights set flush into the ceiling for even light.', ['Recessed', 'Spotlight']),
-  d('recessed-panel', 'recessed', 'lighting', 'Recessed panel lights', 'Flat square or round panels that give wide, soft light.', ['Recessed', 'Panel']),
-  d('profile-linear', 'profile', 'lighting', 'Linear profile lighting', 'Slim continuous light lines set into a ceiling or wall.', ['Profile', 'Linear']),
-  d('profile-strip', 'profile', 'lighting', 'LED strip lighting', 'A hidden strip that gives a soft glow under shelves or along edges.', ['Profile', 'LED strip']),
+  di(CLOUD_IMG.servicesElectrical4, 'plate-white', 'plates', 'switchboard', 'Flat white modular plates', 'Plain, flush plates that blend into the wall in any room.', ['Modular', 'Flush', 'White']),
+  di(CLOUD_IMG.popularAiElecPlateColoured, 'plate-coloured', 'plates', 'switchboard', 'Coloured modular plates', 'Plates in a colour that matches or contrasts with the wall.', ['Modular', 'Coloured']),
+  di(CLOUD_IMG.popularAiElecPlateMetal, 'premium-metal', 'premium', 'switchboard', 'Metal-finish switch plates', 'Brushed or polished metal plates with a more solid feel.', ['Premium', 'Metal finish']),
+  di(CLOUD_IMG.popularAiElecPlateGlass, 'premium-glass', 'premium', 'switchboard', 'Glass-finish switch plates', 'Smooth glass-look plates with slim, flat switches.', ['Premium', 'Glass finish']),
+  di(CLOUD_IMG.popularElecSmartSwitch, 'smart-switch', 'smart', 'smart', 'Smart touch switches', 'Touch or app-controlled switches that replace the usual board.', ['Smart', 'Touch', 'App control']),
+  di(CLOUD_IMG.popularElecSmartPanel, 'smart-panel', 'smart', 'smart', 'Smart control panel', 'One panel that controls lights, fans and scenes for a room.', ['Smart', 'Scenes', 'Control panel']),
+  di(CLOUD_IMG.popularElecPendantDining, 'decor-pendant', 'decorative', 'lighting', 'Pendant lights', 'Hanging lights that act as a feature over a table or stairwell.', ['Decorative', 'Pendant']),
+  di(CLOUD_IMG.popularElecWallLight, 'decor-wall', 'decorative', 'lighting', 'Wall lights', 'Wall-mounted lights for accent and soft ambient light.', ['Decorative', 'Wall-mounted']),
+  di(CLOUD_IMG.popularCeilingRecessedLights, 'recessed-spot', 'recessed', 'lighting', 'Recessed spotlights', 'Small round lights set flush into the ceiling for even light.', ['Recessed', 'Spotlight']),
+  di(CLOUD_IMG.popularAiElecRecessedPanel, 'recessed-panel', 'recessed', 'lighting', 'Recessed panel lights', 'Flat square or round panels that give wide, soft light.', ['Recessed', 'Panel']),
+  di(CLOUD_IMG.popularElecLinearProfile, 'profile-linear', 'profile', 'lighting', 'Linear profile lighting', 'Slim continuous light lines set into a ceiling or wall.', ['Profile', 'Linear']),
+  di(CLOUD_IMG.popularElecLedStrip, 'profile-strip', 'profile', 'lighting', 'LED strip lighting', 'A hidden strip that gives a soft glow under shelves or along edges.', ['Profile', 'LED strip']),
 ];

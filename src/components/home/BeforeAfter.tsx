@@ -89,9 +89,9 @@ export function BeforeAfter() {
         <AppText variant="caption" color={colors.inkSoft}>
           Budget: <AppText variant="captionStrong">{beforeAfter.budget}</AppText>
         </AppText>
-        <Pressable style={styles.link} onPress={() => router.push('/explore')} accessibilityRole="link">
+        <Pressable style={styles.link} onPress={() => router.push({ pathname: '/service/[id]', params: { id: 'full-home' } })} accessibilityRole="link">
           <AppText variant="captionStrong" style={styles.linkText}>
-            View Full Case Study
+            See Full Home Renovation
           </AppText>
           <Feather name="arrow-right" size={14} color={colors.ink} />
         </Pressable>

@@ -196,6 +196,8 @@ export const aesthetics: Aesthetic[] = [
       'Living Room': room(['White or very pale walls.', 'A pale wood TV unit.', 'A simple, light-coloured sofa.', 'Open shelves.', 'Soft cotton and wool cushions.'], 'A bright family room that is easy to keep tidy.'),
       Bedroom: room(['White walls.', 'A pale wood bed and wardrobe.', 'Soft cotton bedding.', 'Simple bedside lamps.'], 'A light, restful bedroom.'),
       Kitchen: room(['White or pale cabinets.', 'Light wood accents.', 'Open shelves for everyday items.', 'Bright, even lighting.'], 'A bright, practical kitchen.'),
+      Bathroom: room(['White tiles and walls.', 'A light wood or white vanity.', 'Simple, clean fittings.', 'Bright, even lighting.'], 'A fresh, bright bathroom that is easy to keep clean.', CLOUD_IMG.popularScBathroomWhiteTile),
+      'Balcony/Outdoor': room(['A small wooden deck or tiles.', 'A light wood table and chairs.', 'A few potted plants.', 'Soft string lights.'], 'A simple, natural outdoor corner.', CLOUD_IMG.popularScBalconyWoodDeck),
     },
     roomStyles: ['Scandinavian'],
     elements: [
@@ -285,7 +287,9 @@ export const aesthetics: Aesthetic[] = [
     ],
     rooms: {
       'Living Room': room(['A teak or cane TV unit.', 'A textured plaster feature wall.', 'Plants in the corners.', 'Rounded, low seating.', 'A woven pendant light.'], 'A grounded, welcoming living space.'),
-      Bedroom: room(['A teak bed frame.', 'Clay-coloured walls.', 'Cotton and jute textures.', 'A couple of plants.'], 'A warm, natural bedroom.'),
+      Bedroom: room(['A teak bed frame.', 'Clay-coloured walls.', 'Cotton and jute textures.', 'A couple of plants.'], 'A warm, natural bedroom.', CLOUD_IMG.popularEaBedroomRattanLinen),
+      Kitchen: room(['Warm wood open shelves.', 'Sage or clay-coloured cabinets.', 'A woven pendant light.', 'A rustic timber table.'], 'A warm, natural kitchen with a handmade feel.', CLOUD_IMG.popularEaKitchenRusticShelf),
+      'Office/Study': room(['A solid wood desk.', 'Plants within reach.', 'Soft daylight.', 'Natural fibres and warm woods.'], 'A calm workspace that feels close to nature.', CLOUD_IMG.popularEaOfficeWoodDeskPlants),
       'Balcony/Outdoor': room(['Planters and hanging plants.', 'A cane seat.', 'Terracotta pots.', 'Soft, warm outdoor lighting.'], 'A small green retreat.'),
     },
     roomStyles: ['Earthy & Biophilic', 'Earthy & Organic', 'Biophilic'],
