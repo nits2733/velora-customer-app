@@ -22,6 +22,9 @@ export function designsForRoom(solution: Solution, room: string, limit = 3): Roo
 /** The first sentence of a design's description, which says what the design is. */
 export const firstSentence = (text: string): string => text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text;
 
+/** The first `count` sentences of a text. */
+export const firstSentences = (text: string, count: number): string => (text.match(/[^.!?]+[.!?]+(?=\s|$)/g) ?? [text]).slice(0, count).join('').trim();
+
 /** "Other" is always offered as an area and as a problem. It adds a line to the notes but no room to the request. */
 export const OTHER_AREA = 'Other';
 

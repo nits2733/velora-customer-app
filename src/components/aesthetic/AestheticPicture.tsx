@@ -7,7 +7,7 @@ import type { Aesthetic } from '@/content/aesthetics';
 export function AestheticPicture({ aesthetic, width, height }: { aesthetic: Pick<Aesthetic, 'image' | 'palette'>; width: number; height: number }) {
   return aesthetic.image ? (
     <View style={{ width: '100%', height }}>
-      <RemoteImage src={aesthetic.image} width={width} height={height} style={StyleSheet.absoluteFill} />
+      <RemoteImage src={aesthetic.image} width={width} contentPosition={{ top: 0 }} style={StyleSheet.absoluteFill} />
     </View>
   ) : (
     <PaletteBands colours={aesthetic.palette} height={height} />

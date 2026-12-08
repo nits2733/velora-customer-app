@@ -53,3 +53,23 @@ their palette. Pexels IDs are as recorded when the photo was sourced; the photo 
 | office-modern-wfh | 21325131 |
 | outdoor-apartment-japandi | 35676564 |
 | outdoor-patio-boho | 4112237 |
+
+## Service galleries
+
+| Cloudinary public ID | Used for | Pexels photo |
+|---|---|---|
+| services/carpentry-1 | Carpentry gallery: wardrobe fitted over the bed | https://www.pexels.com/photo/7060822/ |
+| services/carpentry-2 | Carpentry gallery: sliding wardrobe with panelled bed wall | https://www.pexels.com/photo/6438761/ |
+| services/carpentry-3 | Carpentry gallery: panelled TV wall with floating unit | https://www.pexels.com/photo/14614673/ |
+| services/carpentry-4 | Carpentry gallery: floating TV unit with shelves | https://www.pexels.com/photo/6527054/ |
+| services/electrical-1 | Electrical gallery: pendant lights | https://www.pexels.com/photo/28912914/ |
+| services/electrical-2 | Electrical gallery: wire pendant light | https://www.pexels.com/photo/2397351/ |
+| services/electrical-3 | Electrical gallery: wiring in wall boxes | https://www.pexels.com/photo/3614757/ |
+| services/electrical-4 | Electrical gallery: modern switch plate | https://www.pexels.com/photo/3650908/ |
+| services/plumbing-1 | Plumbing gallery: basin and corner shower | https://www.pexels.com/photo/6316060/ |
+| services/plumbing-2 | Plumbing gallery: bath mixer tap | https://www.pexels.com/photo/3609956/ |
+| services/plumbing-3 | Plumbing gallery: basin with tall tap | https://www.pexels.com/photo/33528567/ |
+| services/modular-kitchen-3 | Modular Kitchen gallery: oak island kitchen | https://www.pexels.com/photo/7061399/ |
+| services/false-ceiling-3 | False Ceiling gallery: linear LED ceiling | https://www.pexels.com/photo/38975400/ |
+
+The first two False Ceiling and Modular Kitchen photos are listed in the first table above.

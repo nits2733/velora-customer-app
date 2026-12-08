@@ -29,6 +29,9 @@ export function filterDesigns(designs: RoomDesign[], f: DesignFilters, saved: Re
   );
 }
 
+/** The same designs with the ones that have a photo first. The order within each group does not change. */
+export const photosFirst = (designs: RoomDesign[]): RoomDesign[] => [...designs.filter((d) => d.image), ...designs.filter((d) => !d.image)];
+
 /** Other designs close to this one: same type counts most, then style, then shared elements. */
 export function similarDesigns(config: RoomConfig, design: RoomDesign, limit = 4): RoomDesign[] {
   const score = (d: RoomDesign) =>

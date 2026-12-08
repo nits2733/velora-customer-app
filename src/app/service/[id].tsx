@@ -19,6 +19,7 @@ import { useAsync } from '@/hooks/useAsync';
 import { categoryService } from '@/services/categoryService';
 import { briefStore, hasProgress, useBrief } from '@/state/briefStore';
 import { colors, screenGutter } from '@/theme';
+import { firstSentences } from '@/utils/solutionBrief';
 
 /**
  * One page for every service, driven by `content/serviceDetails`. The configurator here writes to the same draft the
@@ -81,7 +82,7 @@ export default function ServiceDetailScreen() {
 
         <View style={styles.pad}>
           <AppText variant="body" color={colors.inkSoft}>
-            {config.overview}
+            {firstSentences(config.overview, 2)}
           </AppText>
         </View>
 
@@ -91,7 +92,7 @@ export default function ServiceDetailScreen() {
         <SectionBlock eyebrow="Your requirements" title="Tell us what you need">
           <View style={styles.pad}>
             <AppText variant="caption" color={colors.inkSoft}>
-              Your choices are saved and carried into your request, so you will not need to enter them again.
+              Your choices are saved and carried into your request.
             </AppText>
             <ServiceConfigurator config={config} answers={brief.answers} roomWork={brief.roomWork} brief={brief} onAnswer={(q, v) => briefStore.answer(config.key, q, v)} />
           </View>
@@ -124,11 +125,11 @@ export default function ServiceDetailScreen() {
         ) : null}
 
         <PricingGuidance config={config} />
-        <ProjectTimeline config={config} />
+        <ProjectTimeline />
 
         {config.faqs.length ? (
           <SectionBlock title="Questions people ask">
-            <FAQAccordion items={config.faqs} />
+            <FAQAccordion items={config.faqs} limit={4} />
           </SectionBlock>
         ) : null}
 

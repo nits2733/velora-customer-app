@@ -5,13 +5,14 @@ import { CLOUD_IMG } from '@/content/images';
 import { allRoomDesigns, roomConfigFor } from '@/content/rooms';
 import { serviceCatalog } from '@/content/serviceDetails';
 import { optimizedImage } from '../cloudinary';
+import { photosFirst } from '../roomBrief';
 
 const urls = Object.values(CLOUD_IMG);
 const roomNames = ['Living Room', 'Bedroom', 'Kitchen', 'Dining Room', 'Office/Study', 'Bathroom', 'Balcony/Outdoor'];
 
 describe('hosted photographs', () => {
   it('all live on Cloudinary under velora/app, so the app bundle carries no photo files', () => {
-    expect(urls).toHaveLength(16);
+    expect(urls).toHaveLength(29);
     for (const url of urls) expect(url).toMatch(/^https:\/\/res\.cloudinary\.com\/pcxvleoa\/image\/upload\/v\d+\/velora\/app\/(aesthetics|rooms|services)\/[a-z0-9-]+\.jpg$/);
     expect(new Set(urls).size).toBe(urls.length);
   });
@@ -51,15 +52,18 @@ describe('every room page shows a photo of that room', () => {
 });
 
 describe('services show their own work', () => {
-  it('shows ceilings on False Ceiling and kitchens on Modular Kitchen, and nothing else in those galleries', () => {
-    expect(serviceCatalog['false ceiling'].heroImages).toEqual([CLOUD_IMG.servicesFalseCeiling1, CLOUD_IMG.servicesFalseCeiling2]);
-    expect(serviceCatalog['modular kitchen'].heroImages).toEqual([CLOUD_IMG.servicesModularKitchen1, CLOUD_IMG.servicesModularKitchen2]);
+  it('shows each service its own work and nothing else in those galleries', () => {
+    expect(serviceCatalog['false ceiling'].heroImages).toEqual([CLOUD_IMG.servicesFalseCeiling1, CLOUD_IMG.servicesFalseCeiling2, CLOUD_IMG.servicesFalseCeiling3]);
+    expect(serviceCatalog['modular kitchen'].heroImages).toEqual([CLOUD_IMG.servicesModularKitchen1, CLOUD_IMG.servicesModularKitchen2, CLOUD_IMG.servicesModularKitchen3]);
+    expect(serviceCatalog.carpentry.heroImages).toEqual([CLOUD_IMG.servicesCarpentry1, CLOUD_IMG.servicesCarpentry2, CLOUD_IMG.servicesCarpentry3, CLOUD_IMG.servicesCarpentry4]);
+    expect(serviceCatalog.electrical.heroImages).toEqual([CLOUD_IMG.servicesElectrical1, CLOUD_IMG.servicesElectrical2, CLOUD_IMG.servicesElectrical3, CLOUD_IMG.servicesElectrical4]);
+    expect(serviceCatalog.plumbing.heroImages).toEqual([CLOUD_IMG.servicesPlumbing1, CLOUD_IMG.servicesPlumbing2, CLOUD_IMG.servicesPlumbing3]);
   });
 
   it('never shows a service photo, an aesthetic photo or a room photo anywhere it does not belong', () => {
     const everyService = Object.entries(serviceCatalog).flatMap(([key, s]) => [...(s.heroImages ?? []), ...s.included.map((i) => i.image)].map((url) => ({ key, url })));
     for (const { key, url } of everyService) {
-      if (url?.includes('/velora/app/services/')) expect(['false ceiling', 'modular kitchen']).toContain(key);
+      if (url?.includes('/velora/app/services/')) expect(url).toContain(`/services/${key.replace(' ', '-')}-`);
       expect(url?.includes('/velora/app/aesthetics/') || url?.includes('/velora/app/rooms/')).toBeFalsy();
     }
   });
@@ -92,6 +96,18 @@ describe('room design photos', () => {
     expect(new Set(photos).size).toBe(photos.length);
     const heroes = new Set(roomNames.map((n) => roomConfigFor(n)!.hero.image));
     for (const p of photos) expect(heroes.has(p)).toBe(false);
+  });
+
+  it('lists designs with a photo first and keeps the order inside each group', () => {
+    const bathroom = roomConfigFor('Bathroom')!.designs;
+    const ordered = photosFirst(bathroom);
+    expect(ordered).toHaveLength(bathroom.length);
+    const firstWithout = ordered.findIndex((d) => !d.image);
+    expect(ordered.slice(0, firstWithout).every((d) => d.image)).toBe(true);
+    expect(ordered.slice(firstWithout).every((d) => !d.image)).toBe(true);
+    expect(ordered.slice(0, firstWithout).map((d) => d.id)).toEqual(bathroom.filter((d) => d.image).map((d) => d.id));
+    expect(ordered.slice(firstWithout).map((d) => d.id)).toEqual(bathroom.filter((d) => !d.image).map((d) => d.id));
+    expect(firstWithout).toBe(7);
   });
 
   it('does not attach the photos that were looked at and rejected', () => {

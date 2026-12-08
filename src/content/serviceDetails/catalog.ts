@@ -4,9 +4,9 @@ import { CLOUD_IMG } from '@/content/images';
  * requirements, Velora reviews and assigns a professional, the professional shares a quotation, the customer
  * accepts or declines. BUSINESS REVIEW NEEDED: confirm each service's scope and exclusions before launch.
  *
- * No prices, ratings, project counts or completed-project claims live here. False Ceiling and Modular Kitchen have their own
- * photographs (content/images.ts); the other services still reuse the app's general image library, so swap in service-specific
- * photography by editing `heroImages` / `image`.
+ * No prices, ratings, project counts or completed-project claims live here. Carpentry, Electrical, Plumbing, False Ceiling and
+ * Modular Kitchen have their own photographs of that work (content/images.ts). Painting and Full Home still reuse the app's
+ * general image library, so swap in service-specific photography by editing `heroImages` / `image`.
  */
 import { IMG } from '@/content/home';
 import { carpentryCategories, carpentryDesigns } from './carpentryDesigns';
@@ -221,7 +221,7 @@ const carpentry: ServiceConfig = {
   tagline: 'Wardrobes, TV units, furniture and repairs, made to fit your space.',
   overview:
     'From custom wardrobes and TV units to furniture, partitions and repairs, plan carpentry work that fits your space. Choose your furniture type, preferred materials and finishes. Velora assigns a suitable professional who measures your space and shares an itemised quotation.',
-  heroImages: [IMG.bedroom, IMG.bedroomSoft, IMG.lounge, IMG.living],
+  heroImages: [CLOUD_IMG.servicesCarpentry1, CLOUD_IMG.servicesCarpentry2, CLOUD_IMG.servicesCarpentry3, CLOUD_IMG.servicesCarpentry4],
   included: [
     { title: 'Wardrobes and storage', body: 'Sliding or hinged wardrobes, shelves, drawers and storage solutions designed around your space.', image: IMG.bedroom },
     { title: 'TV units and wall units', body: 'Floating, wall-mounted and floor-standing units with integrated storage and space for cables and equipment.', image: IMG.lounge },
@@ -367,7 +367,7 @@ const falseCeiling: ServiceConfig = {
   tagline: 'Ceiling designs and lighting planned room by room.',
   overview:
     'Transform your rooms with ceiling designs that complement your interiors. Choose your preferred ceiling style, materials and lighting requirements. Velora assigns a suitable professional who assesses ceiling height, existing services and installation requirements before sharing an itemised quotation.',
-  heroImages: [CLOUD_IMG.servicesFalseCeiling1, CLOUD_IMG.servicesFalseCeiling2],
+  heroImages: [CLOUD_IMG.servicesFalseCeiling1, CLOUD_IMG.servicesFalseCeiling2, CLOUD_IMG.servicesFalseCeiling3],
   included: [
     { title: 'Ceiling framing and boards', body: 'Ceiling framework, gypsum or POP boards, joints and surface finishing for a clean, level appearance, as specified in your quotation.', image: IMG.lounge },
     { title: 'Layered and cove designs', body: 'Single-level, multi-level, recessed and stepped ceiling designs with provision for concealed lighting.', image: IMG.lounge2 },
@@ -505,7 +505,7 @@ const electrical: ServiceConfig = {
   tagline: 'Safe, tidy wiring, switches and lighting. Just tell us what you need.',
   overview:
     'From new wiring and switchboard installations to lighting, fans and electrical repairs, tell us what your home needs. Share the condition of your existing electrical installation and your preferred requirements. Velora assigns a suitable electrician who inspects the site before preparing an itemised quotation.',
-  heroImages: [IMG.lounge2, IMG.livingModern, IMG.lounge],
+  heroImages: [CLOUD_IMG.servicesElectrical1, CLOUD_IMG.servicesElectrical2, CLOUD_IMG.servicesElectrical3, CLOUD_IMG.servicesElectrical4],
   included: [
     { title: 'Wiring and rewiring', body: 'New concealed wiring, additional electrical points or replacement of existing wiring, based on the condition of your installation.', image: IMG.lounge2 },
     { title: 'Switchboards and electrical points', body: 'New switchboards, sockets, switches and additional electrical points positioned according to your requirements.', image: IMG.livingModern },
@@ -714,7 +714,7 @@ const modularKitchen: ServiceConfig = {
   tagline: 'A kitchen planned around your space, your cooking and your storage.',
   overview:
     'Design a kitchen that fits your space, cooking habits and storage needs. Choose your preferred layout, materials, finishes and accessories. Velora assigns a suitable professional who measures your kitchen and plans the design around your requirements before sharing an itemised quotation.',
-  heroImages: [CLOUD_IMG.servicesModularKitchen1, CLOUD_IMG.servicesModularKitchen2],
+  heroImages: [CLOUD_IMG.servicesModularKitchen1, CLOUD_IMG.servicesModularKitchen2, CLOUD_IMG.servicesModularKitchen3],
   included: [
     { title: 'Layout planning', body: 'A kitchen layout designed around your available space, appliances, storage requirements and cooking preferences.', image: IMG.kitchen },
     { title: 'Cabinets and shutters', body: 'Base cabinets, wall cabinets and tall units with the cabinet construction and shutter finish you choose.', image: IMG.kitchenDining },
@@ -1295,7 +1295,7 @@ const plumbing: ServiceConfig = {
   tagline: 'Tell us what is wrong or what you want fitted. We will take it from there.',
   overview:
     'From leaking pipes and blocked drains to bathroom fittings and new pipeline installations, tell us what needs fixing or installing. Describe the issue, select the affected area and share photographs if available. Velora assigns a suitable plumber who inspects the work before preparing an itemised quotation.',
-  heroImages: [IMG.bathroom, IMG.kitchen],
+  heroImages: [CLOUD_IMG.servicesPlumbing1, CLOUD_IMG.servicesPlumbing2, CLOUD_IMG.servicesPlumbing3],
   included: [
     { title: 'Leak detection and repair', body: 'Inspection and repair of leaks in pipes, taps, joints and plumbing connections.', image: IMG.bathroom },
     { title: 'Bathroom and kitchen plumbing', body: 'Installation, replacement and repair of bathroom and kitchen fixtures, concealed pipework and drainage connections.', image: IMG.kitchen },

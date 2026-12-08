@@ -6,7 +6,7 @@ import { Chip } from '@/components/ui/Chip';
 import type { Labelled, RoomConfig } from '@/content/rooms/types';
 import { useFavorites } from '@/hooks/useFavorites';
 import { colors, radius, screenGutter } from '@/theme';
-import { countActive, filterDesigns, type DesignFilters } from '@/utils/roomBrief';
+import { countActive, filterDesigns, photosFirst, type DesignFilters } from '@/utils/roomBrief';
 import { DesignCard } from './DesignCard';
 
 const PAGE = 6;
@@ -43,7 +43,7 @@ export function RoomDesignGallery({ config, filters, onChange }: Props) {
   const columns = width >= 760 ? 2 : 1;
   const cardW = Math.floor((width - screenGutter * 2 - GAP * (columns - 1)) / columns);
   const saved = useMemo(() => new Set(config.designs.filter((d) => isSaved(d.id)).map((d) => d.id)), [config.designs, isSaved]);
-  const matches = useMemo(() => filterDesigns(config.designs, filters, saved), [config.designs, filters, saved]);
+  const matches = useMemo(() => photosFirst(filterDesigns(config.designs, filters, saved)), [config.designs, filters, saved]);
   const active = countActive(filters);
 
   const set = (patch: Partial<DesignFilters>) => {

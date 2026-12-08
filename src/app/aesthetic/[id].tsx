@@ -26,7 +26,9 @@ import { colors, radius, screenGutter } from '@/theme';
 import { aestheticToBriefPatch, type ProjectScope } from '@/utils/aestheticBrief';
 import { firstSentence } from '@/utils/solutionBrief';
 
-const BAND_H = 260;
+/** A photo needs room to show the space; the palette strip does not. */
+const PHOTO_BAND_H = 380;
+const PALETTE_BAND_H = 180;
 
 /**
  * One aesthetic as a page for someone who has never heard its name: what their home would look like, whether it suits them,
@@ -43,6 +45,7 @@ export default function AestheticScreen() {
   const draft = useAestheticDraft(id ?? '');
   const { status } = useSession();
   const scroll = useRef<ScrollViewInstance>(null);
+  const bandH = aesthetic?.image ? PHOTO_BAND_H : PALETTE_BAND_H;
   const [offsets, setOffsets] = useState<Record<string, number>>({});
 
   if (!aesthetic) {
@@ -76,8 +79,8 @@ export default function AestheticScreen() {
   return (
     <View style={styles.root}>
       <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: insets.bottom + 32 }} showsVerticalScrollIndicator={false}>
-        <View style={{ height: BAND_H }}>
-          <AestheticPicture aesthetic={aesthetic} width={width} height={BAND_H} />
+        <View style={{ height: bandH }}>
+          <AestheticPicture aesthetic={aesthetic} width={width} height={bandH} />
           <Pressable
             style={[styles.round, styles.back, { top: insets.top + 8 }]}
             onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
