@@ -15,7 +15,7 @@ const IMAGE_H = 118;
 interface Props {
   rooms: Category[] | null;
   loading: boolean;
-  /** Overrides the default navigation to Explore (used on Explore itself). */
+  /** Overrides the default navigation to the room page (used on Explore itself). */
   onSelect?: (room: Category) => void;
   /** Optional design counts keyed by category name. */
   counts?: Record<string, number>;
@@ -42,7 +42,7 @@ export function RoomGrid({ rooms, loading, onSelect, counts, selected }: Props) 
         <Pressable
           key={room.id}
           style={[styles.card, { width: cardW }, selected === room.name && styles.selected]}
-          onPress={() => (onSelect ? onSelect(room) : router.push('/explore'))}
+          onPress={() => (onSelect ? onSelect(room) : router.push({ pathname: '/room/[id]', params: { id: String(room.id) } }))}
           accessibilityRole="button"
           accessibilityLabel={`${room.name} designs`}
         >

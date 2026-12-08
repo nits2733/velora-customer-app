@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Pressable } from '@/components/ui/Pressable';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { defaultServiceIcon, serviceFlair } from '@/content/home';
+import { FULL_HOME_ID } from '@/content/services';
 import type { Category } from '@/types/api';
 import { colors, radius, screenGutter, shadow } from '@/theme';
 
@@ -19,13 +20,15 @@ interface Props {
 
 interface Tile {
   key: string;
+  /** Route param for /service/[id]. */
+  id: string;
   name: string;
   subtitle: string;
   icon: IconName;
   hot?: boolean;
 }
 
-const FULL_HOME: Tile = { key: 'full-home', name: 'Full Home', subtitle: 'End-to-end', icon: 'home', hot: true };
+const FULL_HOME: Tile = { key: 'full-home', id: FULL_HOME_ID, name: 'Full Home', subtitle: 'End-to-end', icon: 'home', hot: true };
 
 const COLUMNS = 4;
 const GAP = 8;
@@ -51,6 +54,7 @@ export function ServicesGrid({ services, loading }: Props) {
       const flair = serviceFlair[c.name.toLowerCase()];
       return {
         key: String(c.id),
+        id: String(c.id),
         name: c.name,
         subtitle: flair?.subtitle ?? 'Trade service',
         icon: (flair?.icon ?? defaultServiceIcon) as IconName,
@@ -64,7 +68,7 @@ export function ServicesGrid({ services, loading }: Props) {
         <Stagger key={t.key} index={i} style={{ width: tileW }}>
           <Pressable
             style={styles.tile}
-            onPress={() => router.push('/services')}
+            onPress={() => router.push({ pathname: '/service/[id]', params: { id: t.id } })}
             accessibilityRole="button"
             accessibilityLabel={`${t.name}, ${t.subtitle}`}
           >

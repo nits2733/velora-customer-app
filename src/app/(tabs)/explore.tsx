@@ -44,11 +44,14 @@ export default function ExploreScreen() {
   const scrollRef = useRef<Animated.ScrollView>(null);
   const categories = useAsync(categoryService.list);
   const ex = useExplore();
-  const { q } = useLocalSearchParams<{ q?: string }>();
+  const { q, room: roomParam } = useLocalSearchParams<{ q?: string; room?: string }>();
   const { update: setFilter } = ex;
   useEffect(() => {
     if (typeof q === 'string' && q) setFilter({ query: q });
   }, [q, setFilter]);
+  useEffect(() => {
+    if (typeof roomParam === 'string' && roomParam) setFilter({ room: roomParam });
+  }, [roomParam, setFilter]);
   const [sheetOpen, setSheetOpen] = useState(false);
   const galleryTop = useRef(0);
 
