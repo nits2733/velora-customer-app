@@ -20,6 +20,7 @@ import { QueryProvider } from '@/lib/queryClient';
 import { pushService } from '@/services/pushService';
 import { sessionStore } from '@/session/sessionStore';
 import { useSession } from '@/session/useSession';
+import { startMoodboardSync } from '@/state/moodboardSync';
 import { colors } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -40,6 +41,7 @@ export default function RootLayout() {
 
   // Restore a saved sign-in before any screen asks who the customer is.
   useEffect(() => {
+    startMoodboardSync();
     sessionStore.init();
   }, []);
 

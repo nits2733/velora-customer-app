@@ -1,10 +1,12 @@
+import { CLOUD_IMG } from '@/content/images';
 /**
  * Service page content. Scope, options and process copy are written for Velora's managed model: the customer sends
  * requirements, Velora reviews and assigns a professional, the professional shares a quotation, the customer
  * accepts or declines. BUSINESS REVIEW NEEDED: confirm each service's scope and exclusions before launch.
  *
- * No prices, ratings, project counts or completed-project claims live here. Photos reuse the app's image library;
- * swap in service-specific photography by editing `heroImages` / `image`.
+ * No prices, ratings, project counts or completed-project claims live here. False Ceiling and Modular Kitchen have their own
+ * photographs (content/images.ts); the other services still reuse the app's general image library, so swap in service-specific
+ * photography by editing `heroImages` / `image`.
  */
 import { IMG } from '@/content/home';
 import { carpentryCategories, carpentryDesigns } from './carpentryDesigns';
@@ -63,7 +65,7 @@ const roomWork: RoomWorkConfig = {
     study: habitable,
     kitchen: [WORK.kitchen, WORK.plumbing, WORK.electrical, WORK.flooring, WORK.painting, WORK.ceiling, WORK.civil, WORK.other],
     bathroom: [WORK.plumbing, WORK.flooring, WORK.electrical, WORK.carpentry, WORK.painting, WORK.civil, WORK.other],
-    balcony: [WORK.flooring, WORK.painting, WORK.electrical, WORK.carpentry, WORK.other],
+    balcony: [WORK.flooring, WORK.painting, WORK.electrical, WORK.carpentry, WORK.plumbing, WORK.civil, WORK.other],
   },
   fallback: habitable,
 };
@@ -93,7 +95,7 @@ const fullHome: ServiceConfig = {
       id: 'style',
       kind: 'single',
       label: 'Design direction',
-      options: [opt('warm-minimal', 'Warm minimal'), opt('contemporary', 'Contemporary'), opt('classic', 'Classic'), opt('japandi', 'Japandi'), opt('unsure', 'Not sure yet')],
+      options: [opt('warm-minimal', 'Warm minimal'), opt('contemporary', 'Contemporary'), opt('classic', 'Classic'), opt('japandi', 'Japandi'), opt('scandinavian', 'Scandinavian'), opt('earthy', 'Earthy and biophilic'), opt('unsure', 'Not sure yet')],
     },
     { id: 'requirements', kind: 'text', label: 'Anything about the whole project?', placeholder: 'For example: possession date, phasing, things to keep', maxLength: 600 },
   ],
@@ -365,7 +367,7 @@ const falseCeiling: ServiceConfig = {
   tagline: 'Ceiling designs and lighting planned room by room.',
   overview:
     'Transform your rooms with ceiling designs that complement your interiors. Choose your preferred ceiling style, materials and lighting requirements. Velora assigns a suitable professional who assesses ceiling height, existing services and installation requirements before sharing an itemised quotation.',
-  heroImages: [IMG.lounge, IMG.lounge2, IMG.living, IMG.livingModern],
+  heroImages: [CLOUD_IMG.servicesFalseCeiling1, CLOUD_IMG.servicesFalseCeiling2],
   included: [
     { title: 'Ceiling framing and boards', body: 'Ceiling framework, gypsum or POP boards, joints and surface finishing for a clean, level appearance, as specified in your quotation.', image: IMG.lounge },
     { title: 'Layered and cove designs', body: 'Single-level, multi-level, recessed and stepped ceiling designs with provision for concealed lighting.', image: IMG.lounge2 },
@@ -712,7 +714,7 @@ const modularKitchen: ServiceConfig = {
   tagline: 'A kitchen planned around your space, your cooking and your storage.',
   overview:
     'Design a kitchen that fits your space, cooking habits and storage needs. Choose your preferred layout, materials, finishes and accessories. Velora assigns a suitable professional who measures your kitchen and plans the design around your requirements before sharing an itemised quotation.',
-  heroImages: [IMG.kitchen, IMG.kitchenDining, IMG.living],
+  heroImages: [CLOUD_IMG.servicesModularKitchen1, CLOUD_IMG.servicesModularKitchen2],
   included: [
     { title: 'Layout planning', body: 'A kitchen layout designed around your available space, appliances, storage requirements and cooking preferences.', image: IMG.kitchen },
     { title: 'Cabinets and shutters', body: 'Base cabinets, wall cabinets and tall units with the cabinet construction and shutter finish you choose.', image: IMG.kitchenDining },

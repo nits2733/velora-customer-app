@@ -15,7 +15,6 @@ import { StoryCard } from '@/components/explore/StoryCard';
 import { Transformations } from '@/components/explore/TransformationCard';
 import { TrendingCarousel } from '@/components/explore/TrendingCarousel';
 import { CtaCard } from '@/components/home/CtaCard';
-import { RoomGrid } from '@/components/home/RoomGrid';
 import { SearchBar } from '@/components/home/SearchBar';
 import { useTabBarSpace } from '@/components/layout/FloatingTabBar';
 import { Section } from '@/components/layout/Section';
@@ -60,7 +59,6 @@ export default function ExploreScreen() {
     [categories.data],
   );
   const chipOptions = useMemo(() => [ALL_ROOMS, ...rooms.map((r) => r.name)], [rooms]);
-  const roomsLoading = categories.loading && !categories.data;
   const roomsFailed = categories.error && !categories.data;
 
   // Infinite scroll: a zero-height sentinel right under the gallery. When it nears the viewport
@@ -131,7 +129,7 @@ export default function ExploreScreen() {
               filterCount={ex.activeFilterCount}
               onFilterPress={() => setSheetOpen(true)}
             />
-            <CategoryChips options={chipOptions} selected={ex.filters.room} onSelect={selectRoom} />
+            <CategoryChips options={chipOptions} selected={ex.filters.room} onSelect={selectRoom} counts={ex.roomCounts} />
             <ActiveFilters filters={activeFilters} onClearAll={ex.clearAll} />
           </View>
 
@@ -139,20 +137,11 @@ export default function ExploreScreen() {
             <StoryCard onOpen={() => openItem('story-sculpted-sanctuary')} />
           </Section>
 
-          <Section>
-            <SectionHeader title="Explore by Room" subtitle="Layouts and ideas for every space" />
-            {roomsFailed ? (
+          {roomsFailed ? (
+            <Section>
               <ErrorState error={categories.error!} onRetry={categories.reload} />
-            ) : (
-              <RoomGrid
-                rooms={rooms}
-                loading={roomsLoading}
-                onSelect={(r) => selectRoom(r.name)}
-                counts={ex.roomCounts}
-                selected={ex.filters.room}
-              />
-            )}
-          </Section>
+            </Section>
+          ) : null}
 
           <Section>
             <SectionHeader

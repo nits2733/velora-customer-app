@@ -9,6 +9,8 @@
  * placeholder photo URLs with Cloudinary public IDs once the assets are uploaded;
  * `optimizedImage()` handles both.
  */
+import { CLOUD_IMG } from './images';
+
 const photo = (id: string) => `https://images.unsplash.com/photo-${id}`;
 
 export const IMG = {
@@ -61,13 +63,13 @@ export const heroStats = { rating: '4.9', homesDelivered: 142 };
 
 /** Fallback artwork for room categories that have no imageUrl in the database. */
 export const roomFallbackImages: Record<string, string> = {
-  'living room': IMG.living,
-  bedroom: IMG.bedroom,
-  kitchen: IMG.kitchen,
-  bathroom: IMG.bathroom,
-  'office/study': IMG.livingModern,
-  'dining room': IMG.lounge2,
-  'balcony/outdoor': IMG.lounge,
+  'living room': CLOUD_IMG.roomsLiving,
+  bedroom: CLOUD_IMG.roomsBedroom,
+  kitchen: CLOUD_IMG.roomsKitchen,
+  bathroom: CLOUD_IMG.roomsBathroom,
+  'office/study': CLOUD_IMG.roomsOffice,
+  'dining room': CLOUD_IMG.roomsDining,
+  'balcony/outdoor': CLOUD_IMG.roomsBalcony,
 };
 export const roomFallbackImage = IMG.livingWarm;
 
@@ -90,27 +92,6 @@ export const beforeAfter = {
   turnaround: '28 Days',
   budget: '₹18.4 Lakhs',
 };
-
-export const styleCards = [
-  { id: 'japandi', title: 'Japandi Serenity', materials: 'Warm cedar · Limewash · Minimal', price: 'Est. ₹1,450 / sq.ft', badge: '98% Match', image: IMG.bedroom },
-  { id: 'contemporary', title: 'Contemporary Luxe', materials: 'Italian Statuario · Brushed brass', price: 'Est. ₹2,100 / sq.ft', badge: 'Trending', image: IMG.lounge2 },
-  { id: 'warm-minimal', title: 'Warm Minimalism', materials: 'Oak veneer · Fluted panels', price: 'Est. ₹1,750 / sq.ft', badge: 'New', image: IMG.livingWarm },
-];
-
-export const featuredGuide = {
-  tag: 'Featured guide',
-  title: 'Small Home, Big Ideas',
-  body: 'Smart multi-functional joinery, hidden pantries & foldaway work nooks for urban living.',
-  plans: 18,
-  image: IMG.kitchenDining,
-};
-
-export const ideaCards = [
-  { id: 'budget', icon: 'briefcase', tint: '#DCE9DA', title: 'Budget-Friendly Makeovers', body: 'High-impact aesthetic refreshes under ₹3.5 Lakhs.', count: 34 },
-  { id: 'rental', icon: 'key', tint: '#CFEBDD', title: 'Rental-Friendly Upgrades', body: 'Zero-damage surface upgrades & modular movable joinery.', count: 22 },
-  { id: 'luxury', icon: 'award', tint: '#FFD9CC', title: 'Luxury on a Budget', body: 'Layered ambient lighting, fluted trim & architectural paint.', count: 41 },
-  { id: 'indian', icon: 'home', tint: '#DCE9DA', title: 'Modern Indian Homes', body: 'Thoughtful integration of pooja alcoves, vastu flows & balcony gardens.', count: 29 },
-] as const;
 
 export const featuredProjects = [
   { id: 'p1', tag: 'Living & Balcony', title: 'The Serene Japandi Flat', price: '₹14.2 L', where: 'Kokapet Penthouse • 3 BHK', days: 24, image: IMG.living },

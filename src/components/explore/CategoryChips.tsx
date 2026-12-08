@@ -6,9 +6,11 @@ interface Props {
   options: string[];
   selected: string;
   onSelect: (value: string) => void;
+  /** Designs per option, shown after the name. */
+  counts?: Record<string, number>;
 }
 
-export function CategoryChips({ options, selected, onSelect }: Props) {
+export function CategoryChips({ options, selected, onSelect, counts }: Props) {
   return (
     <ScrollView
       horizontal
@@ -17,7 +19,7 @@ export function CategoryChips({ options, selected, onSelect }: Props) {
       accessibilityRole="tablist"
     >
       {options.map((o) => (
-        <Chip key={o} label={o} selected={selected === o} onPress={() => onSelect(o)} />
+        <Chip key={o} label={counts?.[o] ? `${o} · ${counts[o]}` : o} selected={selected === o} onPress={() => onSelect(o)} />
       ))}
     </ScrollView>
   );

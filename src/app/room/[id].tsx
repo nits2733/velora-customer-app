@@ -5,6 +5,8 @@ import { useMemo } from 'react';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MasonryGallery } from '@/components/explore/MasonryGallery';
+import { RichRoomPage } from '@/components/room/RichRoomPage';
+import { roomConfigFor } from '@/content/rooms';
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -25,7 +27,7 @@ const MAX_IDEAS = 8;
  * plan the room with Velora or keep browsing in Explore. Rooms come from the categories API.
  */
 export default function RoomScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, type, style } = useLocalSearchParams<{ id: string; type?: string; style?: string }>();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const categories = useAsync(categoryService.list);
@@ -39,6 +41,16 @@ export default function RoomScreen() {
     [room],
   );
   const loading = categories.loading && !categories.data;
+
+  // Rooms with a full config get the rich page; the rest keep this simple one until they have one.
+  const rich = room ? roomConfigFor(room.name) : null;
+  if (room && rich) {
+    return (
+      <View style={styles.root}>
+        <RichRoomPage config={rich} room={room} categories={categories.data ?? []} initialFilters={{ type, style }} />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.root}>

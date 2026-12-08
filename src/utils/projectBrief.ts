@@ -1,4 +1,5 @@
 import { galleryItems } from '@/content/explore';
+import { allRoomDesigns } from '@/content/rooms';
 import { serviceCatalog } from '@/content/serviceDetails';
 import type { Answers, ItemConfig, ItemSpec, Option, Question, ServiceConfig } from '@/content/serviceDetails/types';
 import type { Brief, ItemEntry } from '@/state/briefStore';
@@ -83,7 +84,7 @@ const serviceDesigns = () => Object.values(serviceCatalog).flatMap((s) => s.insp
 
 export function designsById(ids: string[]): AttachedDesign[] {
   return ids
-    .map((id): AttachedDesign | undefined => galleryItems.find((g) => g.id === id) ?? serviceDesigns().find((g) => g.id === id))
+    .map((id): AttachedDesign | undefined => galleryItems.find((g) => g.id === id) ?? serviceDesigns().find((g) => g.id === id) ?? allRoomDesigns().find((g) => g.id === id))
     .filter((g): g is AttachedDesign => !!g);
 }
 

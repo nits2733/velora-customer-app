@@ -9,7 +9,6 @@ import { FreshInspiration } from '@/components/home/FreshInspiration';
 import { HeroCarousel } from '@/components/home/HeroCarousel';
 import { HomeHeader } from '@/components/home/HomeHeader';
 import { HowItWorks } from '@/components/home/HowItWorks';
-import { IdeasSection } from '@/components/home/IdeasSection';
 import { OfferBanner } from '@/components/home/OfferBanner';
 import { RoomGrid } from '@/components/home/RoomGrid';
 import { SearchBar } from '@/components/home/SearchBar';
@@ -24,6 +23,7 @@ import { useAsync } from '@/hooks/useAsync';
 import { useTopPad } from '@/hooks/useTopPad';
 import { categoryService } from '@/services/categoryService';
 import { useSession } from '@/session/useSession';
+import { SolutionsSection } from '@/components/solutions/SolutionsSection';
 import { colors } from '@/theme';
 
 const goExplore = () => router.push('/explore');
@@ -122,7 +122,7 @@ export default function HomeScreen() {
 
           <Section>
             <SectionHeader title="Ideas for Every Home" subtitle="Curated by need, budget and lifestyle" />
-            <IdeasSection />
+            <SolutionsSection />
           </Section>
 
           <Section>
