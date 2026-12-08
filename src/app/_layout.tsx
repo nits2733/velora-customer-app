@@ -17,7 +17,9 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import '@/config/support'; // fails a release build with no support channel
 import { QueryProvider } from '@/lib/queryClient';
+import { pushService } from '@/services/pushService';
 import { sessionStore } from '@/session/sessionStore';
+import { useSession } from '@/session/useSession';
 import { colors } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -40,6 +42,11 @@ export default function RootLayout() {
   useEffect(() => {
     sessionStore.init();
   }, []);
+
+  const { status } = useSession();
+  useEffect(() => {
+    if (status === 'signedIn') pushService.register();
+  }, [status]);
 
   if (!loaded && !error) return null;
 

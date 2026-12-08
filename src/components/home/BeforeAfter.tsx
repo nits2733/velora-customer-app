@@ -1,6 +1,6 @@
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { AppText } from '@/components/ui/AppText';
@@ -61,8 +61,10 @@ export function BeforeAfter() {
       <GestureDetector gesture={pan}>
         <View style={[styles.stage, { width }]} accessible accessibilityLabel="Before and after comparison. Drag to reveal.">
           {/* AFTER sits underneath, BEFORE is clipped on the left */}
-          <RemoteImage src={beforeAfter.after} width={width} height={HEIGHT} style={StyleSheet.absoluteFill} />
-          <Animated.View style={[styles.beforeClip, afterStyle]}>
+          <View style={StyleSheet.absoluteFill} pointerEvents="none">
+            <RemoteImage src={beforeAfter.after} width={width} height={HEIGHT} style={StyleSheet.absoluteFill} />
+          </View>
+          <Animated.View style={[styles.beforeClip, afterStyle]} pointerEvents="none">
             <RemoteImage src={beforeAfter.before} width={width} height={HEIGHT} style={{ width, height: HEIGHT }} />
           </Animated.View>
           <Animated.View style={[styles.badgeLeft, beforeBadge]} pointerEvents="none">
@@ -111,7 +113,14 @@ const styles = StyleSheet.create({
     borderRadius: radius.sm,
     backgroundColor: colors.surfaceMuted,
   },
-  stage: { height: HEIGHT, borderRadius: radius.xl, overflow: 'hidden', backgroundColor: colors.surfaceMuted },
+  stage: {
+    height: HEIGHT,
+    borderRadius: radius.xl,
+    overflow: 'hidden',
+    backgroundColor: colors.surfaceMuted,
+    // Web: stop the browser's native image drag / text selection from swallowing the pan.
+    ...Platform.select({ web: { userSelect: 'none', touchAction: 'pan-y' } as object, default: {} }),
+  },
   beforeClip: { position: 'absolute', left: 0, top: 0, bottom: 0, overflow: 'hidden' },
   badgeLeft: { position: 'absolute', left: 12, bottom: 12 },
   badgeRight: { position: 'absolute', right: 12, bottom: 12 },

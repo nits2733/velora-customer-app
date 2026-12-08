@@ -35,6 +35,10 @@ export function SearchBar({
   const [local, setLocal] = useState('');
   const focus = useSharedValue(0);
   const goExplore = () => router.push('/explore');
+  const submit = () => {
+    const q = local.trim();
+    router.push(q ? { pathname: '/explore', params: { q } } : '/explore');
+  };
 
   const wrapAnim = useAnimatedStyle(() => ({
     borderColor: interpolateColor(focus.value, [0, 1], ['rgba(31,77,58,0)', colors.forest]),
@@ -47,7 +51,7 @@ export function SearchBar({
       <TextInput
         value={controlled ? value : local}
         onChangeText={controlled ? onChangeText : setLocal}
-        onSubmitEditing={controlled ? undefined : goExplore}
+        onSubmitEditing={controlled ? undefined : submit}
         onFocus={() => focus.set(withTiming(1, { duration: 200 }))}
         onBlur={() => focus.set(withTiming(0, { duration: 200 }))}
         returnKeyType="search"
@@ -60,10 +64,6 @@ export function SearchBar({
       {controlled && value ? (
         <Pressable style={styles.round} accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => onChangeText?.('')}>
           <Feather name="x" size={16} color={colors.ink} />
-        </Pressable>
-      ) : showFilter ? (
-        <Pressable style={styles.round} accessibilityRole="button" accessibilityLabel="Voice search">
-          <Feather name="mic" size={16} color={colors.ink} />
         </Pressable>
       ) : null}
       {showFilter ? <Pressable

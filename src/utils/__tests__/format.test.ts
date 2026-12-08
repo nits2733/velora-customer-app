@@ -1,4 +1,4 @@
-import { formatBudgetCompact, formatBudgetRange, formatDateTime, formatRupees, formatRupeesCompact, formatShortDate } from '../format';
+import { formatBudgetCompact, formatBudgetRange, formatDateTime, formatMonthYear, formatRupees, formatRupeesCompact, formatShortDate } from '../format';
 
 describe('formatBudgetCompact', () => {
   it.each([
@@ -74,5 +74,12 @@ describe('formatDateTime', () => {
 
   it('returns nothing for a value that is not a date', () => {
     expect(formatDateTime('not a date')).toBe('');
+  });
+});
+
+describe('formatMonthYear', () => {
+  it('shows month and year, and nothing for a bad value', () => {
+    expect(formatMonthYear(new Date(2025, 8, 11, 12).toISOString())).toBe('Sep 2025');
+    expect(formatMonthYear('nope')).toBe('');
   });
 });

@@ -18,6 +18,12 @@ export function formatDateTime(iso: string): string {
   return `${d.getDate()} ${MONTHS[d.getMonth()]}, ${hour12}:${pad2(d.getMinutes())} ${hours < 12 ? 'AM' : 'PM'}`;
 }
 
+/** "Sep 2025". For "member since" lines, where the day is noise and the year matters. */
+export function formatMonthYear(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? '' : `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+
 /** "11 Sep" for this year, "11 Sep 2025" for any other. For lists, where the time of day is noise. */
 export function formatShortDate(iso: string, now: Date = new Date()): string {
   const d = new Date(iso);

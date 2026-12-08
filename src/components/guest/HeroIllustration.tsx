@@ -1,5 +1,13 @@
+import { Platform } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { colors } from '@/theme';
+
+// react-native-svg on web forwards native-only a11y props to the DOM and React warns about them.
+const hiddenFromA11y = (
+  Platform.OS === 'web'
+    ? { 'aria-hidden': true }
+    : { accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' }
+) as object;
 
 /** A small house with a tick: decorative, drawn in code so it needs no download and is there on first paint. */
 export function HeroIllustration({ size = 112 }: { size?: number }) {
@@ -8,8 +16,7 @@ export function HeroIllustration({ size = 112 }: { size?: number }) {
       width={size}
       height={size}
       viewBox="0 0 120 120"
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
+      {...hiddenFromA11y}
     >
       <Circle cx="60" cy="60" r="56" fill={colors.forestSoft} />
       <Path d="M30 62 L60 36 L90 62" stroke={colors.forest} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" fill="none" />

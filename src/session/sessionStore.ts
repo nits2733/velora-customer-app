@@ -1,5 +1,6 @@
 import { authService, type AuthTokens } from '@/services/authService';
 import { ApiError, setAccessTokenProvider, setUnauthorizedHandler } from '@/services/apiClient';
+import { pushService } from '@/services/pushService';
 import { tokenStore, type SessionUser } from './tokenStore';
 
 export type SessionStatus = 'loading' | 'signedOut' | 'signedIn';
@@ -85,6 +86,7 @@ export const sessionStore = {
 
   async signOut() {
     const token = refreshToken;
+    await pushService.unregister();
     // End it on the server too, but never leave the customer signed in because that call failed.
     if (token) await authService.logout(token).catch(() => {});
     await clear();

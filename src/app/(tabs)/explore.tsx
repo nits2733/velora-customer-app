@@ -1,5 +1,5 @@
-import { router } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { RefreshControl, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { useAnimatedReaction, useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -44,6 +44,11 @@ export default function ExploreScreen() {
   const scrollRef = useRef<Animated.ScrollView>(null);
   const categories = useAsync(categoryService.list);
   const ex = useExplore();
+  const { q } = useLocalSearchParams<{ q?: string }>();
+  const { update: setFilter } = ex;
+  useEffect(() => {
+    if (typeof q === 'string' && q) setFilter({ query: q });
+  }, [q, setFilter]);
   const [sheetOpen, setSheetOpen] = useState(false);
   const galleryTop = useRef(0);
 

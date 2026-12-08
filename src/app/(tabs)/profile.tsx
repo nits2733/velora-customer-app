@@ -21,7 +21,7 @@ import { useSupport } from '@/hooks/useSupport';
 import { useSession } from '@/session/useSession';
 import { colors, radius, screenGutter, shadow } from '@/theme';
 import { track } from '@/utils/analytics';
-import { formatDateTime } from '@/utils/format';
+import { formatMonthYear } from '@/utils/format';
 import { tabCounts } from '@/utils/requestState';
 
 type Sheet = 'logout' | 'delete' | null;
@@ -126,9 +126,9 @@ export default function ProfileScreen() {
                     {user.phone}
                   </AppText>
                 ) : null}
-                {user?.createdAt ? (
+                {user?.createdAt && formatMonthYear(user.createdAt) ? (
                   <AppText variant="caption" color={colors.inkSoft}>
-                    {t.memberSince(formatDateTime(user.createdAt).split(',')[0])}
+                    {t.memberSince(formatMonthYear(user.createdAt))}
                   </AppText>
                 ) : null}
               </View>

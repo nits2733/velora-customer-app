@@ -23,6 +23,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { useAsync } from '@/hooks/useAsync';
 import { useTopPad } from '@/hooks/useTopPad';
 import { categoryService } from '@/services/categoryService';
+import { useSession } from '@/session/useSession';
 import { colors } from '@/theme';
 
 const goExplore = () => router.push('/explore');
@@ -30,6 +31,8 @@ const goServices = () => router.push('/services');
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
+  const { user } = useSession();
+  const firstName = user?.fullName?.trim().split(/s+/)[0];
   const tabBarSpace = useTabBarSpace();
   const categories = useAsync(categoryService.list);
   const reveal = useRevealScroll();
@@ -66,7 +69,7 @@ export default function HomeScreen() {
           }
         >
           <View style={styles.top}>
-            <HomeHeader firstName={undefined} />
+            <HomeHeader firstName={firstName} />
             <SearchBar />
             <OfferBanner />
           </View>

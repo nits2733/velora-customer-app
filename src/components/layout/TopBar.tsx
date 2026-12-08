@@ -5,7 +5,9 @@ import { StyleSheet, View } from 'react-native';
 import { LocationSheet } from '@/components/layout/LocationSheet';
 import { AppText } from '@/components/ui/AppText';
 import { Pressable } from '@/components/ui/Pressable';
+import { useUnreadCount } from '@/hooks/useAccount';
 import { useLocation } from '@/hooks/useLocation';
+import { useSession } from '@/session/useSession';
 import { colors, radius, screenGutter, shadow } from '@/theme';
 
 interface Props {
@@ -14,8 +16,12 @@ interface Props {
 }
 
 /** Brand + city + notifications + profile row, shared by Home and Explore. */
-export function TopBar({ city, unread = 0 }: Props) {
+export function TopBar({ city, unread: unreadOverride }: Props) {
   const location = useLocation();
+  const { status } = useSession();
+  const signedIn = status === 'signedIn';
+  const fetched = useUnreadCount(signedIn);
+  const unread = unreadOverride ?? (signedIn ? fetched.data ?? 0 : 0);
   const label = city ?? location.label;
   const [picking, setPicking] = useState(false);
   return (
@@ -41,9 +47,9 @@ export function TopBar({ city, unread = 0 }: Props) {
       <View style={styles.actions}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Notifications"
+          accessibilityLabel={unread > 0 ? `Notifications, ${unread} unread` : 'Notifications'}
           style={styles.bell}
-          onPress={() => router.push('/requests')}
+          onPress={() => router.push('/notifications')}
         >
           <Feather name="bell" size={20} color={colors.ink} />
           {unread > 0 ? <View style={styles.bellDot} /> : null}
