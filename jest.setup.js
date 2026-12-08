@@ -31,5 +31,25 @@ jest.mock('react-native-reanimated', () => {
   };
 });
 
+// Device storage: an in-memory stand-in, so stores that persist behave the same under test.
+jest.mock('@react-native-async-storage/async-storage', () => {
+  let data = {};
+  return {
+    __esModule: true,
+    default: {
+      getItem: async (key) => (key in data ? data[key] : null),
+      setItem: async (key, value) => {
+        data[key] = String(value);
+      },
+      removeItem: async (key) => {
+        delete data[key];
+      },
+      clear: async () => {
+        data = {};
+      },
+    },
+  };
+});
+
 // Icons load fonts asynchronously; render them as plain host elements.
 jest.mock('@expo/vector-icons', () => ({ Feather: 'Feather', Ionicons: 'Ionicons' }));

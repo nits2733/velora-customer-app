@@ -13,6 +13,8 @@ module.exports = {
     '^react-native$': '<rootDir>/src/__live__/stubs/react-native.js',
     '^expo-constants$': '<rootDir>/src/__live__/stubs/expo-constants.js',
     '^expo-secure-store$': '<rootDir>/src/__live__/stubs/expo-secure-store.js',
+    '^expo-device$': '<rootDir>/src/__live__/stubs/expo-device.js',
+    '^expo-notifications$': '<rootDir>/src/__live__/stubs/expo-notifications.js',
     '^@/(.*)$': '<rootDir>/src/$1',
   },
 };
