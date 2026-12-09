@@ -2,7 +2,7 @@ import { CLOUD_IMG } from '@/content/images';
 import type { ServiceDesign } from './types';
 
 /**
- * False-ceiling design ideas, by room. These describe kinds of ceiling, not Velora's past projects.
+ * False-ceiling design ideas, by room. These describe kinds of ceiling, not Grihvasu's past projects.
  * PHOTOS NEEDED: add `image` (a real photo of that kind of ceiling) to each entry; a card without one shows a
  * labelled tile instead of a stand-in picture. `itemId` is the room option id, so choosing a room brings its ideas first.
  */

@@ -73,7 +73,7 @@ export async function request<T>(path: string, opts: RequestOptions = {}): Promi
         signal: controller.signal,
       });
     } catch {
-      throw new ApiError('Cannot reach Velora right now. Check your connection.', 0);
+      throw new ApiError('Cannot reach Grihvasu right now. Check your connection.', 0);
     } finally {
       clearTimeout(timer);
     }

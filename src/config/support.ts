@@ -33,7 +33,7 @@ export function parseSupportConfig(
   return { channel: channel as SupportChannel, value: v, hours: hours?.trim() || undefined };
 }
 
-const DEV_FALLBACK: SupportConfig = { channel: 'mailto', value: 'support@velora.invalid' };
+const DEV_FALLBACK: SupportConfig = { channel: 'mailto', value: 'support@grihvasu.invalid' };
 
 export function loadSupportConfig(dev: boolean = __DEV__): SupportConfig | null {
   const parsed = parseSupportConfig(
@@ -66,6 +66,6 @@ export function supportUrl(config: SupportConfig, message?: string): string {
     case 'tel':
       return `tel:${config.value.replace(/[^\d+]/g, '')}`;
     case 'mailto':
-      return `mailto:${config.value}${text ? `?subject=${encodeURIComponent('Velora support')}&body=${text}` : ''}`;
+      return `mailto:${config.value}${text ? `?subject=${encodeURIComponent('Grihvasu support')}&body=${text}` : ''}`;
   }
 }

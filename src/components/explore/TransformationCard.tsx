@@ -1,5 +1,6 @@
 import { Feather } from '@expo/vector-icons';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { ServiceLine } from '@/components/explore/ServiceLine';
 import { AppText } from '@/components/ui/AppText';
 import { Pressable } from '@/components/ui/Pressable';
 import { RemoteImage } from '@/components/ui/RemoteImage';
@@ -12,7 +13,7 @@ const PAD = 12;
 const GAP = 12;
 
 /** One large featured transformation idea followed by a row of two smaller ones. */
-export function Transformations({ onOpen }: { onOpen: (id: string) => void }) {
+export function Transformations({ onOpen, serviceNames }: { onOpen: (id: string) => void; serviceNames?: (item: Transformation) => string[] }) {
   const { width } = useWindowDimensions();
   const inner = width - screenGutter * 2;
   const [featured, ...rest] = transformations;
@@ -37,6 +38,7 @@ export function Transformations({ onOpen }: { onOpen: (id: string) => void }) {
             <AppText variant="caption" color={colors.inkSoft}>
               {featured.detail}
             </AppText>
+            <ServiceLine names={serviceNames?.(featured)} />
           </View>
           <View style={styles.action}>
             <AppText variant="captionStrong">Explore</AppText>
@@ -46,14 +48,14 @@ export function Transformations({ onOpen }: { onOpen: (id: string) => void }) {
       </Pressable>
       <View style={styles.row}>
         {rest.map((t) => (
-          <SmallCard key={t.id} item={t} width={smallW} onOpen={onOpen} />
+          <SmallCard key={t.id} item={t} width={smallW} onOpen={onOpen} services={serviceNames?.(t)} />
         ))}
       </View>
     </View>
   );
 }
 
-function SmallCard({ item, width, onOpen }: { item: Transformation; width: number; onOpen: (id: string) => void }) {
+function SmallCard({ item, width, onOpen, services }: { item: Transformation; width: number; onOpen: (id: string) => void; services?: string[] }) {
   return (
     <Pressable
       style={[styles.small, { width }]}
@@ -69,6 +71,7 @@ function SmallCard({ item, width, onOpen }: { item: Transformation; width: numbe
         <AppText variant="bodyStrong" numberOfLines={2}>
           {item.title}
         </AppText>
+        <ServiceLine names={services} />
       </View>
     </Pressable>
   );

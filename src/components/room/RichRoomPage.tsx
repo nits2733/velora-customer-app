@@ -176,7 +176,7 @@ export function RichRoomPage({ config, categories, room, initialFilters = {} }: 
       </SectionBlock>
 
       <View {...mark('plan')}>
-        <SectionBlock eyebrow="Plan with Velora" title={config.planner.title}>
+        <SectionBlock eyebrow="Plan with Grihvasu" title={config.planner.title}>
           <RoomPlanner config={config} categoryId={room.id} designIds={savedForRoom} />
         </SectionBlock>
       </View>

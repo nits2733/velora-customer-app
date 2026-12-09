@@ -4,7 +4,6 @@ import { strings } from '@/content/strings';
 import * as analytics from '@/utils/analytics';
 import { ProfileGuest } from '../ProfileGuest';
 import { RequestsGuest } from '../RequestsGuest';
-import { SampleRequest } from '../SampleRequest';
 
 jest.mock('expo-haptics', () => ({ impactAsync: jest.fn(() => Promise.resolve()), selectionAsync: jest.fn(() => Promise.resolve()), ImpactFeedbackStyle: { Light: 'light' } }));
 jest.mock('expo-router', () => ({ router: { push: jest.fn(), replace: jest.fn() } }));
@@ -32,6 +31,15 @@ describe('Requests tab, signed out', () => {
     expect(screen.getByLabelText(g.login)).toBeTruthy();
     expect(screen.getByLabelText(g.register)).toBeTruthy();
     expect(screen.getByLabelText(g.browseServices)).toBeTruthy();
+  });
+
+  it('shows four benefits, the new headline and no made-up example request', async () => {
+    await render(<RequestsGuest />);
+    expect(screen.getByText('Your home services, all in one place.')).toBeTruthy();
+    expect(g.requests.benefits).toHaveLength(4);
+    expect(screen.getByText('Quality verification')).toBeTruthy();
+    expect(screen.queryByText(/Request #d+/)).toBeNull();
+    expect(screen.queryByText('Example')).toBeNull();
   });
 
   it('claims nothing the product cannot do', async () => {
@@ -69,26 +77,6 @@ describe('Requests tab, signed out', () => {
   });
 });
 
-describe('the example request', () => {
-  it('is the real card, clearly labelled, and has no buttons to press or focus', async () => {
-    await render(<SampleRequest />);
-
-    expect(screen.getByText(g.example)).toBeTruthy();
-    expect(screen.getByLabelText(g.exampleLabel)).toBeTruthy();
-    expect(screen.getByText('Modular Kitchen')).toBeTruthy();
-    expect(screen.getAllByText('Quotation ready').length).toBeGreaterThan(0);
-    expect(screen.queryAllByRole('button')).toHaveLength(0);
-    expect(screen.queryAllByRole('link')).toHaveLength(0);
-  });
-
-  it('shows no rating or review count, so there is nothing invented to trust', async () => {
-    await render(<SampleRequest />);
-    expect(screen.getByText('Example professional')).toBeTruthy();
-    expect(screen.queryByLabelText(/Rated/)).toBeNull();
-    expect(screen.queryByText(/\(\d+\)/)).toBeNull();
-  });
-});
-
 describe('Profile tab, signed out', () => {
   it('welcomes the guest and offers what works without an account', async () => {
     await render(<ProfileGuest />);
@@ -117,7 +105,7 @@ describe('Profile tab, signed out', () => {
     expect(screen.queryByLabelText(g.rows.terms)).toBeNull();
   });
 
-  it('returns to Profile after login, opens Services from "How Velora works", and browses ideas', async () => {
+  it('returns to Profile after login, opens Services from "How Grihvasu works", and browses ideas', async () => {
     await render(<ProfileGuest />);
     await fireEvent.press(screen.getByLabelText(g.login));
     expect(push).toHaveBeenLastCalledWith({ pathname: '/login', params: { next: '/profile' } });

@@ -1,6 +1,6 @@
 /**
  * "Make More of Your Home" content: eight need-based solutions. Each starts from a problem a customer has, not from a room, a
- * style or a service, and ends in the same managed request as everything else: customers tell Velora what they want, Velora
+ * style or a service, and ends in the same managed request as everything else: customers tell Grihvasu what they want, Grihvasu
  * reviews it and assigns a professional. There are no prices, savings, statistics or design counts here. Examples on the pages
  * come from the real room galleries by the `match` rules, so they are only ever designs that exist.
  */
@@ -15,8 +15,8 @@ const faq = (id: string, question: string, answer: string): FAQItem => ({ id, qu
 
 const commonFaqs: FAQItem[] = [
   faq('commit', 'Is sending a request a commitment?', 'No. A request only starts the review. You decide after you receive the quotation.'),
-  faq('professional', 'Do I choose the professional?', 'No. Velora reviews your request and assigns a suitable professional. You see who is assigned once it happens.'),
-  faq('price', 'When will I know the cost?', 'After Velora assigns a professional and the professional prepares your itemised quotation. Any figure before that would be a guess.'),
+  faq('professional', 'Do I choose the professional?', 'No. Grihvasu reviews your request and assigns a suitable professional. You see who is assigned once it happens.'),
+  faq('price', 'When will I know the cost?', 'After Grihvasu assigns a professional and the professional prepares your itemised quotation. Any figure before that would be a guess.'),
 ];
 
 export const solutions: Solution[] = [
@@ -302,7 +302,7 @@ export const solutions: Solution[] = [
     benefits: ['Start with what matters most.', 'Spread the work over time.', 'Choose alternatives to costly materials.'],
     problem: {
       title: 'A renovation does not have to be done all at once',
-      body: 'Some improvements change daily life more than others. Planning in stages, and choosing look-alike materials where they make sense, helps you spend on what matters. Velora’s quotation shows the effect of each choice, so you decide with the figures in front of you.',
+      body: 'Some improvements change daily life more than others. Planning in stages, and choosing look-alike materials where they make sense, helps you spend on what matters. Grihvasu’s quotation shows the effect of each choice, so you decide with the figures in front of you.',
       situations: [{ title: 'Not knowing which part to do first.', body: '' }, { title: 'A long wish list and a limited budget.', body: '' }, { title: 'Worry that a good result needs the most expensive materials.', body: '' }],
     },
     ideas: [

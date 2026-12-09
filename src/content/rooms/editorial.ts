@@ -221,7 +221,7 @@ editorial['bathroom-spa-travertine'] = {
       y: 0.68,
       title: 'Soaking tub',
       body: 'A deep corner tub set in a tiled surround, with a ledge for towels and a plant, and leaf art on the wall behind.',
-      purpose: 'It makes the room a place to unwind, not only to get clean. A tub needs space, drainage and a strong floor, which Velora checks on site.',
+      purpose: 'It makes the room a place to unwind, not only to get clean. A tub needs space, drainage and a strong floor, which Grihvasu checks on site.',
       finish: 'White acrylic, tiled surround',
       crop: { x: 0.85, y: 0.72, zoom: 2.5 },
     },

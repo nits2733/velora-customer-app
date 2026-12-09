@@ -2,7 +2,7 @@ import { CLOUD_IMG } from '@/content/images';
 import type { ServiceDesign } from './types';
 
 /**
- * Painting ideas: a colour combination, the finish and where it goes. They describe kinds of scheme, not Velora's past
+ * Painting ideas: a colour combination, the finish and where it goes. They describe kinds of scheme, not Grihvasu's past
  * projects. With no photo, a card shows its palette as colour bands; the hex values are illustrative, since real paint
  * shades vary by brand and light. PHOTOS NEEDED: add `image` (a real photo) to show the scheme on a wall.
  * `itemId` is the room option it suits, so choosing a room brings its ideas first.

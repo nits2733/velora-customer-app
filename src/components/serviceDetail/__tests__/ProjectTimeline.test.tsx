@@ -6,7 +6,7 @@ jest.mock('expo-haptics', () => ({ impactAsync: jest.fn(() => Promise.resolve())
 
 describe('How it works', () => {
   it('has four stages that follow the managed request flow', () => {
-    expect(REQUEST_STAGES.map((s) => s.title)).toEqual(['Share your request', 'Velora plans it', 'You decide', 'We deliver']);
+    expect(REQUEST_STAGES.map((s) => s.title)).toEqual(['Share your request', 'Grihvasu plans it', 'You decide', 'We deliver']);
   });
 
   it('never suggests the customer picks a professional or that a quotation is a commitment', () => {

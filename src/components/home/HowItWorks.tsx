@@ -13,7 +13,7 @@ export function HowItWorks() {
           Transparent process
         </AppText>
         <AppText variant="h1" accessibilityRole="header">
-          How Velora Works
+          How Grihvasu Works
         </AppText>
         <AppText variant="body" color={colors.inkSoft} style={styles.sub}>
           A seamless, transparent journey from idea to reality

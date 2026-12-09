@@ -4,7 +4,7 @@ import type { ServiceDesign } from './types';
 
 /**
  * Plumbing fixture and bathroom references, for customers planning new installations. They describe kinds of fixture,
- * not Velora products or past projects. The three bathroom designs already in the library keep their photos; the rest
+ * not Grihvasu products or past projects. The three bathroom designs already in the library keep their photos; the rest
  * show a labelled tile until a real photo is added. PHOTOS NEEDED: add `image` to each entry without one.
  * `itemId` is the area it belongs to, so choosing that area brings its references first.
  */

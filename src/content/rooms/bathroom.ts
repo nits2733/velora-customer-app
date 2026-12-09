@@ -1,12 +1,12 @@
 import { CLOUD_IMG } from '@/content/images';
 /**
- * Bathroom page content. The designs are references: they describe kinds of bathroom, not Velora projects, and can be
+ * Bathroom page content. The designs are references: they describe kinds of bathroom, not Grihvasu projects, and can be
  * adapted to the customer’s room and budget. PHOTOS NEEDED: only one stock photo is a bathroom (IMG.bathroom: a glass
  * shower, rain head, wood-framed mirror and matte black fittings), and it is not travertine, brass or zellige. So only
  * the design it truly matches carries it; the other designs show their colour palette. Never put IMG.bathroom on more
  * than one design. Add a real `image` per design.
  * BUSINESS REVIEW NEEDED: confirm the design details, the element-to-service mapping, and which fixtures, tiles and
- * fittings Velora supplies (the page says none unless a quotation lists them).
+ * fittings Grihvasu supplies (the page says none unless a quotation lists them).
  */
 import { IMG } from '@/content/home';
 import type { RoomBudget, RoomConfig, RoomDesign, RoomSize } from './types';
@@ -195,7 +195,7 @@ export const bathroomConfig: RoomConfig = {
   designs,
   planner: {
     title: 'Let’s plan your bathroom',
-    intro: 'Tell us about your bathroom and what you would like to change. Velora reviews your requirements, assigns a suitable professional and shares an itemised quotation.',
+    intro: 'Tell us about your bathroom and what you would like to change. Grihvasu reviews your requirements, assigns a suitable professional and shares an itemised quotation.',
     typeQuestion: 'What type of bathroom are you planning?',
     typeOptions: [
       { id: 'master', label: 'Master Ensuite' },
@@ -242,13 +242,13 @@ export const bathroomConfig: RoomConfig = {
         options: [{ id: 'none', label: 'None that I know of' }, { id: 'leak', label: 'Leakage' }, { id: 'damp', label: 'Dampness' }, { id: 'drain', label: 'Drainage problem' }, { id: 'unsure', label: 'Not sure' }],
         warn: {
           when: ['leak', 'damp', 'drain', 'unsure'],
-          text: 'New tiles and fittings do not fix a leak or dampness. Velora’s professional assesses the cause first, so the right repair is planned before any finishes.',
+          text: 'New tiles and fittings do not fix a leak or dampness. Grihvasu’s professional assesses the cause first, so the right repair is planned before any finishes.',
         },
       },
       { id: 'technical', label: 'Do the plumbing or electrical points need to change?', noteLabel: 'Technical changes', options: [{ id: 'plumbing', label: 'Plumbing' }, { id: 'electrical', label: 'Electrical' }, { id: 'both', label: 'Both' }, { id: 'none', label: 'Neither' }, { id: 'unsure', label: 'Not sure' }] },
     ],
   },
-  scopeNote: 'Velora designs and coordinates plumbing, tiling-related civil work, carpentry and electrical work. Fixtures, tiles and fittings are not included unless listed in your quotation. Leakage and dampness are assessed before new finishes are planned.',
+  scopeNote: 'Grihvasu designs and coordinates plumbing, tiling-related civil work, carpentry and electrical work. Fixtures, tiles and fittings are not included unless listed in your quotation. Leakage and dampness are assessed before new finishes are planned.',
   services: [
     { key: 'plumbing', blurb: 'Showers, taps, sanitary fittings and drainage' },
     { key: 'full-home', blurb: 'Complete bathroom transformation and civil work' },

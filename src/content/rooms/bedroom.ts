@@ -1,6 +1,6 @@
 import { CLOUD_IMG } from '@/content/images';
 /**
- * Bedroom page content. The designs are references: they describe kinds of bedroom, not Velora projects, and can be
+ * Bedroom page content. The designs are references: they describe kinds of bedroom, not Grihvasu projects, and can be
  * adapted to the customer’s room and budget. PHOTOS NEEDED: only one of the app’s stock photos is actually a bedroom
  * (IMG.bedroom), so only the design it matches has an image; the rest show their colour palette. Add a real `image` to
  * each design to replace that. Never reuse IMG.bedroomSoft here: it is a living room.
@@ -186,7 +186,7 @@ export const bedroomConfig: RoomConfig = {
   designs,
   planner: {
     title: 'Let’s plan your bedroom',
-    intro: 'Tell us about your space and what you would like to change. Velora reviews your requirements, assigns a suitable professional and shares an itemised quotation.',
+    intro: 'Tell us about your space and what you would like to change. Grihvasu reviews your requirements, assigns a suitable professional and shares an itemised quotation.',
     typeQuestion: 'What type of bedroom are you planning?',
     improvements: [
       { id: 'storage', label: 'More storage', work: ['carpentry'] },

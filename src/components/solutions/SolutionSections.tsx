@@ -233,7 +233,7 @@ export function RoomExamples({ solution, categories, attached, onToggled }: Room
   );
 }
 
-/** The Velora services that carry the solution out, as picture cards. Each opens its own page. */
+/** The Grihvasu services that carry the solution out, as picture cards. Each opens its own page. */
 export function RelatedServices({ solution, categories }: { solution: Solution; categories: Category[] }) {
   const { width } = useWindowDimensions();
   const w = width - screenGutter * 2;
@@ -286,8 +286,8 @@ const STEP_HELP = [
   'Pick the rooms you want to improve. You can choose more than one.',
   'What bothers you most? This helps us suggest the right improvements.',
   'Choose the ideas you like. Anything you saved above is already included.',
-  'Optional, but details and photos help Velora give a more accurate quotation. You can skip any of these.',
-  'Check everything, change anything, then send it to Velora. Sending does not commit you to anything.',
+  'Optional, but details and photos help Grihvasu give a more accurate quotation. You can skip any of these.',
+  'Check everything, change anything, then send it to Grihvasu. Sending does not commit you to anything.',
 ] as const;
 const STEPS = ['Your spaces', 'Your challenges', 'Your ideas', 'Your home', 'Review'] as const;
 /** Which step each summary row is changed on, so Review can send the customer back to it. */
@@ -305,7 +305,7 @@ const ROW_STEP: Record<string, number> = {
  * Plan this improvement as five short steps: the spaces, the problems, the ideas, the home (details, photographs, anything
  * else) and a review. Choices live in the solution store, so they survive moving between steps, and every design added above
  * is already attached, so nothing is asked twice. A compact summary can be opened at any step; Review shows it in full with a
- * way back to each answer. Everything goes into one full-home request that Velora reviews; there is no professional to pick.
+ * way back to each answer. Everything goes into one full-home request that Grihvasu reviews; there is no professional to pick.
  */
 export function SolutionPlanner({ solution, selection, onApply }: PlannerProps) {
   const photos = useBrief('full-home').photos;
@@ -415,7 +415,7 @@ export function SolutionPlanner({ solution, selection, onApply }: PlannerProps) 
       {step === 0 ? (
         <View style={styles.group}>
           <AppText variant="body" color={colors.inkSoft}>
-            You do not need to know which furniture or renovation service you need. Tell us what is not working and Velora will plan the rest.
+            You do not need to know which furniture or renovation service you need. Tell us what is not working and Grihvasu will plan the rest.
           </AppText>
           <AppText variant="h3" accessibilityRole="header">
             Which areas of your home need improvement?
@@ -595,7 +595,7 @@ export function SolutionPlanner({ solution, selection, onApply }: PlannerProps) 
           <View style={styles.next}>
             <AppText variant="bodyStrong">What happens next?</AppText>
             <AppText variant="caption" color={colors.inkSoft}>
-              Velora reviews your requirements, assigns a suitable professional and shares an itemised quotation covering the agreed work. You can review it
+              Grihvasu reviews your requirements, assigns a suitable professional and shares an itemised quotation covering the agreed work. You can review it
               before deciding whether to proceed. Submitting a request does not commit you to accepting the quotation.
             </AppText>
           </View>

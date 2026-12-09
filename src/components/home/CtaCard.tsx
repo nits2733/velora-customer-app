@@ -21,12 +21,12 @@ export function CtaCard() {
       </AppText>
       <View style={styles.buttons}>
         <Button
-          label="Get Instant Estimate (Free)"
+          label="Request a Service"
           variant="light"
           onPress={() => router.push('/services')}
           right={<Feather name="arrow-right" size={16} color={colors.forestDeep} />}
         />
-        <Button label="Book Design Consultation" variant="outline" onPress={() => router.push('/requests')} />
+        <Button label="Start a Home Project" variant="outline" onPress={() => router.push({ pathname: '/request/new', params: { service: 'full-home' } })} />
       </View>
     </LinearGradient>
   );

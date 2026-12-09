@@ -1,5 +1,6 @@
 import { Feather } from '@expo/vector-icons';
 import { FlatList, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { ServiceLine } from '@/components/explore/ServiceLine';
 import { AppText } from '@/components/ui/AppText';
 import { HeartButton } from '@/components/ui/HeartButton';
 import { Pressable } from '@/components/ui/Pressable';
@@ -14,9 +15,10 @@ const GAP = 12;
 interface Props {
   items: Moodboard[];
   onOpen: (id: string) => void;
+  serviceNames?: (item: Moodboard) => string[];
 }
 
-export function TrendingCarousel({ items, onOpen }: Props) {
+export function TrendingCarousel({ items, onOpen, serviceNames }: Props) {
   const { width } = useWindowDimensions();
   // ~78% width leaves the next card clearly peeking so the row reads as scrollable.
   const cardW = Math.round((width - screenGutter * 2) * 0.78);
@@ -51,6 +53,7 @@ export function TrendingCarousel({ items, onOpen }: Props) {
                   </AppText>
                 </View>
               </View>
+              <ServiceLine names={serviceNames?.(item)} />
             </View>
           </Pressable>
           <HeartButton

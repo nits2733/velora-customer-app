@@ -2,10 +2,10 @@ import { CLOUD_IMG } from '@/content/images';
 /**
  * Trending Aesthetics content, written for someone who has never heard the style's name. Palettes are illustrative colours, not
  * paint shades. Each style has a photograph (content/images.ts) chosen because it shows that style; a style without one shows
- * its palette instead. Replace them with real project photography when Velora has it.
+ * its palette instead. Replace them with real project photography when Grihvasu has it.
  * BUSINESS REVIEW NEEDED: the rates for Japandi, Contemporary Luxe and Warm Minimalism come from the existing cards;
  * Scandinavian Calm and Earthy Biophilic have no rate, so they show none and offer no estimate. The package scope below is an
- * example of how the rate could be explained, not a verified list of what Velora delivers: confirm every rate, what each line
+ * example of how the rate could be explained, not a verified list of what Grihvasu delivers: confirm every rate, what each line
  * of the turnkey package includes, the measurement basis (carpet, built-up or work area) and the exclusions before publishing.
  */
 import type { Aesthetic } from './types';
@@ -32,7 +32,7 @@ export const aesthetics: Aesthetic[] = [
     keywords: ['Warm wood', 'Soft neutral walls', 'Natural fabrics', 'Uncluttered'],
     palette: ['#F3ECDC', '#D8C7A8', '#B5835A', '#9AA38F'],
     materialsLine: 'Warm wood · Soft walls · Uncluttered',
-    badge: 'Velora’s Pick',
+    badge: 'Grihvasu’s Pick',
     rate: 1450,
     traits: ['warm', 'natural', 'simple', 'neutral', 'calm'],
     notice: [

@@ -5,7 +5,7 @@ import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { Pressable } from '@/components/ui/Pressable';
 import { RemoteImage } from '@/components/ui/RemoteImage';
-import { IMG } from '@/content/home';
+import { CLOUD_IMG } from '@/content/images';
 import { FULL_HOME_ID, fullHome } from '@/content/services';
 import { colors, radius, screenGutter, shadow } from '@/theme';
 import { openService } from './ServiceCard';
@@ -25,12 +25,12 @@ export function FeaturedService({ rooms }: { rooms: string[] }) {
         accessibilityLabel={`${fullHome.name}. ${fullHome.tagline}`}
       >
       <View style={styles.image}>
-        <RemoteImage src={IMG.livingWarm} width={w} height={IMAGE_H} style={StyleSheet.absoluteFill} />
+        <RemoteImage src={CLOUD_IMG.popularFullhomeLivingDiningZoned} width={w} height={IMAGE_H} style={StyleSheet.absoluteFill} />
         <LinearGradient colors={['rgba(8,24,16,0.05)', 'rgba(20,54,38,0.9)']} style={styles.fade} />
         <View style={styles.pill}>
           <Feather name="home" size={12} color={colors.forestDeep} />
           <AppText variant="eyebrow" color={colors.forestDeep}>
-            Featured service
+            Full Home Services
           </AppText>
         </View>
         <AppText variant="h1" color={colors.white} style={styles.title}>
@@ -61,7 +61,7 @@ export function FeaturedService({ rooms }: { rooms: string[] }) {
           </View>
         ) : null}
         <Button
-          label="Explore Renovation"
+          label="Explore full home services"
           onPress={() => openService(FULL_HOME_ID)}
           right={<Feather name="arrow-right" size={16} color={colors.white} />}
         />

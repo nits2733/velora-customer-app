@@ -23,7 +23,7 @@ import { firstSentences } from '@/utils/solutionBrief';
 
 /**
  * One page for every service, driven by `content/serviceDetails`. The configurator here writes to the same draft the
- * request form reads, so nothing is asked twice. Pricing is guidance only: Velora's quotation is the only price.
+ * request form reads, so nothing is asked twice. Pricing is guidance only: Grihvasu's quotation is the only price.
  */
 export default function ServiceDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();

@@ -173,7 +173,7 @@ export default function AestheticScreen() {
           </SectionBlock>
         </View>
 
-        <SectionBlock eyebrow="How it works" title={`How Velora brings ${aesthetic.short} to life`}>
+        <SectionBlock eyebrow="How it works" title={`How Grihvasu brings ${aesthetic.short} to life`}>
           <Process aesthetic={aesthetic} />
         </SectionBlock>
 

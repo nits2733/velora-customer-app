@@ -13,7 +13,7 @@ const IMG_H = 260;
 const MAX_ITEMS = 12;
 
 /**
- * Designs from Velora's library that suit this service. When the customer has picked rooms, only those rooms'
+ * Designs from Grihvasu's library that suit this service. When the customer has picked rooms, only those rooms'
  * designs show, so nobody scrolls past bathrooms while planning a kitchen.
  */
 export function designsFor(filter: InspirationFilter, onlyRooms?: string[]): DesignItem[] {

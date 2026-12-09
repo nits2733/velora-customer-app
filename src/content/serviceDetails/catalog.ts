@@ -1,7 +1,7 @@
 import { CLOUD_IMG } from '@/content/images';
 /**
- * Service page content. Scope, options and process copy are written for Velora's managed model: the customer sends
- * requirements, Velora reviews and assigns a professional, the professional shares a quotation, the customer
+ * Service page content. Scope, options and process copy are written for Grihvasu's managed model: the customer sends
+ * requirements, Grihvasu reviews and assigns a professional, the professional shares a quotation, the customer
  * accepts or declines. BUSINESS REVIEW NEEDED: confirm each service's scope and exclusions before launch.
  *
  * No prices, ratings, project counts or completed-project claims live here. Carpentry, Electrical, Plumbing, False Ceiling and
@@ -20,9 +20,9 @@ import type { Answers, ItemConfig, ItemSpec, Option, RoomWorkConfig, ServiceConf
 const opt = (id: string, label: string, hint?: string, image?: string): Option => ({ id, label, hint, image });
 const has = (value: string | string[] | undefined, id: string) => (Array.isArray(value) ? value.includes(id) : value === id);
 
-const standardTimeline = (assessment: string, assessmentTitle = 'Site assessment', assigned = 'Velora matches your request to a professional. You do not need to search or choose.', quotation = 'You receive an itemised quotation in the app, listing included work, optional items and exclusions.', first = 'Share what you need, where, and when. It takes a few minutes.', handover = 'The finished work is checked with you before the job is closed.'): TimelineStep[] => [
+const standardTimeline = (assessment: string, assessmentTitle = 'Site assessment', assigned = 'Grihvasu matches your request to a professional. You do not need to search or choose.', quotation = 'You receive an itemised quotation in the app, listing included work, optional items and exclusions.', first = 'Share what you need, where, and when. It takes a few minutes.', handover = 'The finished work is checked with you before the job is closed.'): TimelineStep[] => [
   { title: 'You send your requirements', body: first },
-  { title: 'Velora reviews your request', body: 'The Velora team checks the brief and may call to clarify details.' },
+  { title: 'Grihvasu reviews your request', body: 'The Grihvasu team checks the brief and may call to clarify details.' },
   { title: 'A suitable professional is assigned', body: assigned },
   { title: assessmentTitle, body: assessment },
   { title: 'Quotation is shared', body: quotation },
@@ -76,9 +76,9 @@ const fullHome: ServiceConfig = {
   name: 'Full Home Renovation',
   category: 'Managed renovation',
   icon: 'home',
-  tagline: 'One brief, one managed project. Velora coordinates the whole home.',
+  tagline: 'One brief, one managed project. Grihvasu coordinates the whole home.',
   overview:
-    'Tell us which rooms you want to change and what each needs. Velora reviews your brief, assigns a suitable professional and shares one quotation covering the scope you chose.',
+    'Tell us which rooms you want to change and what each needs. Grihvasu reviews your brief, assigns a suitable professional and shares one quotation covering the scope you chose.',
   heroImages: [CLOUD_IMG.popularCarpentryTvUnitWall, CLOUD_IMG.popularKitchenWhiteLayout, CLOUD_IMG.popularCeilingLayeredStepped, CLOUD_IMG.popularCarpentryWardrobeWalkin],
   included: [
     { title: 'Room-by-room planning', body: 'Layout and design direction for each space you select.', image: CLOUD_IMG.popularCarpentryTvUnitWall },
@@ -110,10 +110,10 @@ const fullHome: ServiceConfig = {
   quoteSummary: "You receive one consolidated, itemised quotation covering the whole renovation scope you selected.",
   timeline: standardTimeline('The assigned professional visits the property with you before preparing the quotation.'),
   faqs: [
-    { id: 'fh1', question: 'Do I choose the professional?', answer: 'No. Velora reviews your request and assigns a suitable professional. You see who is assigned once it happens.' },
+    { id: 'fh1', question: 'Do I choose the professional?', answer: 'No. Grihvasu reviews your request and assigns a suitable professional. You see who is assigned once it happens.' },
     { id: 'fh2', question: 'Is submitting a request a commitment?', answer: 'No. A request only starts the review. You decide after you receive the quotation.' },
     { id: 'fh3', question: 'Can I renovate only some rooms?', answer: 'Yes. Select only the rooms you want. You can add more rooms later with a new request.' },
-    { id: 'fh4', question: 'When will I know the cost?', answer: 'After Velora assigns a professional and the professional prepares your quotation. Any estimate before that would be a guess.' },
+    { id: 'fh4', question: 'When will I know the cost?', answer: 'After Grihvasu assigns a professional and the professional prepares your quotation. Any estimate before that would be a guess.' },
   ],
   related: ['modular kitchen', 'painting', 'false ceiling'],
   areaHint: 'Total carpet area of the home',
@@ -125,7 +125,7 @@ const carpentryMaterials: Option[] = [
   { id: 'mdf', label: 'MDF', hint: 'Smooth engineered board that takes paint and routed designs well.', icon: 'square' },
   { id: 'solid', label: 'Solid wood', hint: 'Natural grain and a long life. Costs more and needs some care.', icon: 'feather' },
   { id: 'hdhmr', label: 'HDHMR', hint: 'High-density board with better moisture resistance.', icon: 'shield' },
-  { id: 'advice', label: 'Not sure', hint: 'Let Velora recommend a material for your furniture, use and budget.', icon: 'help-circle' },
+  { id: 'advice', label: 'Not sure', hint: 'Let Grihvasu recommend a material for your furniture, use and budget.', icon: 'help-circle' },
 ];
 
 const carpentryFinishes: Option[] = [
@@ -133,7 +133,7 @@ const carpentryFinishes: Option[] = [
   { id: 'veneer', label: 'Veneer', hint: 'A thin layer of real wood for a natural look.', icon: 'feather' },
   { id: 'pu', label: 'PU paint', hint: 'Smooth painted finish in any colour.', icon: 'droplet' },
   { id: 'acrylic', label: 'Acrylic', hint: 'High-gloss, glass-like finish.', icon: 'sun' },
-  { id: 'advice', label: 'Not sure', hint: 'Let Velora recommend a finish.', icon: 'help-circle' },
+  { id: 'advice', label: 'Not sure', hint: 'Let Grihvasu recommend a finish.', icon: 'help-circle' },
 ];
 
 const carpentryRooms: Option[] = [
@@ -220,7 +220,7 @@ const carpentry: ServiceConfig = {
   icon: 'tool',
   tagline: 'Wardrobes, TV units, furniture and repairs, made to fit your space.',
   overview:
-    'From custom wardrobes and TV units to furniture, partitions and repairs, plan carpentry work that fits your space. Choose your furniture type, preferred materials and finishes. Velora assigns a suitable professional who measures your space and shares an itemised quotation.',
+    'From custom wardrobes and TV units to furniture, partitions and repairs, plan carpentry work that fits your space. Choose your furniture type, preferred materials and finishes. Grihvasu assigns a suitable professional who measures your space and shares an itemised quotation.',
   heroImages: [CLOUD_IMG.servicesCarpentry1, CLOUD_IMG.servicesCarpentry2, CLOUD_IMG.servicesCarpentry3, CLOUD_IMG.servicesCarpentry4],
   included: [
     { title: 'Wardrobes and storage', body: 'Sliding or hinged wardrobes, shelves, drawers and storage solutions designed around your space.', image: CLOUD_IMG.popularCarpentryWardrobeStorage },
@@ -273,16 +273,16 @@ const carpentry: ServiceConfig = {
     { factor: 'Installation and removal', meaning: 'Fitting, and dismantling or removing existing furniture, where it applies.' },
   ],
   pricingNote: 'Dimensions and material choices are confirmed during the site measurement, so the quotation reflects the real job.',
-  quoteSummary: 'After your requirements are reviewed and the professional completes the site measurement, Velora shares an itemised quotation in the app. You can review, accept or decline it.',
+  quoteSummary: 'After your requirements are reviewed and the professional completes the site measurement, Grihvasu shares an itemised quotation in the app. You can review, accept or decline it.',
   timeline: standardTimeline(
     'The professional measures the space and confirms the dimensions, materials and design requirements.',
     'Site measurement and design confirmation',
-    'Velora assigns a suitable carpentry professional based on your requirements.',
+    'Grihvasu assigns a suitable carpentry professional based on your requirements.',
   ),
   faqs: [
     { id: 'c1', question: 'Do I need exact measurements before submitting a request?', answer: 'No. Approximate sizes, or Not sure, are fine. The professional measures on site and confirms the dimensions.' },
     { id: 'c2', question: 'Can I send photos of furniture designs I like?', answer: 'Yes. Add photos in the attachments step, or choose designs in the inspiration section and they go with your request.' },
-    { id: 'c3', question: 'Which material is best for my furniture?', answer: 'It depends on the piece, where it sits and your budget. Choose Not sure and Velora will recommend one.' },
+    { id: 'c3', question: 'Which material is best for my furniture?', answer: 'It depends on the piece, where it sits and your budget. Choose Not sure and Grihvasu will recommend one.' },
     { id: 'c4', question: 'Can you make furniture in custom dimensions?', answer: 'Yes. Enter the width, height and depth you want. The professional confirms them when measuring.' },
     { id: 'c5', question: 'Can you repair or modify existing furniture?', answer: 'Yes. Choose Repair or modification, say what is wrong, and add photos if you can.' },
     { id: 'c6', question: 'Can I request multiple furniture items together?', answer: 'Yes. Select everything you need, such as a wardrobe, a TV unit and a study table, and set the details for each.' },
@@ -366,7 +366,7 @@ const falseCeiling: ServiceConfig = {
   icon: 'layers',
   tagline: 'Ceiling designs and lighting planned room by room.',
   overview:
-    'Transform your rooms with ceiling designs that complement your interiors. Choose your preferred ceiling style, materials and lighting requirements. Velora assigns a suitable professional who assesses ceiling height, existing services and installation requirements before sharing an itemised quotation.',
+    'Transform your rooms with ceiling designs that complement your interiors. Choose your preferred ceiling style, materials and lighting requirements. Grihvasu assigns a suitable professional who assesses ceiling height, existing services and installation requirements before sharing an itemised quotation.',
   heroImages: [CLOUD_IMG.servicesFalseCeiling1, CLOUD_IMG.servicesFalseCeiling2, CLOUD_IMG.servicesFalseCeiling3],
   included: [
     { title: 'Ceiling framing and boards', body: 'Ceiling framework, gypsum or POP boards, joints and surface finishing for a clean, level appearance, as specified in your quotation.', image: CLOUD_IMG.popularCeilingDrywallBoards },
@@ -415,11 +415,11 @@ const falseCeiling: ServiceConfig = {
     { factor: 'Height and access', meaning: 'Ceiling height and how easily the work area can be reached.' },
   ],
   pricingNote: 'The quotation keeps ceiling work, lighting-related work and optional additions on separate lines. Technical feasibility is confirmed after the site assessment.',
-  quoteSummary: 'After your request is reviewed and the assigned professional completes the site assessment, Velora shares an itemised quotation covering your selected work.',
+  quoteSummary: 'After your request is reviewed and the assigned professional completes the site assessment, Grihvasu shares an itemised quotation covering your selected work.',
   timeline: standardTimeline(
     'The assigned professional checks ceiling height, existing conditions, wiring routes and services above the ceiling, then confirms what is technically feasible.',
     'Site assessment',
-    'Velora matches your request to a suitable professional. You do not need to search or choose.',
+    'Grihvasu matches your request to a suitable professional. You do not need to search or choose.',
     'You receive an itemised quotation covering the selected ceiling work, lighting provisions and optional additions.',
     'Select the rooms, ceiling styles and lighting preferences you want.',
   ),
@@ -495,7 +495,7 @@ const electricalConfig: ItemConfig = {
 };
 
 const electricalSafety =
-  'Sparks, a burning smell or exposed live wiring are urgent. If it is safe to do so, switch off the supply at the main switch, keep away from the area and call your electricity provider’s emergency number. Velora requests are reviewed in order and are not an emergency call-out service.';
+  'Sparks, a burning smell or exposed live wiring are urgent. If it is safe to do so, switch off the supply at the main switch, keep away from the area and call your electricity provider’s emergency number. Grihvasu requests are reviewed in order and are not an emergency call-out service.';
 
 const electrical: ServiceConfig = {
   key: 'electrical',
@@ -504,7 +504,7 @@ const electrical: ServiceConfig = {
   icon: 'zap',
   tagline: 'Safe, tidy wiring, switches and lighting. Just tell us what you need.',
   overview:
-    'From new wiring and switchboard installations to lighting, fans and electrical repairs, tell us what your home needs. Share the condition of your existing electrical installation and your preferred requirements. Velora assigns a suitable electrician who inspects the site before preparing an itemised quotation.',
+    'From new wiring and switchboard installations to lighting, fans and electrical repairs, tell us what your home needs. Share the condition of your existing electrical installation and your preferred requirements. Grihvasu assigns a suitable electrician who inspects the site before preparing an itemised quotation.',
   heroImages: [CLOUD_IMG.servicesElectrical1, CLOUD_IMG.servicesElectrical2, CLOUD_IMG.servicesElectrical3, CLOUD_IMG.servicesElectrical4],
   included: [
     { title: 'Wiring and rewiring', body: 'New concealed wiring, additional electrical points or replacement of existing wiring, based on the condition of your installation.', image: CLOUD_IMG.popularElecWiring },
@@ -682,11 +682,11 @@ const electrical: ServiceConfig = {
     { factor: 'Wall restoration', meaning: 'Chasing, patching and finishing associated with concealed wiring, where applicable.' },
   ],
   pricingNote: 'Supply of products is shown separately from installation work, so you can see exactly what each part covers.',
-  quoteSummary: 'After your request is reviewed and the assigned electrician completes the site inspection, Velora shares an itemised quotation covering the selected electrical work.',
+  quoteSummary: 'After your request is reviewed and the assigned electrician completes the site inspection, Grihvasu shares an itemised quotation covering the selected electrical work.',
   timeline: standardTimeline(
     'The assigned electrician inspects the existing wiring, electrical points, distribution board and load requirements relevant to the work.',
     'Site assessment',
-    'Velora matches your request to a suitable electrician. You do not need to search for or choose professionals.',
+    'Grihvasu matches your request to a suitable electrician. You do not need to search for or choose professionals.',
     undefined,
     'Tell us what electrical work you need, which rooms are involved and the condition of your existing wiring.',
     'The completed electrical work is checked with you, including appropriate testing and safety checks, before the job is closed.',
@@ -713,7 +713,7 @@ const modularKitchen: ServiceConfig = {
   icon: 'grid',
   tagline: 'A kitchen planned around your space, your cooking and your storage.',
   overview:
-    'Design a kitchen that fits your space, cooking habits and storage needs. Choose your preferred layout, materials, finishes and accessories. Velora assigns a suitable professional who measures your kitchen and plans the design around your requirements before sharing an itemised quotation.',
+    'Design a kitchen that fits your space, cooking habits and storage needs. Choose your preferred layout, materials, finishes and accessories. Grihvasu assigns a suitable professional who measures your kitchen and plans the design around your requirements before sharing an itemised quotation.',
   heroImages: [CLOUD_IMG.servicesModularKitchen1, CLOUD_IMG.servicesModularKitchen2, CLOUD_IMG.servicesModularKitchen3],
   included: [
     { title: 'Layout planning', body: 'A kitchen layout designed around your available space, appliances, storage requirements and cooking preferences.', image: CLOUD_IMG.popularKitchenWhiteLayout },
@@ -747,7 +747,7 @@ const modularKitchen: ServiceConfig = {
         { id: 'u', label: 'U-shaped', hint: 'Three connected walls', diagram: 'u' },
         { id: 'parallel', label: 'Parallel', hint: 'Two facing counters', diagram: 'parallel' },
         { id: 'island', label: 'Island', hint: 'With a central counter', diagram: 'island' },
-        { id: 'advice', label: 'Need advice', hint: 'Let Velora recommend a suitable layout', icon: 'help-circle' },
+        { id: 'advice', label: 'Need advice', hint: 'Let Grihvasu recommend a suitable layout', icon: 'help-circle' },
       ],
     },
     { id: 'size', kind: 'text', label: 'Approximate kitchen size', hint: 'For example: 10 ft x 8 ft', group: 'Step 1 · Choose your layout', placeholder: '10 ft x 8 ft', maxLength: 100 },
@@ -819,7 +819,7 @@ const modularKitchen: ServiceConfig = {
         { id: 'plywood', label: 'Plywood', hint: 'Strong, versatile engineered wood used widely in kitchens', icon: 'layers' },
         { id: 'hdhmr', label: 'HDHMR', hint: 'High-density board with better moisture resistance', icon: 'shield' },
         { id: 'mdf', label: 'MDF', hint: 'Smooth board that takes paint well, best kept away from water', icon: 'square' },
-        { id: 'advice', label: 'Need advice', hint: 'Let Velora recommend one', icon: 'help-circle' },
+        { id: 'advice', label: 'Need advice', hint: 'Let Grihvasu recommend one', icon: 'help-circle' },
       ],
     },
     {
@@ -832,7 +832,7 @@ const modularKitchen: ServiceConfig = {
         { id: 'acrylic', label: 'Acrylic', hint: 'Glossy, glass-like finish', icon: 'sun' },
         { id: 'pu', label: 'PU paint', hint: 'Smooth painted finish in any colour', icon: 'droplet' },
         { id: 'veneer', label: 'Veneer', hint: 'A thin layer of real wood', icon: 'feather' },
-        { id: 'advice', label: 'Need advice', hint: 'Let Velora recommend one', icon: 'help-circle' },
+        { id: 'advice', label: 'Need advice', hint: 'Let Grihvasu recommend one', icon: 'help-circle' },
       ],
     },
     { id: 'shutterColour', kind: 'text', label: 'Preferred shutter colours', hint: 'Optional.', group: 'Step 2 · Choose your materials', placeholder: 'For example: warm white upper units, sage green base units', maxLength: 150 },
@@ -970,7 +970,7 @@ const modularKitchen: ServiceConfig = {
   timeline: standardTimeline(
     'The assigned professional measures the kitchen, checks existing plumbing and electrical points, and confirms the layout and design requirements.',
     'Site assessment and measurement',
-    'Velora matches your request to a suitable professional. You do not need to search for or choose professionals.',
+    'Grihvasu matches your request to a suitable professional. You do not need to search for or choose professionals.',
     undefined,
     'Choose your kitchen layout, materials, finishes, appliances and storage preferences.',
     'The completed kitchen is checked with you before the job is closed.',
@@ -1048,7 +1048,7 @@ const painting: ServiceConfig = {
   icon: 'edit-3',
   tagline: 'Colours and finishes that suit your style, on walls that are properly prepared.',
   overview:
-    'Refresh your home with colours and finishes that suit your style. Tell us what surfaces need painting, their current condition and the colours you prefer. Velora assigns a suitable professional who inspects the surfaces, assesses preparation requirements and shares an itemised quotation.',
+    'Refresh your home with colours and finishes that suit your style. Tell us what surfaces need painting, their current condition and the colours you prefer. Grihvasu assigns a suitable professional who inspects the surfaces, assesses preparation requirements and shares an itemised quotation.',
   heroImages: [CLOUD_IMG.popularPaintingAccentRed, CLOUD_IMG.popularPaintingLimewash, CLOUD_IMG.popularPaintingRoller, CLOUD_IMG.popularPaintingExterior],
   included: [
     { title: 'Surface preparation', body: 'Scraping, sanding, filling, putty and priming as required to prepare the surfaces for painting. What is needed depends on the actual condition of your walls.', image: CLOUD_IMG.popularPaintingSurfacePrep },
@@ -1212,7 +1212,7 @@ const painting: ServiceConfig = {
   timeline: standardTimeline(
     'The assigned painter inspects the surfaces, checks their condition and measures the paintable area, so preparation and painting requirements can be confirmed.',
     'Site assessment',
-    'Velora matches your request to a suitable painting professional. You do not need to search for or choose professionals.',
+    'Grihvasu matches your request to a suitable painting professional. You do not need to search for or choose professionals.',
     undefined,
     'Tell us what needs painting, where, and which colours and finishes you prefer.',
     'The completed painting work is checked with you before the job is closed.',
@@ -1285,7 +1285,7 @@ const plumbingConfig: ItemConfig = {
 const isInstall = (a: Answers) => ["bathroom","kitchen","pipeline","fittings","geyser","tank"].some((w) => has(a.work, w));
 
 const plumbingSafety =
-  'If water is leaking near electrical equipment or sockets, keep away from that area, and switch off the power at the main switch only if it is safe to do so. Turn off the water at the main valve if you can. Velora requests are reviewed in order and are not an emergency call-out service, so for a serious flood or any risk of shock, call a licensed professional or your local emergency number.';
+  'If water is leaking near electrical equipment or sockets, keep away from that area, and switch off the power at the main switch only if it is safe to do so. Turn off the water at the main valve if you can. Grihvasu requests are reviewed in order and are not an emergency call-out service, so for a serious flood or any risk of shock, call a licensed professional or your local emergency number.';
 
 const plumbing: ServiceConfig = {
   key: 'plumbing',
@@ -1294,7 +1294,7 @@ const plumbing: ServiceConfig = {
   icon: 'droplet',
   tagline: 'Tell us what is wrong or what you want fitted. We will take it from there.',
   overview:
-    'From leaking pipes and blocked drains to bathroom fittings and new pipeline installations, tell us what needs fixing or installing. Describe the issue, select the affected area and share photographs if available. Velora assigns a suitable plumber who inspects the work before preparing an itemised quotation.',
+    'From leaking pipes and blocked drains to bathroom fittings and new pipeline installations, tell us what needs fixing or installing. Describe the issue, select the affected area and share photographs if available. Grihvasu assigns a suitable plumber who inspects the work before preparing an itemised quotation.',
   heroImages: [CLOUD_IMG.servicesPlumbing1, CLOUD_IMG.servicesPlumbing2, CLOUD_IMG.servicesPlumbing3],
   included: [
     { title: 'Leak detection and repair', body: 'Inspection and repair of leaks in pipes, taps, joints and plumbing connections.', image: CLOUD_IMG.popularPlumbLeakPipe },
@@ -1504,13 +1504,13 @@ const plumbing: ServiceConfig = {
     { factor: 'Accessibility', meaning: 'How easily the professional can reach the affected area.' },
     { factor: 'Additional work', meaning: 'Wall or floor breaking, restoration, waterproofing and other related work, where applicable.' },
   ],
-  // BUSINESS REVIEW NEEDED: state Velora's actual inspection or visit charge policy here, and show any charge before a visit is confirmed.
+  // BUSINESS REVIEW NEEDED: state Grihvasu's actual inspection or visit charge policy here, and show any charge before a visit is confirmed.
   pricingNote: 'Any inspection or visit charge, where applicable, is communicated before the visit is scheduled.',
   quoteSummary: 'You receive an itemised quotation covering the plumbing work you selected.',
   timeline: [
     { title: 'You describe the problem or work', body: 'Share what needs fixing or installing, where it is and how urgent it is. Add photos if you have them.' },
-    { title: 'Velora reviews your request', body: 'The Velora team checks the details and may contact you for additional information.' },
-    { title: 'A suitable professional is assigned', body: 'Velora matches your request to a suitable plumber. You do not need to search for or choose professionals.' },
+    { title: 'Grihvasu reviews your request', body: 'The Grihvasu team checks the details and may contact you for additional information.' },
+    { title: 'A suitable professional is assigned', body: 'Grihvasu matches your request to a suitable plumber. You do not need to search for or choose professionals.' },
     { title: 'Site inspection', body: 'The assigned plumber inspects the affected area, identifies the work required and checks the relevant plumbing connections.' },
     { title: 'Quotation is shared', body: 'You receive an itemised quotation in the app, listing included work, optional items and exclusions.' },
     { title: 'You accept or decline', body: 'Review the quotation and decide whether to proceed.' },
@@ -1518,8 +1518,8 @@ const plumbing: ServiceConfig = {
     { title: 'Quality check and handover', body: 'The completed plumbing work is checked with you before the job is closed.' },
   ],
   faqs: [
-    { id: 'pl1', question: 'What should I do if there is an active water leak?', answer: 'Turn off the water at the main valve if you can, and keep away from electrical equipment. Then send a request marked Urgent with photos. Velora is not an emergency call-out service.' },
-    { id: 'pl2', question: 'How quickly can Velora arrange an urgent plumbing visit?', answer: 'Urgent requests are marked so the team sees them first, but Velora cannot promise emergency or same-day dispatch. For a serious flood, call a licensed plumber directly.' },
+    { id: 'pl1', question: 'What should I do if there is an active water leak?', answer: 'Turn off the water at the main valve if you can, and keep away from electrical equipment. Then send a request marked Urgent with photos. Grihvasu is not an emergency call-out service.' },
+    { id: 'pl2', question: 'How quickly can Grihvasu arrange an urgent plumbing visit?', answer: 'Urgent requests are marked so the team sees them first, but Grihvasu cannot promise emergency or same-day dispatch. For a serious flood, call a licensed plumber directly.' },
     { id: 'pl3', question: 'Why should I upload photos?', answer: 'Photos help the plumber understand the problem and what to bring before the visit.' },
     { id: 'pl4', question: 'Will I pay for the inspection?', answer: 'Any inspection or visit charge, where one applies, is communicated before the visit is scheduled, and any charge appears in your quotation.' },
     { id: 'pl5', question: 'Are plumbing fixtures and replacement parts included?', answer: 'Only if they are listed in your quotation. Tell us if you already have the fittings or want help choosing them.' },
@@ -1545,8 +1545,8 @@ export function genericConfig(name: string, description: string | null, key: str
     name,
     category: 'Service',
     icon: 'tool',
-    tagline: description ?? `Tell Velora what you need for ${name.toLowerCase()}.`,
-    overview: description ?? `Describe the job. Velora reviews your request, assigns a suitable professional and shares a quotation.`,
+    tagline: description ?? `Tell Grihvasu what you need for ${name.toLowerCase()}.`,
+    overview: description ?? `Describe the job. Grihvasu reviews your request, assigns a suitable professional and shares a quotation.`,
     heroImages: [IMG.livingModern],
     included: [],
     addOns: [],

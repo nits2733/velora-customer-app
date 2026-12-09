@@ -3,10 +3,9 @@ import { strings } from '@/content/strings';
 import { track } from '@/utils/analytics';
 import { BenefitRows } from './BenefitRows';
 import { HeroIllustration } from './HeroIllustration';
-import { SampleRequest } from './SampleRequest';
 import { SignedOutHero } from './SignedOutHero';
 
-/** The Requests tab for someone who is not logged in: what it is for, what it will show, and a real-looking example. */
+/** The Requests tab for someone who is not logged in: what it is for, and what it will show once they have made a request. */
 export function RequestsGuest() {
   const g = strings.guest.requests;
   useEffect(() => {
@@ -16,7 +15,6 @@ export function RequestsGuest() {
   return (
     <SignedOutHero source="requests" next="/requests" visual={<HeroIllustration />} headline={g.headline} support={g.support} browseLink>
       <BenefitRows title={g.benefitsTitle} benefits={g.benefits} />
-      <SampleRequest />
     </SignedOutHero>
   );
 }

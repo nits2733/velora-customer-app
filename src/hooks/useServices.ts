@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { IMG } from '@/content/home';
-import { ALL_SERVICES, OTHER_GROUP, RENOVATION_GROUP, defaultServiceIcon, fullHome, heroPromos, serviceGroups, serviceMeta, type HeroPromo, type IconName } from '@/content/services';
+import { ALL_SERVICES, OTHER_GROUP, defaultServiceIcon, fullHome, heroPromos, serviceMeta, serviceOrder, type HeroPromo, type IconName } from '@/content/services';
 import type { Category } from '@/types/api';
 
 export interface ServiceItem {
@@ -12,6 +12,8 @@ export interface ServiceItem {
   keywords: string[];
   image: string;
   blurb: string;
+  scope: string;
+  jobs: string[];
 }
 
 export type ResolvedPromo = HeroPromo & { serviceId?: number };
@@ -27,6 +29,8 @@ function toService(c: Category): ServiceItem {
     keywords: meta?.keywords ?? [],
     image: c.imageUrl ?? meta?.image ?? IMG.shell,
     blurb: meta?.blurb ?? c.description ?? '',
+    scope: meta?.scope ?? c.description ?? '',
+    jobs: meta?.jobs ?? [],
   };
 }
 
@@ -36,46 +40,51 @@ const matches = (query: string, fields: string[]) => {
   return terms.every((t) => hay.includes(t));
 };
 
-/** Search + group filtering over the individual services returned by the categories API. */
+const rank = (name: string) => {
+  const i = serviceOrder.indexOf(name.toLowerCase());
+  return i < 0 ? serviceOrder.length : i;
+};
+
+/** Search + one-level service filtering over the individual services returned by the categories API. */
 export function useServices(categories: Category[] | null) {
   const [query, setQuery] = useState('');
+  /** The chosen service name, or ALL_SERVICES. Kept as `group` so callers need no change. */
   const [group, setGroup] = useState(ALL_SERVICES);
 
   const services = useMemo(
-    () => (categories ?? []).filter((c) => c.serviceGroup === 'INDIVIDUAL_SERVICE').map(toService),
+    () =>
+      (categories ?? [])
+        .filter((c) => c.serviceGroup === 'INDIVIDUAL_SERVICE')
+        .map(toService)
+        .sort((x, y) => rank(x.name) - rank(y.name)),
     [categories],
   );
 
-  /** Only groups that actually contain a service, so no chip leads to an empty list. */
-  const groups = useMemo(() => {
-    const present = new Set(services.map((s) => s.group));
-    return [ALL_SERVICES, RENOVATION_GROUP, ...[...serviceGroups, OTHER_GROUP].filter((g) => present.has(g))];
-  }, [services]);
+  /** One chip per live service, so no chip leads to an empty list. */
+  const groups = useMemo(() => [ALL_SERVICES, ...services.map((s) => s.name)], [services]);
 
   const visible = useMemo(
     () =>
-      group === RENOVATION_GROUP
-        ? []
-        : services.filter(
-            (s) => (group === ALL_SERVICES || s.group === group) && (!query.trim() || matches(query, [s.name, s.description, s.group, ...s.keywords])),
-          ),
+      services.filter(
+        (s) =>
+          (group === ALL_SERVICES || s.name === group) &&
+          (!query.trim() || matches(query, [s.name, s.description, s.scope, ...s.jobs, ...s.keywords])),
+      ),
     [services, group, query],
   );
 
-  const showFeatured =
-    (group === ALL_SERVICES || group === RENOVATION_GROUP) && (!query.trim() || matches(query, [fullHome.name, fullHome.tagline, ...fullHome.keywords]));
+  const showFeatured = group === ALL_SERVICES && (!query.trim() || matches(query, [fullHome.name, fullHome.tagline, ...fullHome.keywords]));
 
   /** Hero promos whose target exists in the live catalogue. */
   const promos = useMemo<ResolvedPromo[]>(
     () =>
       heroPromos.flatMap((p) => {
         if (p.target.kind === 'home') return [p];
-        if (p.target.kind === 'group') return groups.includes(p.target.group) ? [p] : [];
         const name = p.target.name;
         const hit = services.find((x) => x.name.toLowerCase() === name);
         return hit ? [{ ...p, serviceId: hit.id }] : [];
       }),
-    [services, groups],
+    [services],
   );
 
   const reset = () => {

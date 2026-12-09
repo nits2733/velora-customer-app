@@ -55,7 +55,7 @@ export interface DesignMatch {
 
 /**
  * One need-based way to improve a home: a problem the customer has, the practical ideas that address it, how it helps in each
- * room, and which Velora services carry it out. A new solution is a new entry in `data.ts`; the card, the page and the planner
+ * room, and which Grihvasu services carry it out. A new solution is a new entry in `data.ts`; the card, the page and the planner
  * do not change. Nothing here is a statistic, a price, a saving or a design count: examples come from the real room galleries.
  */
 export interface Solution {

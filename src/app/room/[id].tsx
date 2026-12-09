@@ -24,7 +24,7 @@ const MAX_IDEAS = 8;
 
 /**
  * One room: its description, the design ideas for that room, and the two things a customer can do next,
- * plan the room with Velora or keep browsing in Explore. Rooms come from the categories API.
+ * plan the room with Grihvasu or keep browsing in Explore. Rooms come from the categories API.
  */
 export default function RoomScreen() {
   const { id, type, style } = useLocalSearchParams<{ id: string; type?: string; style?: string }>();
@@ -104,7 +104,7 @@ export default function RoomScreen() {
 
               <View style={styles.actions}>
                 <Button
-                  label={`Plan my ${room.name.toLowerCase()} with Velora`}
+                  label={`Plan my ${room.name.toLowerCase()} with Grihvasu`}
                   onPress={() => router.push({ pathname: '/request/new', params: { service: 'full-home', room: String(room.id) } })}
                 />
                 <Button
@@ -125,7 +125,7 @@ export default function RoomScreen() {
                   />
                 ) : (
                   <AppText variant="body" color={colors.inkSoft}>
-                    Design ideas for this space are on the way. You can still ask Velora to plan it with you.
+                    Design ideas for this space are on the way. You can still ask Grihvasu to plan it with you.
                   </AppText>
                 )}
               </View>

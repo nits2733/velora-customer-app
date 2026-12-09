@@ -1,4 +1,5 @@
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { ServiceLine } from '@/components/explore/ServiceLine';
 import { AppText } from '@/components/ui/AppText';
 import { Badge } from '@/components/ui/Badge';
 import { HeartButton } from '@/components/ui/HeartButton';
@@ -9,32 +10,31 @@ import { useFavorites } from '@/hooks/useFavorites';
 import { colors, radius, screenGutter, shadow } from '@/theme';
 
 const GAP = 12;
-const BODY_H = 78;
+const BODY_H = 96;
+/** Every card uses one 4:5 image so the grid reads as even rows. */
+const RATIO = 1.25;
 
 interface Props {
   items: DesignItem[];
   onOpen: (id: string) => void;
+  /** Grihvasu services an item involves, shown as a line under its title. */
+  serviceNames?: (item: DesignItem) => string[];
 }
 
-/** Two-column staggered gallery. Items go to whichever column is currently shorter. */
-export function MasonryGallery({ items, onOpen }: Props) {
+/** Two-column grid of equal cards. */
+export function MasonryGallery({ items, onOpen, serviceNames }: Props) {
   const { width } = useWindowDimensions();
   const colW = Math.floor((width - screenGutter * 2 - GAP) / 2);
 
   const columns: DesignItem[][] = [[], []];
-  const heights = [0, 0];
-  items.forEach((item) => {
-    const c = heights[0] <= heights[1] ? 0 : 1;
-    columns[c].push(item);
-    heights[c] += colW * item.ratio + BODY_H + GAP;
-  });
+  items.forEach((item, i) => columns[i % 2].push(item));
 
   return (
     <View style={styles.row}>
       {columns.map((col, i) => (
         <View key={i} style={[styles.col, { width: colW }]}>
           {col.map((item) => (
-            <GalleryCard key={item.id} item={item} width={colW} onOpen={onOpen} />
+            <GalleryCard key={item.id} item={item} width={colW} onOpen={onOpen} services={serviceNames?.(item)} />
           ))}
         </View>
       ))}
@@ -42,9 +42,9 @@ export function MasonryGallery({ items, onOpen }: Props) {
   );
 }
 
-function GalleryCard({ item, width, onOpen }: { item: DesignItem; width: number; onOpen: (id: string) => void }) {
+function GalleryCard({ item, width, onOpen, services }: { item: DesignItem; width: number; onOpen: (id: string) => void; services?: string[] }) {
   const { isSaved, toggle } = useFavorites();
-  const imageH = Math.round(width * item.ratio);
+  const imageH = Math.round(width * RATIO);
   const saved = isSaved(item.id);
   return (
     <View style={styles.card}>
@@ -60,6 +60,7 @@ function GalleryCard({ item, width, onOpen }: { item: DesignItem; width: number;
               {item.subtitle}
             </AppText>
           </View>
+          <ServiceLine names={services} />
         </View>
       </Pressable>
       <HeartButton style={styles.heart} saved={saved} onToggle={() => toggle(item.id)} />

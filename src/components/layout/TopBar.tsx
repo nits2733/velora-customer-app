@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { LocationSheet } from '@/components/layout/LocationSheet';
+import { Sway, Wiggle } from '@/components/motion/HeaderMotion';
 import { AppText } from '@/components/ui/AppText';
 import { Pressable } from '@/components/ui/Pressable';
 import { useUnreadCount } from '@/hooks/useAccount';
@@ -13,10 +14,12 @@ import { colors, radius, screenGutter, shadow } from '@/theme';
 interface Props {
   city?: string;
   unread?: number;
+  /** Adds small touches of motion: the leaf sways and the bell rings once when there is something unread. */
+  lively?: boolean;
 }
 
 /** Brand + city + notifications + profile row, shared by Home and Explore. */
-export function TopBar({ city, unread: unreadOverride }: Props) {
+export function TopBar({ city, unread: unreadOverride, lively }: Props) {
   const location = useLocation();
   const { status } = useSession();
   const signedIn = status === 'signedIn';
@@ -28,10 +31,16 @@ export function TopBar({ city, unread: unreadOverride }: Props) {
     <View style={styles.row}>
       <LocationSheet visible={picking} onClose={() => setPicking(false)} />
       <View style={styles.brand}>
-        <Ionicons name="leaf" size={22} color={colors.forest} />
+        {lively ? (
+          <Sway>
+            <Ionicons name="leaf" size={22} color={colors.forest} />
+          </Sway>
+        ) : (
+          <Ionicons name="leaf" size={22} color={colors.forest} />
+        )}
         <View>
           <AppText variant="eyebrow" color={colors.forest} style={styles.brandName}>
-            Velora
+            Grihvasu
           </AppText>
           <Pressable
             style={styles.cityRow}
@@ -51,7 +60,13 @@ export function TopBar({ city, unread: unreadOverride }: Props) {
           style={styles.bell}
           onPress={() => router.push('/notifications')}
         >
-          <Feather name="bell" size={20} color={colors.ink} />
+          {lively && unread > 0 ? (
+            <Wiggle>
+              <Feather name="bell" size={20} color={colors.ink} />
+            </Wiggle>
+          ) : (
+            <Feather name="bell" size={20} color={colors.ink} />
+          )}
           {unread > 0 ? <View style={styles.bellDot} /> : null}
         </Pressable>
         <Pressable

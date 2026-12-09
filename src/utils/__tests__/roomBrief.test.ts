@@ -63,7 +63,7 @@ describe('bedroom content', () => {
     expect(new Set(cardImages).size).toBe(cardImages.length);
   });
 
-  it('maps every element to a real Velora service, and offers the four related services', () => {
+  it('maps every element to a real Grihvasu service, and offers the four related services', () => {
     for (const e of bedroomConfig.elements) expect(serviceCatalog[e.service as string]).toBeDefined();
     expect(bedroomConfig.services.map((s) => s.key)).toEqual(['carpentry', 'painting', 'false ceiling', 'electrical']);
     for (const s of bedroomConfig.services) expect(serviceCatalog[s.key]).toBeDefined();
@@ -228,7 +228,7 @@ describe('office and study content', () => {
     }
   });
 
-  it('does not promise chairs or equipment, and links services only for work Velora does', () => {
+  it('does not promise chairs or equipment, and links services only for work Grihvasu does', () => {
     expect(office.scopeNote).toMatch(/Chairs, computers and other loose equipment are not included/);
     const seating = office.elements.find((e) => e.id === 'seating')!;
     expect(seating.service).toBeUndefined();
@@ -857,7 +857,7 @@ describe('balcony and outdoor content', () => {
     for (const w of ['flooring', 'painting', 'electrical', 'carpentry', 'plumbing', 'civil']) expect(allowed).toContain(w);
   });
 
-  it('shows loose furniture, planters and plants as inspiration, and links services only for work Velora does', () => {
+  it('shows loose furniture, planters and plants as inspiration, and links services only for work Grihvasu does', () => {
     expect(outdoor.scopeNote).toMatch(/Loose furniture, planters and plants are shown as inspiration/);
     const dining = outdoor.elements.find((e) => e.id === 'dining')!;
     expect(dining.service).toBeUndefined();
@@ -878,7 +878,7 @@ describe('balcony and outdoor content', () => {
   it('does not promise structural changes, enclosures or railing changes', () => {
     expect(outdoor.scopeNote).toMatch(/may need owner or society approval, and load limits are checked by the professional/);
     expect(outdoor.elements.find((e) => e.id === 'pergola')?.note).toMatch(/owner or society approval/);
-    expect(outdoor.elements.find((e) => e.id === 'railing')?.note).toMatch(/Velora checks feasibility/);
+    expect(outdoor.elements.find((e) => e.id === 'railing')?.note).toMatch(/Grihvasu checks feasibility/);
   });
 
   it('asks about use, coverage, sun, exposure, drainage and building restrictions', () => {

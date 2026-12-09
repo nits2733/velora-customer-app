@@ -1,7 +1,7 @@
 /**
  * Editorial content for the Home screen.
  *
- * The Velora backend has no CMS / home-feed endpoint yet (portfolio browsing is
+ * The Grihvasu backend has no CMS / home-feed endpoint yet (portfolio browsing is
  * admin-only by design), so marketing copy lives here. Everything transactional -
  * categories, auth, bookings - comes from the real API.
  *
@@ -29,10 +29,8 @@ export const IMG = {
 } as const;
 
 export const offer = {
-  eyebrow: 'Only today • Limited slots',
-  title: 'Free 3D Spatial Audit with Senior Architect',
-  /** Seconds remaining on the countdown shown in the banner. */
-  countdownSeconds: 3 * 3600 + 32 * 60 + 31,
+  eyebrow: 'Get started',
+  title: 'Request a service and Grihvasu assigns the professional',
 };
 
 /** Where a Home card goes: a service page (`full-home` or a service name) or a room page by name. */
@@ -106,18 +104,29 @@ export const beforeAfter = {
 export const freshDesignIds = ['kitchen-marble-island', 'living-arc-lamp', 'bathroom-spa-travertine', 'outdoor-terrace-entertain'];
 
 export const howItWorks = [
-  { n: 1, title: 'Discover', body: 'Explore curated room styles, materials, and real project estimates upfront.' },
+  { n: 1, title: 'Discover', body: 'Explore curated room styles, materials and ideas for your home.' },
   { n: 2, title: 'Choose', body: 'Select turnkey renovation packages or specialized individual services.' },
-  { n: 3, title: 'Plan Your Space', body: 'Submit your floorplan and collaborate through protected milestone escrow.' },
+  { n: 3, title: 'Request & Get Matched', body: 'Tell Grihvasu what you need. A professional is assigned and shares a quotation for you to accept or decline.' },
 ];
 
 export const warranty = {
-  title: 'Velora 10-Year Warranty',
-  body: 'Materials inspected & RBI-regulated escrow milestone protection',
+  title: 'Managed by Grihvasu',
+  body: 'Grihvasu assigns the professional and coordinates your service. A Grihvasu supervisor checks the quality of the work.',
 };
 
 export const cta = {
-  eyebrow: 'Begin with confidence',
+  eyebrow: 'Let Grihvasu take care of it',
   title: 'Ready to Transform Your Home?',
-  body: 'Start with a complimentary 3D spatial consultation and verified escrow protection.',
+  body: 'Tell us what you need. Grihvasu assigns the professional and coordinates the work.',
 };
+
+/** Hints that take turns in the search bar. Services and ideas that the app can actually show results for. */
+export const searchSuggestions = [
+  'Try “modular kitchen”',
+  'Search “plumbing”',
+  'Try “Japandi bedroom”',
+  'Search “false ceiling”',
+  'Try “limewash walls”',
+  'Search “electrical”',
+  'Try “marble island”',
+];

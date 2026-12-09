@@ -1,11 +1,11 @@
 import { CLOUD_IMG } from '@/content/images';
 /**
- * Dining Room page content. The designs are references: they describe kinds of dining space, not Velora projects, and can
+ * Dining Room page content. The designs are references: they describe kinds of dining space, not Grihvasu projects, and can
  * be adapted to the customer’s room and budget. PHOTOS NEEDED: none of the app’s stock photos is a dining room
  * (IMG.kitchenDining and IMG.lounge2 are living rooms), so every design shows its colour palette. The hero is the kitchen
  * photo of two people cooking, the closest honest image of shared meals. Add a real `image` per design, and do not use
  * IMG.kitchenDining, IMG.lounge2 or the other living-room photos here.
- * BUSINESS REVIEW NEEDED: confirm the design details, the element-to-service mapping and whether Velora supplies loose
+ * BUSINESS REVIEW NEEDED: confirm the design details, the element-to-service mapping and whether Grihvasu supplies loose
  * tables and chairs (the page says it does not unless a quotation lists them).
  */
 import type { RoomBudget, RoomConfig, RoomDesign, RoomSize } from './types';
@@ -192,7 +192,7 @@ export const diningConfig: RoomConfig = {
   designs,
   planner: {
     title: 'Let’s plan your dining room',
-    intro: 'Tell us about your space, how many people it should seat and what you would like to include. Velora reviews your requirements, assigns a suitable professional and shares an itemised quotation.',
+    intro: 'Tell us about your space, how many people it should seat and what you would like to include. Grihvasu reviews your requirements, assigns a suitable professional and shares an itemised quotation.',
     typeQuestion: 'What kind of dining space do you have?',
     typeOptions: [
       { id: 'dedicated', label: 'Dedicated dining room' },
@@ -228,7 +228,7 @@ export const diningConfig: RoomConfig = {
       { id: 'connected', label: 'Is it connected to another room?', noteLabel: 'Connected to', options: [{ id: 'kitchen', label: 'The kitchen' }, { id: 'living', label: 'The living room' }, { id: 'both', label: 'Both' }, { id: 'neither', label: 'Neither' }] },
     ],
   },
-  scopeNote: 'Velora designs and coordinates custom carpentry, painting, ceiling and electrical work. Loose tables, chairs and decorative pieces are not included unless listed in your quotation.',
+  scopeNote: 'Grihvasu designs and coordinates custom carpentry, painting, ceiling and electrical work. Loose tables, chairs and decorative pieces are not included unless listed in your quotation.',
   services: [
     { key: 'carpentry', blurb: 'Custom crockery units, dining storage and built-in furniture' },
     { key: 'painting', blurb: 'Accent walls, colour combinations and decorative wall finishes' },

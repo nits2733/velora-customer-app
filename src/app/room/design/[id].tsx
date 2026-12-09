@@ -81,7 +81,7 @@ export default function RoomDesignScreen() {
     const past = e.nativeEvent.contentOffset.y > heroH - 80;
     if (past !== pastHero) setPastHero(past);
   };
-  const notice = `This design is a reference. It can be adapted to your room’s size and your budget, and Velora’s professional will confirm what is possible.${config.scopeNote ? ` ${config.scopeNote}` : ''}`;
+  const notice = `This design is a reference. It can be adapted to your room’s size and your budget, and Grihvasu’s professional will confirm what is possible.${config.scopeNote ? ` ${config.scopeNote}` : ''}`;
 
   return (
     <View style={styles.root}>

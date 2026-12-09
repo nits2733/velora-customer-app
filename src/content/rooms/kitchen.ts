@@ -1,6 +1,6 @@
 import { CLOUD_IMG } from '@/content/images';
 /**
- * Kitchen page content. The designs are references: they describe kinds of kitchen, not Velora projects, and can be
+ * Kitchen page content. The designs are references: they describe kinds of kitchen, not Grihvasu projects, and can be
  * adapted to the customer’s room and budget. This page is about layout, cooking and how the kitchen works; the cabinet,
  * shutter, countertop and hardware choices belong to the Modular Kitchen service, which the elements link to.
  * PHOTOS NEEDED: only one stock photo is a kitchen (IMG.kitchen: two people cooking at a white kitchen with a gas hob and
@@ -212,7 +212,7 @@ export const kitchenConfig: RoomConfig = {
   designs,
   planner: {
     title: 'Let’s plan your kitchen',
-    intro: 'Tell us about your kitchen, how you cook and what you would like to improve. Velora reviews your requirements, assigns a suitable professional and shares an itemised quotation. Materials and finishes come later, in the Modular Kitchen request.',
+    intro: 'Tell us about your kitchen, how you cook and what you would like to improve. Grihvasu reviews your requirements, assigns a suitable professional and shares an itemised quotation. Materials and finishes come later, in the Modular Kitchen request.',
     typeQuestion: 'What kitchen layout do you prefer?',
     typeOptions: [
       { id: 'straight', label: 'Straight' },
@@ -264,7 +264,7 @@ export const kitchenConfig: RoomConfig = {
       { id: 'technical', label: 'Do the plumbing or electrical points need to change?', noteLabel: 'Technical changes', options: [{ id: 'plumbing', label: 'Plumbing' }, { id: 'electrical', label: 'Electrical' }, { id: 'both', label: 'Both' }, { id: 'none', label: 'Neither' }, { id: 'unsure', label: 'Not sure' }] },
     ],
   },
-  scopeNote: 'Velora designs and coordinates modular kitchen, plumbing, electrical, flooring and ceiling work. Appliances, sinks, taps and tiles are not included unless listed in your quotation. Cabinet, shutter, countertop and hardware choices are made in the Modular Kitchen service.',
+  scopeNote: 'Grihvasu designs and coordinates modular kitchen, plumbing, electrical, flooring and ceiling work. Appliances, sinks, taps and tiles are not included unless listed in your quotation. Cabinet, shutter, countertop and hardware choices are made in the Modular Kitchen service.',
   services: [
     { key: 'modular kitchen', blurb: 'Cabinets, materials, shutters and kitchen configuration' },
     { key: 'plumbing', blurb: 'Sinks, faucets, drainage and water connections' },

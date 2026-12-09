@@ -2,7 +2,7 @@ import { CLOUD_IMG } from '@/content/images';
 import type { ServiceDesign } from './types';
 
 /**
- * Carpentry design ideas, by furniture type. These describe kinds of work, not Velora's past projects.
+ * Carpentry design ideas, by furniture type. These describe kinds of work, not Grihvasu's past projects.
  * PHOTOS NEEDED: add `image` (a real photo of that kind of piece) to each entry; a card without one shows a
  * labelled tile instead of a stand-in picture.
  */

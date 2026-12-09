@@ -24,7 +24,7 @@ describe('aesthetics content', () => {
     expect(aestheticById('nope')).toBeNull();
   });
 
-  it('keeps the rates the cards already had, and shows none where Velora has not set one', () => {
+  it('keeps the rates the cards already had, and shows none where Grihvasu has not set one', () => {
     expect(aestheticById('japandi')?.rate).toBe(1450);
     expect(aestheticById('contemporary')?.rate).toBe(2100);
     expect(aestheticById('warm-minimal')?.rate).toBe(1750);
@@ -34,7 +34,7 @@ describe('aesthetics content', () => {
 
   it('never claims a match score, popularity or trend in a label', () => {
     for (const a of aesthetics) expect(a.badge).not.toMatch(/match|trending|popular|%|best|top/i);
-    expect(japandi.badge).toBe('Velora’s Pick');
+    expect(japandi.badge).toBe('Grihvasu’s Pick');
   });
 
   it('links each aesthetic to four others that exist, never to itself', () => {
@@ -89,8 +89,8 @@ describe('aesthetics content', () => {
       'Are natural wood finishes expensive?',
       'Can I choose alternatives to expensive materials?',
       'Does the displayed price include furniture and appliances?',
-      'Can Velora customise Japandi designs to my budget?',
-      'Can I share a design I found outside Velora?',
+      'Can Grihvasu customise Japandi designs to my budget?',
+      'Can I share a design I found outside Grihvasu?',
     ]);
   });
 

@@ -1,27 +1,21 @@
 import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Nudge, Shimmer } from '@/components/motion/HeaderMotion';
 import { AppText } from '@/components/ui/AppText';
 import { Pressable } from '@/components/ui/Pressable';
 import { offer } from '@/content/home';
-import { useCountdown } from '@/hooks/useCountdown';
 import { colors, radius, screenGutter } from '@/theme';
-import { formatCountdown } from '@/utils/format';
 
+/** A plain pointer to the Services tab. It makes no offer, price or deadline claim. */
 export function OfferBanner() {
-  const left = useCountdown(offer.countdownSeconds);
-  const { h, m, s } = formatCountdown(left);
+  const { width } = useWindowDimensions();
   return (
-    <Pressable
-      onPress={() => router.push('/services')}
-      accessibilityRole="button"
-      accessibilityLabel={`${offer.title}. ${h} hours ${m} minutes left`}
-      style={styles.outer}
-    >
+    <Pressable onPress={() => router.push('/services')} accessibilityRole="button" accessibilityLabel={offer.title} style={styles.outer}>
       <LinearGradient colors={[colors.forestDeep, '#1D4A37']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.card}>
         <View style={styles.iconWrap}>
-          <Feather name="zap" size={16} color={colors.clay} />
+          <Feather name="user-check" size={16} color={colors.clay} />
         </View>
         <View style={styles.copy}>
           <AppText variant="eyebrow" color={colors.mint} style={styles.eyebrow}>
@@ -31,12 +25,10 @@ export function OfferBanner() {
             {offer.title}
           </AppText>
         </View>
-        <View style={styles.timer}>
-          <Feather name="clock" size={13} color={colors.mint} />
-          <AppText variant="captionStrong" color={colors.white} style={styles.mono}>
-            {`${h}h ${m}m ${s}s`}
-          </AppText>
-        </View>
+        <Nudge>
+          <Feather name="arrow-right" size={18} color={colors.white} />
+        </Nudge>
+        <Shimmer width={width - screenGutter * 2} />
       </LinearGradient>
     </Pressable>
   );
@@ -44,7 +36,7 @@ export function OfferBanner() {
 
 const styles = StyleSheet.create({
   outer: { marginHorizontal: screenGutter },
-  card: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: radius.lg },
+  card: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: radius.lg, overflow: 'hidden' },
   iconWrap: {
     width: 36,
     height: 36,
@@ -55,14 +47,4 @@ const styles = StyleSheet.create({
   },
   copy: { flex: 1, gap: 2 },
   eyebrow: { fontSize: 10 },
-  timer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 10,
-    paddingVertical: 8,
-    borderRadius: radius.sm,
-    backgroundColor: 'rgba(255,255,255,0.12)',
-  },
-  mono: { fontVariant: ['tabular-nums'] },
 });

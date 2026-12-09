@@ -1,7 +1,7 @@
 /**
  * Editorial content for the Explore tab.
  *
- * BACKEND GAP: the Velora API exposes only `GET /api/categories` to customers. There is no
+ * BACKEND GAP: the Grihvasu API exposes only `GET /api/categories` to customers. There is no
  * public endpoint for stories, moodboards, the design gallery, projects or favorites (portfolio
  * browsing is admin-only by design). Until those exist, this file is the content source; rooms
  * and the room chips come from the real categories API. `room` values match backend category
@@ -42,7 +42,7 @@ export const story = {
   tags: ['Japandi', 'Large homes'],
   title: 'The Sculpted Sanctuary',
   description: 'How limewash, rift oak and soft layered light turn a large living space into a calm retreat.',
-  byline: 'Velora design desk',
+  byline: 'Grihvasu design desk',
   image: IMG.livingWarm,
 };
 
@@ -192,16 +192,18 @@ export interface DetailEntry {
   subtitle?: string;
   image: string;
   tags: string[];
+  /** Room the idea is about, when it has one. Used to work out which services it involves. */
+  room?: string;
 }
 
 export function findDetail(id: string): DetailEntry | undefined {
-  if (id === story.id) return { id, title: story.title, subtitle: story.description, image: story.image, tags: story.tags };
+  if (id === story.id) return { id, title: story.title, subtitle: story.description, image: story.image, tags: story.tags, room: 'Living Room' };
   const t = transformations.find((x) => x.id === id);
   if (t) return { id, title: t.title, subtitle: t.detail, image: t.image, tags: [t.place, 'Design inspiration'] };
   const g = galleryItems.find((x) => x.id === id);
-  if (g) return { id, title: g.title, subtitle: g.subtitle, image: g.image, tags: [g.room, ...g.tags] };
+  if (g) return { id, title: g.title, subtitle: g.subtitle, image: g.image, tags: [g.room, ...g.tags], room: g.room };
   const m = moodboards.find((x) => x.id === id);
-  if (m) return { id, title: m.title, subtitle: `${m.blurb} ${m.materials}`, image: m.image, tags: [m.room, ...m.tags] };
+  if (m) return { id, title: m.title, subtitle: `${m.blurb} ${m.materials}`, image: m.image, tags: [m.room, ...m.tags], room: m.room };
   const k = makeovers.find((x) => x.id === id);
   if (k) return { id, title: k.title, subtitle: k.detail, image: k.image, tags: [k.space, k.focus] };
   return undefined;

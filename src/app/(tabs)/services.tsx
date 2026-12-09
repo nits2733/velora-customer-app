@@ -1,102 +1,89 @@
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useMemo } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { RefreshControl, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
-import { CategoryChips } from '@/components/explore/CategoryChips';
 import { SearchBar } from '@/components/home/SearchBar';
 import { useTabBarSpace } from '@/components/layout/FloatingTabBar';
 import { Section } from '@/components/layout/Section';
 import { TopBar } from '@/components/layout/TopBar';
 import { useRevealScroll } from '@/components/motion/Reveal';
-import { FeaturedService } from '@/components/services/FeaturedService';
-import { HeroCarousel } from '@/components/services/HeroCarousel';
-import { BeforeAfterSlider } from '@/components/services/BeforeAfterSlider';
-import { BudgetPicker } from '@/components/services/BudgetPicker';
-import { BundleRow } from '@/components/services/BundleCard';
+import { Difference } from '@/components/services/Difference';
 import { FAQAccordion } from '@/components/services/FAQAccordion';
-import { ServiceCard, openService } from '@/components/services/ServiceCard';
-import { StepperHowItWorks } from '@/components/services/StepperHowItWorks';
+import { FeaturedService } from '@/components/services/FeaturedService';
+import { ProjectCards } from '@/components/services/ProjectCards';
+import { RequestCta } from '@/components/services/RequestCta';
+import { openService } from '@/components/services/ServiceCard';
+import { ServiceTabs, type ServiceMode } from '@/components/services/ServiceTabs';
+import { ServiceGrid } from '@/components/services/ServiceTile';
+import { ServicesHero } from '@/components/services/ServicesHero';
 import { STICKY_CTA_SPACE, StickyCta } from '@/components/services/StickyCta';
 import { SuggestionChips } from '@/components/services/SuggestionChips';
-import { TestimonialCarousel } from '@/components/services/TestimonialCarousel';
-import { TrustStrip } from '@/components/services/TrustStrip';
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { ErrorState } from '@/components/ui/ErrorState';
+import { Pressable } from '@/components/ui/Pressable';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { budgetRanges, bundles, copy, faqs, showcaseProjects, testimonials } from '@/content/marketing';
-import { ALL_SERVICES, FULL_HOME_ID, RENOVATION_GROUP, helpCopy, type PromoTarget } from '@/content/services';
-import { track } from '@/utils/analytics';
+import { copy, faqs } from '@/content/marketing';
+import { FULL_HOME_ID, discovery, servicesIntro, type PromoTarget } from '@/content/services';
 import { useAsync } from '@/hooks/useAsync';
-import { useRotatingPlaceholder } from '@/hooks/useRotatingPlaceholder';
 import { useServices, type ResolvedPromo, type ServiceItem } from '@/hooks/useServices';
 import { useTopPad } from '@/hooks/useTopPad';
 import { categoryService } from '@/services/categoryService';
 import { colors, radius, screenGutter } from '@/theme';
+import { track } from '@/utils/analytics';
 
 export default function ServicesScreen() {
   const topPad = useTopPad();
   const tabBarSpace = useTabBarSpace();
   const reveal = useRevealScroll();
+  const scrollRef = useRef<Animated.ScrollView>(null);
+  const discoveryTop = useRef(0);
+  const [mode, setMode] = useState<ServiceMode>('individual');
   const categories = useAsync(categoryService.list);
   const s = useServices(categories.data);
-  const { visible, groups } = s;
+  const { visible } = s;
 
   const names = useMemo(() => s.services.map((x) => x.name), [s.services]);
-  const placeholder = useRotatingPlaceholder(
-    useMemo(() => names.map((n) => `Search '${n.toLowerCase()}'`), [names]),
-    !s.query,
-  );
-  const suggestions = useMemo(() => names.slice(0, 5), [names]);
-
-  const applyGroup = (g: string) => {
-    s.setGroup(g);
-    track({ name: 'service_filter_applied', group: g });
-  };
+  /** One list drives the rotating hint and the shortcut chips, so they always agree. */
+  const hints = useMemo(() => names.map((n) => `Search “${n.toLowerCase()}”`), [names]);
 
   const goTarget = (t: PromoTarget) => {
     if (t.kind === 'home') openService(FULL_HOME_ID);
-    else if (t.kind === 'group') applyGroup(t.group);
     else {
       const hit = s.services.find((x) => x.name.toLowerCase() === t.name);
       if (hit) openService(hit.id);
     }
   };
-  const onPromo = (p: ResolvedPromo) => goTarget(p.target);
-
-  const openDesignIdeas = (source: string) => {
-    track({ name: 'design_ideas_cta_tapped', source });
-    router.push('/explore');
+  const openItem = (item: ServiceItem) => {
+    track({ name: 'service_opened', id: String(item.id), source: 'services_tile' });
+    openService(item.id);
+  };
+  const startProject = () => {
+    track({ name: 'home_project_tapped', source: 'project_card' });
+    router.push({ pathname: '/request/new', params: { service: FULL_HOME_ID } });
   };
 
-  /** Marketing entries are shown only when their target exists in the live catalogue. */
-  const resolves = (t: PromoTarget) =>
-    t.kind === 'home' || (t.kind === 'group' ? groups.includes(t.group) : names.some((n) => n.toLowerCase() === t.name));
-  const budgets = useMemo(() => budgetRanges.filter((r) => resolves(r.target)), [groups, names]); // eslint-disable-line react-hooks/exhaustive-deps
-  const bundleList = useMemo(() => bundles.filter((b) => resolves(b.target)), [groups, names]); // eslint-disable-line react-hooks/exhaustive-deps
+  const scrollToDiscovery = useCallback(() => {
+    scrollRef.current?.scrollTo({ y: Math.max(discoveryTop.current - topPad, 0), animated: true });
+  }, [topPad]);
+  const showMode = (next: ServiceMode, source: 'bridge' | 'closing_card' | 'sticky') => {
+    track({ name: 'browse_services_tapped', source });
+    s.setQuery('');
+    setMode(next);
+    scrollToDiscovery();
+  };
 
-  const rooms = useMemo(
-    () => (categories.data ?? []).filter((c) => c.serviceGroup === 'HOME_PROJECT').map((c) => c.name),
-    [categories.data],
-  );
   const loading = categories.loading && !categories.data;
   const failed = categories.error && !categories.data;
-  const filtering = s.query.trim().length > 0 || s.group !== ALL_SERVICES;
-
-  /** Browsing everything with no search: group by category. Otherwise one flat list. */
-  const sections = useMemo(() => {
-    if (filtering) return [{ title: null as string | null, items: visible }];
-    const by = new Map<string, ServiceItem[]>();
-    for (const item of visible) by.set(item.group, [...(by.get(item.group) ?? []), item]);
-    return groups.filter((g) => by.has(g)).map((g) => ({ title: g as string | null, items: by.get(g)! }));
-  }, [filtering, visible, groups]);
+  const searching = s.query.trim().length > 0;
 
   return (
     <View style={styles.root}>
       <reveal.Provider value={reveal.value}>
         <Animated.ScrollView
+          ref={scrollRef}
           onScroll={reveal.onScroll}
           onLayout={reveal.onLayout}
           onContentSizeChange={reveal.onContentSizeChange}
@@ -111,162 +98,112 @@ export default function ServicesScreen() {
         >
           <View style={styles.top}>
             <TopBar />
-            <View style={styles.intro}>
-              <AppText variant="h1" accessibilityRole="header">
-                Services for Your Home
-              </AppText>
-              <AppText variant="body" color={colors.inkSoft}>
-                From complete renovations to the finishing touches, find the right services for your space.
-              </AppText>
-            </View>
-            <SearchBar
-              value={s.query}
-              onChangeText={s.setQuery}
-              placeholder={placeholder ?? 'Search kitchen, painting, plumbing…'}
-              showFilter={false}
-              accessibilityLabel="Search services"
+            <ServicesHero
+              search={
+                <>
+                  <SearchBar
+                    value={s.query}
+                    onChangeText={s.setQuery}
+                    placeholder={servicesIntro.search}
+                    suggestions={hints}
+                    showFilter={false}
+                    accessibilityLabel="Search services"
+                  />
+                  {!s.query ? <SuggestionChips suggestions={names} onPick={s.setQuery} /> : null}
+                </>
+              }
             />
-            {!s.query ? <SuggestionChips suggestions={suggestions} onPick={s.setQuery} /> : null}
-            <CategoryChips options={s.groups} selected={s.group} onSelect={applyGroup} />
           </View>
 
-          {failed ? (
+          <View onLayout={(e) => (discoveryTop.current = e.nativeEvent.layout.y)}>
             <Section>
-              <ErrorState error={categories.error!} onRetry={categories.reload} />
-            </Section>
-          ) : (
-            <>
-              {s.showFeatured || loading ? (
-                <Section>
-                  {loading ? (
-                    <Skeleton height={250} style={styles.sk} r={radius.xl} />
-                  ) : filtering ? (
-                    <FeaturedService rooms={rooms} />
+              {failed ? (
+                <ErrorState error={categories.error!} onRetry={categories.reload} />
+              ) : searching ? (
+                <>
+                  <SectionHeader title="Matching services" subtitle={`${visible.length} ${visible.length === 1 ? 'service' : 'services'}`} />
+                  {s.showFeatured ? (
+                    <View style={styles.featured}>
+                      <FeaturedService rooms={[]} />
+                    </View>
+                  ) : null}
+                  {visible.length ? (
+                    <ServiceGrid items={visible} onOpen={openItem} />
                   ) : (
-                    <HeroCarousel promos={s.promos} onPress={onPromo} />
+                    <NoMatches onClear={() => s.setQuery('')} hasFeatured={s.showFeatured} />
                   )}
-                </Section>
-              ) : null}
-
-              {!filtering && !loading ? (
-                <Section>
-                  <TrustStrip />
-                </Section>
-              ) : null}
-
-              {s.group === RENOVATION_GROUP && !loading ? null : (
-                <Section>
-                  <SectionHeader
-                    title={filtering ? 'Matching services' : 'Individual Services'}
-                    subtitle={
-                      loading
-                        ? undefined
-                        : filtering
-                          ? `${visible.length} ${visible.length === 1 ? 'service' : 'services'}`
-                          : 'Book a specialist for one job, from a single room to a single trade.'
-                    }
-                  />
+                </>
+              ) : (
+                <>
+                  <SectionHeader title={discovery.title} subtitle={discovery.subtitle} />
+                  <View style={styles.tabs}>
+                    <ServiceTabs mode={mode} onChange={setMode} />
+                  </View>
+                  {!loading ? (
+                    <AppText variant="caption" color={colors.inkSoft} style={styles.next}>
+                      {mode === 'individual' ? discovery.individualHint : discovery.fullHint}
+                    </AppText>
+                  ) : null}
                   {loading ? (
-                    <View style={styles.list}>
+                    <View style={styles.skeletons}>
                       {[0, 1, 2, 3].map((i) => (
-                        <Skeleton key={i} height={92} style={styles.sk} r={radius.lg} />
+                        <Skeleton key={i} height={190} style={styles.sk} r={radius.lg} />
                       ))}
                     </View>
-                  ) : s.visible.length ? (
-                    <Animated.View key={`${s.group}|${s.query}`} entering={FadeIn.duration(220)} style={styles.groups}>
-                      {sections.map((sec) => (
-                        <View key={sec.title ?? 'flat'} style={styles.list}>
-                          {sec.title ? (
-                            <AppText variant="eyebrow" color={colors.clay} style={styles.groupTitle}>
-                              {sec.title}
-                            </AppText>
-                          ) : null}
-                          <View style={styles.grid}>
-                            {sec.items.map((item) => (
-                              <ServiceCard key={item.id} item={item} showGroup={!sec.title && s.group === ALL_SERVICES} />
-                            ))}
-                          </View>
-                        </View>
-                      ))}
-                    </Animated.View>
                   ) : (
-                    <NoMatches onClear={s.reset} hasFeatured={s.showFeatured} />
+                    <Animated.View key={mode} entering={FadeIn.duration(220)}>
+                      {mode === 'individual' ? (
+                        <>
+                          <ServiceGrid items={visible} onOpen={openItem} />
+                          <Pressable
+                            style={styles.bridge}
+                            onPress={() => showMode('full', 'bridge')}
+                            accessibilityRole="button"
+                            accessibilityLabel={`${discovery.bridge.title} ${discovery.bridge.cta}`}
+                          >
+                            <View style={styles.bridgeText}>
+                              <AppText variant="bodyStrong">{discovery.bridge.title}</AppText>
+                              <AppText variant="caption" color={colors.inkSoft}>
+                                {discovery.bridge.body}
+                              </AppText>
+                            </View>
+                            <Feather name="arrow-right" size={18} color={colors.forest} />
+                          </Pressable>
+                        </>
+                      ) : (
+                        <>
+                          <View style={styles.projectsHead}>
+                            <AppText variant="h2" accessibilityRole="header">
+                              {discovery.fullTitle}
+                            </AppText>
+                            <AppText variant="caption" color={colors.inkSoft}>
+                              {discovery.fullSubtitle}
+                            </AppText>
+                          </View>
+                          <ProjectCards promos={s.promos} live={names} onOpen={(p: ResolvedPromo) => goTarget(p.target)} onStart={startProject} />
+                        </>
+                      )}
+                    </Animated.View>
                   )}
-                </Section>
+                </>
               )}
-            </>
-          )}
-
-          {!filtering && !loading && !failed ? (
-            <>
-              {budgets.length ? (
-                <Section>
-                  <SectionHeader title={copy.budgetTitle} />
-                  <BudgetPicker
-                    ranges={budgets}
-                    onPick={(r) => {
-                      track({ name: 'budget_range_tapped', id: r.id });
-                      goTarget(r.target);
-                    }}
-                  />
-                </Section>
-              ) : null}
-              {bundleList.length ? (
-                <Section>
-                  <SectionHeader title={copy.bundlesTitle} />
-                  <BundleRow
-                    bundles={bundleList}
-                    onPress={(b) => {
-                      track({ name: 'bundle_tapped', id: b.id });
-                      goTarget(b.target);
-                    }}
-                  />
-                </Section>
-              ) : null}
-            </>
-          ) : null}
-
-          <Section stagger>
-            <SectionHeader title={copy.howTitle} />
-            <StepperHowItWorks />
-          </Section>
-
-          {!filtering && !loading && !failed ? (
-            <>
-              {showcaseProjects.length ? (
-                <Section>
-                  <SectionHeader title={copy.showcaseTitle} />
-                  <BeforeAfterSlider projects={showcaseProjects} />
-                </Section>
-              ) : null}
-              {testimonials.length ? (
-                <Section>
-                  <SectionHeader title={copy.testimonialsTitle} />
-                  <TestimonialCarousel items={testimonials} />
-                </Section>
-              ) : null}
-            </>
-          ) : null}
-
-          {faqs.length ? (
-            <Section>
-              <SectionHeader title={copy.faqTitle} />
-              <FAQAccordion items={faqs} />
             </Section>
-          ) : null}
+          </View>
 
           <Section>
-            <View style={styles.help}>
-              <Feather name="compass" size={22} color={colors.forest} />
-              <AppText variant="h3">{helpCopy.title}</AppText>
-              <AppText variant="body" color={colors.inkSoft}>
-                {helpCopy.body}
-              </AppText>
-              <Button label="Browse Design Ideas" onPress={() => openDesignIdeas('help_card')} style={styles.helpBtn} />
-            </View>
+            <Difference />
+          </Section>
+
+          <Section>
+            <SectionHeader title={copy.faqTitle} />
+            <FAQAccordion items={faqs} />
+          </Section>
+
+          <Section>
+            <RequestCta onRequest={() => showMode('individual', 'closing_card')} onProjects={() => showMode('full', 'closing_card')} />
           </Section>
         </Animated.ScrollView>
-        <StickyCta scroll={reveal.value} label={copy.stickyCta} onPress={() => openDesignIdeas('sticky')} />
+        <StickyCta scroll={reveal.value} label={copy.stickyCta} onPress={() => showMode('individual', 'sticky')} />
       </reveal.Provider>
     </View>
   );
@@ -278,9 +215,9 @@ function NoMatches({ onClear, hasFeatured }: { onClear: () => void; hasFeatured:
       <Feather name="search" size={20} color={colors.inkSoft} />
       <AppText variant="bodyStrong">No services match</AppText>
       <AppText variant="caption" color={colors.inkSoft} style={styles.emptyText}>
-        {hasFeatured ? 'Full Home Renovation above may still fit. ' : ''}Try another word or clear your search.
+        {hasFeatured ? 'The full home project above may still fit. ' : ''}Try another word or show all services.
       </AppText>
-      <Button label="Clear search" onPress={onClear} style={styles.emptyBtn} />
+      <Button label="Show all services" onPress={onClear} style={styles.emptyBtn} />
     </View>
   );
 }
@@ -288,14 +225,14 @@ function NoMatches({ onClear, hasFeatured }: { onClear: () => void; hasFeatured:
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
   top: { gap: 14 },
-  intro: { paddingHorizontal: screenGutter, gap: 6 },
-  groups: { gap: 20 },
-  groupTitle: { paddingHorizontal: screenGutter },
-  list: { gap: 12 },
-  grid: { marginHorizontal: screenGutter, flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  sk: { marginHorizontal: screenGutter },
-  help: { marginHorizontal: screenGutter, padding: 20, borderRadius: radius.xl, backgroundColor: colors.surfaceMuted, gap: 8 },
-  helpBtn: { marginTop: 8 },
+  tabs: { marginBottom: 10 },
+  next: { marginHorizontal: screenGutter, marginBottom: 14 },
+  featured: { marginBottom: 14 },
+  projectsHead: { marginHorizontal: screenGutter, marginBottom: 12, gap: 2 },
+  skeletons: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginHorizontal: screenGutter },
+  sk: { width: '47%' },
+  bridge: { marginHorizontal: screenGutter, marginTop: 14, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: radius.lg, backgroundColor: colors.forestSoft, alignSelf: 'center', width: '100%', maxWidth: 1100 },
+  bridgeText: { flex: 1, gap: 2 },
   empty: { marginHorizontal: screenGutter, padding: 20, borderRadius: radius.lg, backgroundColor: colors.surface, alignItems: 'center', gap: 6 },
   emptyText: { textAlign: 'center' },
   emptyBtn: { marginTop: 8, alignSelf: 'stretch' },

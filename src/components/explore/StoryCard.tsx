@@ -7,7 +7,7 @@ import { RemoteImage } from '@/components/ui/RemoteImage';
 import { story } from '@/content/explore';
 import { colors, radius, screenGutter, shadow } from '@/theme';
 
-const IMAGE_H = 300;
+const IMAGE_H = 220;
 
 export function StoryCard({ onOpen }: { onOpen: () => void }) {
   const { width: screenW } = useWindowDimensions();

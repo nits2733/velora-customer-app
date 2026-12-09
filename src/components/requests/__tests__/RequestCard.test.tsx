@@ -44,8 +44,8 @@ describe('RequestCard anatomy', () => {
   it('says the step only to a screen reader, not as visible text', async () => {
     await card({ status: 'PENDING', quotationStatus: 'SENT' });
     expect(screen.queryByText(/Step \d of 4/)).toBeNull();
-    expect(screen.getByLabelText('Step 2 of 4, matched')).toBeTruthy();
-    expect(screen.getByLabelText(/Modular Kitchen\..*Quotation ready\. Step 2 of 4, matched\..*Request #2047/)).toBeTruthy();
+    expect(screen.getByLabelText('Step 2 of 4, assigned')).toBeTruthy();
+    expect(screen.getByLabelText(/Modular Kitchen\..*Quotation ready\. Step 2 of 4, assigned\..*Request #2047/)).toBeTruthy();
   });
 
   it('is one tappable card, with no "View details" button', async () => {
@@ -147,5 +147,35 @@ describe('RequestCard overflow menu', () => {
   it('is offered while a request can still be cancelled, including one with a quotation to review', async () => {
     await card({ status: 'CONFIRMED', quotationStatus: 'SENT' });
     expect(screen.getByLabelText(strings.requests.menu.open('Modular Kitchen'))).toBeTruthy();
+  });
+});
+
+describe('RequestCard, quotation ready', () => {
+  it('puts the amount, the primary action and the approval rule together', async () => {
+    const { onOpen } = await card({ status: 'PENDING', quotationStatus: 'SENT', quotationTotal: 45000 });
+    expect(screen.getByText(strings.requests.quoteAmount)).toBeTruthy();
+    expect(screen.getByText('₹45,000')).toBeTruthy();
+    expect(screen.getByText(strings.requests.quoteNote)).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText(strings.requests.action.viewQuotation));
+    expect(onOpen).toHaveBeenCalledWith(2047, 'quotation');
+  });
+
+  it('shows no amount when the server sends none, and never invents one', async () => {
+    await card({ status: 'PENDING', quotationStatus: 'SENT' });
+    expect(screen.queryByText(strings.requests.quoteAmount)).toBeNull();
+    expect(screen.queryByText(/₹/)).toBeTruthy(); // the budget range only
+    expect(screen.getByText(strings.requests.quoteNote)).toBeTruthy();
+  });
+
+  it('keeps the quotation block off requests with nothing to approve', async () => {
+    await card({ status: 'PENDING' });
+    expect(screen.queryByText(strings.requests.quoteNote)).toBeNull();
+    expect(screen.queryByText(strings.requests.quoteAmount)).toBeNull();
+  });
+
+  it('says assigned, not matched', async () => {
+    await card({ status: 'PENDING_ASSIGNMENT' });
+    expect(screen.getByText(strings.requests.state.finding)).toBeTruthy();
+    expect(JSON.stringify(screen.toJSON()).toLowerCase()).not.toMatch(/matched|finding/);
   });
 });

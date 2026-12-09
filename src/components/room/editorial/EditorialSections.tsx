@@ -176,7 +176,7 @@ export function AnnotatedImage({
             </AppText>
             {service ? (
               <AppText variant="captionStrong" color={colors.forest}>
-                Velora service: {service.name}
+                Grihvasu service: {service.name}
               </AppText>
             ) : null}
             {open.element && element?.work ? (
@@ -331,7 +331,7 @@ export function UseDesignBlock({
         Could this be your {noun}?
       </AppText>
       <AppText variant="body" color={colors.inkSoft}>
-        Add it to your brief and Velora’s professional will adapt it to your room and budget.
+        Add it to your brief and Grihvasu’s professional will adapt it to your room and budget.
       </AppText>
       <Button label={used ? `Added to your ${noun} brief` : `Use this design for my ${noun}`} variant={used ? 'quiet' : 'primary'} onPress={onUse} />
       {used ? <Button label="Continue planning" onPress={onPlan} /> : null}

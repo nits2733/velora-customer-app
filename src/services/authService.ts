@@ -13,7 +13,7 @@ export interface AuthTokens {
 /** This is the customer app: a professional or admin account cannot sign in here. */
 export class WrongAccountTypeError extends Error {
   constructor() {
-    super('This app is for homeowners. Please use the Velora professional app.');
+    super('This app is for homeowners. Please use the Grihvasu professional app.');
     this.name = 'WrongAccountTypeError';
   }
 }

@@ -296,7 +296,7 @@ describe('false ceiling: design each room', () => {
   });
 
   it('keeps the sequence with assignment before the site assessment, and has 9 FAQs', () => {
-    expect(ceiling.timeline.map((t) => t.title).slice(0, 4)).toEqual(['You send your requirements', 'Velora reviews your request', 'A suitable professional is assigned', 'Site assessment']);
+    expect(ceiling.timeline.map((t) => t.title).slice(0, 4)).toEqual(['You send your requirements', 'Grihvasu reviews your request', 'A suitable professional is assigned', 'Site assessment']);
     expect(ceiling.timeline[3].body).toMatch(/technically feasible/);
     expect(ceiling.faqs).toHaveLength(9);
   });
@@ -741,7 +741,7 @@ describe('plumbing: repair and installation journeys', () => {
   it('has the repair-first sequence: assigned, then site inspection, then quotation, with 11 FAQs', () => {
     expect(plumbing.timeline.map((t) => t.title).slice(0, 5)).toEqual([
       'You describe the problem or work',
-      'Velora reviews your request',
+      'Grihvasu reviews your request',
       'A suitable professional is assigned',
       'Site inspection',
       'Quotation is shared',

@@ -162,9 +162,9 @@ export function IntensityCompare({ aesthetic }: { aesthetic: Aesthetic }) {
 
 const STEPS = [
   { title: 'Choose your aesthetic', body: (n: string) => `Explore ${n} and save your favourite materials and designs.` },
-  { title: 'Select your rooms', body: () => 'Tell Velora which spaces should follow this aesthetic.' },
+  { title: 'Select your rooms', body: () => 'Tell Grihvasu which spaces should follow this aesthetic.' },
   { title: 'Share your requirements', body: () => 'Provide dimensions, preferences, photographs and budget.' },
-  { title: 'Design and site assessment', body: () => 'Velora reviews your brief and coordinates the necessary professional assessment.' },
+  { title: 'Design and site assessment', body: () => 'Grihvasu reviews your brief and coordinates the necessary professional assessment.' },
   { title: 'Receive an itemised quotation', body: () => 'Review the selected scope, materials, inclusions and costs.' },
   { title: 'Confirm design and scope', body: () => 'Agree the final design, materials and scope with the professional before work starts.' },
   { title: 'Execution and handover', body: () => 'Once approved, work is scheduled, executed and checked with you.' },

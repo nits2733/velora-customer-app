@@ -55,7 +55,7 @@ export function EmptyRequests({ tab }: { tab: 'active' | 'past' }) {
     <Card icon="inbox" title={e.activeTitle} body={e.activeBody}>
       <View style={styles.ctas}>
         <Button label={e.browseServices} onPress={() => router.push('/services')} />
-        <Button label={e.browseIdeas} variant="quiet" onPress={() => router.push('/explore')} />
+        <Button label={e.startProject} variant="quiet" onPress={() => router.push({ pathname: '/request/new', params: { service: 'full-home' } })} />
       </View>
     </Card>
   ) : (

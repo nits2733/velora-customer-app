@@ -1,6 +1,6 @@
 import { CLOUD_IMG } from '@/content/images';
 /**
- * Office/Study page content. The designs are references: they describe kinds of workspace, not Velora projects, and can
+ * Office/Study page content. The designs are references: they describe kinds of workspace, not Grihvasu projects, and can
  * be adapted to the customer’s room and budget. PHOTOS NEEDED: none of the app’s stock photos is an office or study
  * (they are living rooms, a house exterior and a drawing at a desk), so every design shows its colour palette. The hero
  * is the only work-at-a-desk photo we have. Add a real `image` per design, and do not reuse IMG.livingModern, IMG.villa
@@ -181,7 +181,7 @@ export const officeConfig: RoomConfig = {
   designs,
   planner: {
     title: 'Let’s plan your workspace',
-    intro: 'Tell us how you intend to use your space and what you need. Velora reviews your requirements, assigns a suitable professional and shares an itemised quotation.',
+    intro: 'Tell us how you intend to use your space and what you need. Grihvasu reviews your requirements, assigns a suitable professional and shares an itemised quotation.',
     typeQuestion: 'What will this space be used for?',
     typeOptions: [
       { id: 'work', label: 'Work from home' },
@@ -217,7 +217,7 @@ export const officeConfig: RoomConfig = {
       { id: 'privacy', label: 'Do you need privacy for video calls?', noteLabel: 'Video calls', options: [{ id: 'yes', label: 'Yes' }, { id: 'sometimes', label: 'Sometimes' }, { id: 'no', label: 'No' }] },
     ],
   },
-  scopeNote: 'Velora designs and coordinates custom furniture, electrical work and interior improvements. Chairs, computers and other loose equipment are not included unless listed in your quotation.',
+  scopeNote: 'Grihvasu designs and coordinates custom furniture, electrical work and interior improvements. Chairs, computers and other loose equipment are not included unless listed in your quotation.',
   services: [
     { key: 'carpentry', blurb: 'Custom desks, bookshelves and storage solutions' },
     { key: 'painting', blurb: 'Wall colours and workspace accent walls' },

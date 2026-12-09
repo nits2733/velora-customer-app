@@ -16,14 +16,19 @@ jest.mock('react-native-reanimated', () => {
     useAnimatedReaction: noop,
     useAnimatedScrollHandler: () => noop,
     useReducedMotion: () => false,
-    withTiming: (value) => value,
+    // Animations finish at once, so the callback that closes a sheet runs.
+    withTiming: (value, _config, done) => {
+      if (typeof done === 'function') done(true);
+      return value;
+    },
     withSpring: (value) => value,
     withRepeat: (value) => value,
+    withSequence: (...values) => values[values.length - 1],
     withDelay: (_delay, value) => value,
     interpolate: () => 0,
     interpolateColor: () => '#000000',
     Extrapolation: { CLAMP: 'clamp' },
-    Easing: { out: () => noop, cubic: noop },
+    Easing: { out: () => noop, in: () => noop, inOut: () => noop, cubic: noop, sin: noop },
     FadeIn: chain(),
     FadeInDown: chain(),
     FadeOutDown: chain(),

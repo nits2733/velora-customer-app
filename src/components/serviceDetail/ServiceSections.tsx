@@ -130,7 +130,7 @@ export function PricingGuidance({ config }: { config: ServiceConfig }) {
     <SectionBlock eyebrow="Pricing" title="How your quotation is worked out">
       <View style={styles.folds}>
         <AppText variant="body" color={colors.inkSoft}>
-          Velora does not publish fixed prices because every home is different.
+          Grihvasu does not publish fixed prices because every home is different.
         </AppText>
         <Fold title="What changes the cost" hint={config.pricingFactors.map((f) => f.factor).join(' · ')} flush>
           <View style={styles.table} accessibilityRole="list">
@@ -164,11 +164,11 @@ export function PricingGuidance({ config }: { config: ServiceConfig }) {
 
 /**
  * How a request runs, in four stages. They are the same for every service and match the managed model: you send the request,
- * Velora reviews it and assigns a professional, you decide on the quotation, then the work is done and checked.
+ * Grihvasu reviews it and assigns a professional, you decide on the quotation, then the work is done and checked.
  */
 export const REQUEST_STAGES: { title: string; body: string; icon: keyof typeof Feather.glyphMap }[] = [
   { title: 'Share your request', body: 'Tell us what you need, where and when.', icon: 'edit-3' },
-  { title: 'Velora plans it', body: 'We review it and assign a suitable professional.', icon: 'user-check' },
+  { title: 'Grihvasu plans it', body: 'We review it and assign a suitable professional.', icon: 'user-check' },
   { title: 'You decide', body: 'Get an itemised quotation, then accept or decline.', icon: 'file-text' },
   { title: 'We deliver', body: 'The work is carried out and checked before handover.', icon: 'check-circle' },
 ];

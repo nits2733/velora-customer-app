@@ -5,12 +5,12 @@ import { AppText } from '@/components/ui/AppText';
 import { Pressable } from '@/components/ui/Pressable';
 import { steps } from '@/content/services';
 import { strings } from '@/content/strings';
-import { colors, radius, screenGutter, shadow } from '@/theme';
+import { colors, radius, screenGutter } from '@/theme';
 
 const t = strings.guest.profile;
 const labels = [t.explore, t.request, t.matched];
 
-/** The three steps from the Services page, as one tappable row that opens Services. No claims beyond those steps. */
+/** The three steps from the Services page as one tappable card that opens Services. Three columns joined by a line; no claims beyond those steps. */
 export function HowItWorksRow({ onOpen }: { onOpen?: () => void }) {
   return (
     <Pressable
@@ -29,15 +29,18 @@ export function HowItWorksRow({ onOpen }: { onOpen?: () => void }) {
         <Feather name="chevron-right" size={18} color={colors.inkMuted} />
       </View>
       <View style={styles.steps}>
+        <View style={styles.line} />
         {steps.map((step, i) => (
           <View key={step.n} style={styles.step}>
             <View style={styles.icon}>
-              <Feather name={step.icon} size={16} color={colors.forest} />
+              <Feather name={step.icon} size={18} color={colors.white} />
             </View>
-            <AppText variant="captionStrong" color={colors.forestDeep}>
+            <AppText variant="captionStrong" color={colors.forestDeep} style={styles.center}>
               {labels[i]}
             </AppText>
-            {i < steps.length - 1 ? <Feather name="arrow-right" size={14} color={colors.inkMuted} /> : null}
+            <AppText variant="caption" color={colors.inkSoft} style={styles.center}>
+              {t.stepBodies[i]}
+            </AppText>
           </View>
         ))}
       </View>
@@ -46,9 +49,12 @@ export function HowItWorksRow({ onOpen }: { onOpen?: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  card: { marginHorizontal: screenGutter, padding: 16, gap: 12, borderRadius: radius.lg, backgroundColor: colors.surface, ...shadow.card },
+  card: { marginHorizontal: screenGutter, padding: 16, gap: 16, borderRadius: radius.xl, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  steps: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
-  step: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  icon: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.forestSoft },
+  steps: { flexDirection: 'row', gap: 8 },
+  /** Runs behind the icons, from the middle of the first to the middle of the last. */
+  line: { position: 'absolute', top: 20, left: '17%', right: '17%', height: 1, backgroundColor: colors.border },
+  step: { flex: 1, alignItems: 'center', gap: 4 },
+  icon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.forest, borderWidth: 3, borderColor: colors.surface },
+  center: { textAlign: 'center' },
 });

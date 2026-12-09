@@ -36,7 +36,7 @@ describe('timelineRows', () => {
       event(1, 'SUBMITTED', 'PENDING_ASSIGNMENT', '2026-10-20T10:00:00Z'),
       event(2, 'ASSIGNED', 'PENDING', '2026-10-21T10:00:00Z'),
     ]);
-    expect(rows.map((r) => r.label)).toEqual(['Request submitted', 'Professional matched', 'Professional confirmed']);
+    expect(rows.map((r) => r.label)).toEqual(['Request submitted', 'Professional assigned', 'Professional confirmed']);
     expect(rows[0].at).toBe('2026-10-20T10:00:00Z');
   });
 

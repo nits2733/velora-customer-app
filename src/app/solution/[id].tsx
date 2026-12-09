@@ -50,9 +50,9 @@ const SECTIONS: NavItem[] = [
 
 /**
  * One need-based solution as a page: a photo hero, a row of section links that stays in view, the problem as four cards,
- * the practical ideas as picture cards, how it looks room by room with real designs to save, the Velora services that carry
+ * the practical ideas as picture cards, how it looks room by room with real designs to save, the Grihvasu services that carry
  * it out, a five-step planner that turns the customer's choices into one request, and the questions people ask. Everything is
- * driven by `content/solutions`. There is no professional to browse or contact: Velora reviews the request and assigns one.
+ * driven by `content/solutions`. There is no professional to browse or contact: Grihvasu reviews the request and assigns one.
  */
 export default function SolutionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -117,7 +117,7 @@ export default function SolutionScreen() {
   };
   const saveId = `solution-${solution.id}`;
   const heroPhoto = solution.heroImage ?? solution.image;
-  const closing = solution.closing ?? { title: 'Ready to make more of your home?', body: 'Tell Velora what you want to improve, share your inspirations and let us help plan the next steps.' };
+  const closing = solution.closing ?? { title: 'Ready to make more of your home?', body: 'Tell Grihvasu what you want to improve, share your inspirations and let us help plan the next steps.' };
 
   return (
     <View style={styles.root}>
@@ -170,7 +170,7 @@ export default function SolutionScreen() {
           <View style={styles.trust}>
             <Feather name="shield" size={14} color={colors.forest} />
             <AppText variant="caption" color={colors.inkSoft} style={styles.flex}>
-              No obligation. Velora reviews your request and shares an itemised quotation you can accept or decline.
+              No obligation. Grihvasu reviews your request and shares an itemised quotation you can accept or decline.
             </AppText>
           </View>
         </View>
@@ -203,7 +203,7 @@ export default function SolutionScreen() {
         </Anchor>
 
         <Anchor id="services" place={place}>
-          <SectionBlock eyebrow="Velora services" title="How Velora can help">
+          <SectionBlock eyebrow="Grihvasu services" title="How Grihvasu can help">
             <RelatedServices solution={solution} categories={categories.data ?? []} />
           </SectionBlock>
         </Anchor>

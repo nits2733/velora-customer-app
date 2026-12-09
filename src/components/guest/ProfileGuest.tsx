@@ -1,27 +1,19 @@
-import { Feather } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useEffect } from 'react';
-import { Linking, StyleSheet, View } from 'react-native';
-import { SettingsRow } from '@/components/profile/SettingsRow';
+import { Linking, StyleSheet } from 'react-native';
+import { SettingsGroup, SettingsRow } from '@/components/profile/SettingsRow';
 import { AppText } from '@/components/ui/AppText';
 import { legalLinks } from '@/config/links';
 import { strings } from '@/content/strings';
 import { useSupport } from '@/hooks/useSupport';
-import { colors, screenGutter } from '@/theme';
+import { colors } from '@/theme';
 import { track } from '@/utils/analytics';
+import { HeroIllustration } from './HeroIllustration';
 import { HowItWorksRow } from './HowItWorksRow';
 import { SignedOutHero } from './SignedOutHero';
 
 const open = (url: string) => Linking.openURL(url).catch(() => {});
-
-function GuestAvatar() {
-  return (
-    <View style={styles.avatar} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <Feather name="user" size={32} color={colors.forest} />
-    </View>
-  );
-}
 
 /**
  * The Profile tab for someone who is not logged in. Everything account-specific (stats, notifications,
@@ -37,9 +29,9 @@ export function ProfileGuest() {
   }, []);
 
   return (
-    <SignedOutHero source="profile" next="/profile" card actionsFirst visual={<GuestAvatar />} headline={g.profile.headline} support={g.profile.support}>
+    <SignedOutHero source="profile" next="/profile" card dark actionsFirst visual={<HeroIllustration size={96} />} headline={g.profile.headline} support={g.profile.support}>
       <HowItWorksRow onOpen={() => track({ name: 'browse_services_tapped', source: 'profile' })} />
-      <View style={styles.list}>
+      <SettingsGroup>
         <SettingsRow
           icon="grid"
           label={g.browseServices}
@@ -52,7 +44,7 @@ export function ProfileGuest() {
         <SettingsRow icon="life-buoy" label={g.rows.help} onPress={() => support.open('profile_guest')} />
         {legalLinks.privacy ? <SettingsRow icon="shield" label={g.rows.privacy} onPress={() => open(legalLinks.privacy!)} /> : null}
         {legalLinks.terms ? <SettingsRow icon="file-text" label={g.rows.terms} onPress={() => open(legalLinks.terms!)} /> : null}
-      </View>
+      </SettingsGroup>
       {version ? (
         <AppText variant="caption" color={colors.inkSoft} style={styles.version}>
           {strings.profile.version(version)}
@@ -63,7 +55,5 @@ export function ProfileGuest() {
 }
 
 const styles = StyleSheet.create({
-  avatar: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.forestSoft },
-  list: { marginHorizontal: screenGutter, gap: 8 },
   version: { textAlign: 'center' },
 });

@@ -76,7 +76,7 @@ function Progress({ step }: { step: number }) {
 }
 
 const NEXT_STEPS = [
-  'Velora reviews your request',
+  'Grihvasu reviews your request',
   'A suitable professional is assigned',
   'A quotation is shared in the app',
   'You accept or decline',
@@ -261,7 +261,7 @@ function ProjectRequestContent() {
 
         {step === 3 ? (
           <View style={styles.stack}>
-            <Group title="Budget" hint="Optional. It helps Velora match the right professional. It is not a quotation.">
+            <Group title="Budget" hint="Optional. It helps Grihvasu match the right professional. It is not a quotation.">
               <View style={styles.chips}>
                 {BUDGETS.map((b) => (
                   <Chip key={b.id} label={b.label} selected={brief.budgetId === b.id} onPress={() => patch({ budgetId: brief.budgetId === b.id ? null : b.id })} />

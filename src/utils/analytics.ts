@@ -26,7 +26,9 @@ export type AnalyticsEvent =
   | { name: 'signed_out_profile_viewed' }
   | { name: 'login_tapped'; source: 'requests' | 'profile' }
   | { name: 'signup_tapped'; source: 'requests' | 'profile' }
-  | { name: 'browse_services_tapped'; source: 'requests' | 'profile' };
+  | { name: 'browse_services_tapped'; source: 'requests' | 'profile' | 'bridge' | 'closing_card' | 'sticky' }
+  | { name: 'service_opened'; id: string; source: 'services_tile' }
+  | { name: 'home_project_tapped'; source: 'project_card' };
 
 type Sink = (event: AnalyticsEvent) => void;
 

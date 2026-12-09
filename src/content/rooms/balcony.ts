@@ -1,6 +1,6 @@
 import { CLOUD_IMG } from '@/content/images';
 /**
- * Balcony & Outdoor page content. The designs are references: they describe kinds of outdoor space, not Velora projects,
+ * Balcony & Outdoor page content. The designs are references: they describe kinds of outdoor space, not Grihvasu projects,
  * and can be adapted to the customer’s space and budget. PHOTOS NEEDED: the only outdoor stock photo is IMG.livingModern,
  * a modern house at dusk with timber cladding, glass doors onto a deck, a lawn and a large tree. It is not a balcony, so it
  * is the hero and is given only to the one design it shows (a deck and garden); everything else shows its palette. Never
@@ -195,7 +195,7 @@ export const balconyConfig: RoomConfig = {
     { id: 'lighting', work: ['electrical'], label: 'Outdoor Lighting', blurb: 'Wall lights, decorative lights and ambient illumination', icon: 'sun', service: 'electrical', note: 'Outdoor lights and fittings must be weather-rated. They are not supplied unless listed in your quotation.' },
     { id: 'dining', label: 'Outdoor Dining Furniture', blurb: 'Tables and chairs for meals outdoors', icon: 'users', note: 'Loose dining furniture is shown as inspiration and is not supplied unless listed in your quotation.' },
     { id: 'storage', work: ['carpentry'], label: 'Compact Storage', blurb: 'Weather-resistant benches and cabinets that keep things tidy', icon: 'archive', service: 'carpentry' },
-    { id: 'railing', work: ['civil'], label: 'Railing & Safety Enhancements', blurb: 'Taller or safer railings and edge protection', icon: 'shield', service: 'full-home', note: 'Railing changes may need owner or society approval. Velora checks feasibility before including them.' },
+    { id: 'railing', work: ['civil'], label: 'Railing & Safety Enhancements', blurb: 'Taller or safer railings and edge protection', icon: 'shield', service: 'full-home', note: 'Railing changes may need owner or society approval. Grihvasu checks feasibility before including them.' },
     { id: 'water', work: ['plumbing'], label: 'Outdoor Water Features', blurb: 'Small fountains and water points', icon: 'droplet', service: 'plumbing', note: 'A water feature needs drainage and a suitable floor. This is checked on site.' },
     { id: 'weather', work: ['painting'], label: 'Weather Protection', blurb: 'Exterior paints and weather-suitable coatings', icon: 'umbrella', service: 'painting' },
     { id: 'utility', work: ['plumbing', 'carpentry'], label: 'Utility & Laundry Solutions', blurb: 'Washing machine space, drying and cleaning storage', icon: 'repeat', service: 'plumbing' },
@@ -203,7 +203,7 @@ export const balconyConfig: RoomConfig = {
   designs,
   planner: {
     title: 'Let’s plan your outdoor space',
-    intro: 'Tell us about your space and how you would like to use it. Velora reviews your requirements, assigns a suitable professional and shares an itemised quotation.',
+    intro: 'Tell us about your space and how you would like to use it. Grihvasu reviews your requirements, assigns a suitable professional and shares an itemised quotation.',
     typeQuestion: 'What kind of outdoor space do you have?',
     typeOptions: [
       { id: 'apartment', label: 'Apartment Balcony' },
@@ -252,7 +252,7 @@ export const balconyConfig: RoomConfig = {
         options: [{ id: 'none', label: 'None that I know of' }, { id: 'seepage', label: 'Seepage' }, { id: 'leak', label: 'Leakage' }, { id: 'drain', label: 'Poor drainage or standing water' }, { id: 'unsure', label: 'Not sure' }],
         warn: {
           when: ['seepage', 'leak', 'drain', 'unsure'],
-          text: 'Outdoor spaces collect water. Velora’s professional assesses seepage and drainage before any new flooring or finishes are planned, so problems are not covered up.',
+          text: 'Outdoor spaces collect water. Grihvasu’s professional assesses seepage and drainage before any new flooring or finishes are planned, so problems are not covered up.',
         },
       },
       {
@@ -262,12 +262,12 @@ export const balconyConfig: RoomConfig = {
         options: [{ id: 'none', label: 'None that I know of' }, { id: 'approval', label: 'Society or owner approval is needed' }, { id: 'unsure', label: 'Not sure' }],
         warn: {
           when: ['approval', 'unsure'],
-          text: 'Structural changes, permanent enclosures, railing changes and external alterations may need owner, society or statutory approval. Velora checks feasibility before including them in the work. Weights such as decking and heavy planters are checked by the professional, so you do not need to judge load limits yourself.',
+          text: 'Structural changes, permanent enclosures, railing changes and external alterations may need owner, society or statutory approval. Grihvasu checks feasibility before including them in the work. Weights such as decking and heavy planters are checked by the professional, so you do not need to judge load limits yourself.',
         },
       },
     ],
   },
-  scopeNote: 'Velora designs and coordinates carpentry, flooring, painting, electrical and plumbing work for balconies and terraces. Loose furniture, planters and plants are shown as inspiration and are not included unless listed in your quotation. Structural changes, enclosures and railing changes may need owner or society approval, and load limits are checked by the professional.',
+  scopeNote: 'Grihvasu designs and coordinates carpentry, flooring, painting, electrical and plumbing work for balconies and terraces. Loose furniture, planters and plants are shown as inspiration and are not included unless listed in your quotation. Structural changes, enclosures and railing changes may need owner or society approval, and load limits are checked by the professional.',
   services: [
     { key: 'carpentry', blurb: 'Custom outdoor seating, storage and partitions' },
     { key: 'painting', blurb: 'Exterior paints and weather-suitable finishes' },

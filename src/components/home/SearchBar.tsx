@@ -5,13 +5,17 @@ import { useState } from 'react';
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { AppText } from '@/components/ui/AppText';
 import { Pressable } from '@/components/ui/Pressable';
+import { RotatingPlaceholder } from '@/components/ui/RotatingPlaceholder';
 import { colors, fonts, radius, screenGutter, shadow } from '@/theme';
 
 interface Props {
   /** Controlled mode (Explore). Omit for the Home launcher behaviour: submit opens Explore. */
   value?: string;
   onChangeText?: (text: string) => void;
+  /** Shown when there are no suggestions, and while the field has focus. */
   placeholder?: string;
+  /** Hints that take turns, with a slide, in the empty field. Hidden while the customer is typing. */
+  suggestions?: string[];
   filterCount?: number;
   onFilterPress?: () => void;
   /** Set false on screens that have no filter sheet (Services). */
@@ -26,6 +30,7 @@ export function SearchBar({
   value,
   onChangeText,
   placeholder = DEFAULT_PLACEHOLDER,
+  suggestions,
   filterCount = 0,
   onFilterPress,
   showFilter = true,
@@ -34,6 +39,9 @@ export function SearchBar({
   const controlled = onChangeText !== undefined;
   const [local, setLocal] = useState('');
   const focus = useSharedValue(0);
+  const [focused, setFocused] = useState(false);
+  const text = controlled ? value : local;
+  const rotating = !!suggestions?.length && !text && !focused;
   const goExplore = () => router.push('/explore');
   const submit = () => {
     const q = local.trim();
@@ -52,15 +60,22 @@ export function SearchBar({
         value={controlled ? value : local}
         onChangeText={controlled ? onChangeText : setLocal}
         onSubmitEditing={controlled ? undefined : submit}
-        onFocus={() => focus.set(withTiming(1, { duration: 200 }))}
-        onBlur={() => focus.set(withTiming(0, { duration: 200 }))}
+        onFocus={() => {
+          setFocused(true);
+          focus.set(withTiming(1, { duration: 200 }));
+        }}
+        onBlur={() => {
+          setFocused(false);
+          focus.set(withTiming(0, { duration: 200 }));
+        }}
         returnKeyType="search"
-        placeholder={placeholder}
+        placeholder={rotating ? '' : placeholder}
         placeholderTextColor={colors.inkMuted}
         style={styles.input}
         numberOfLines={1}
         accessibilityLabel={accessibilityLabel}
       />
+      {rotating ? <RotatingPlaceholder items={suggestions!} active style={[styles.rotator, { right: showFilter ? 56 : 16 }]} /> : null}
       {controlled && value ? (
         <Pressable style={styles.round} accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => onChangeText?.('')}>
           <Feather name="x" size={16} color={colors.ink} />
@@ -99,6 +114,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     ...shadow.card,
   },
+  rotator: { position: 'absolute', left: 44, top: 0, bottom: 0 },
   input: { flex: 1, fontFamily: fonts.sans, fontSize: 14, color: colors.ink, paddingVertical: 0 },
   round: {
     width: 40,

@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { RefreshControl, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -16,9 +16,12 @@ import { ServicesGrid } from '@/components/home/ServicesGrid';
 import { StylesCarousel } from '@/components/home/StylesCarousel';
 import { useTabBarSpace } from '@/components/layout/FloatingTabBar';
 import { Section } from '@/components/layout/Section';
+import { FilterSheet } from '@/components/explore/FilterSheet';
+import { EntranceFade, StatusBarScrim } from '@/components/motion/HeaderMotion';
 import { useRevealScroll } from '@/components/motion/Reveal';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { searchSuggestions } from '@/content/home';
 import { useAsync } from '@/hooks/useAsync';
 import { useTopPad } from '@/hooks/useTopPad';
 import { categoryService } from '@/services/categoryService';
@@ -33,7 +36,7 @@ const goServices = () => router.push('/services');
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const { user } = useSession();
-  const firstName = user?.fullName?.trim().split(/s+/)[0];
+  const firstName = user?.fullName?.trim().split(/\s+/)[0];
   const tabBarSpace = useTabBarSpace();
   const categories = useAsync(categoryService.list);
   const reveal = useRevealScroll();
@@ -48,7 +51,12 @@ export default function HomeScreen() {
 
   const loading = categories.loading && !categories.data;
   const failed = categories.error && !categories.data;
-  const topPad = useTopPad();
+  // Status-bar inset plus a little extra, so the header never sits right against the phone's clock and battery.
+  const topPad = useTopPad(16);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  // The filter sheet opens right here. Home has no gallery to narrow, so "Show results" carries the choice to Explore, where the designs are.
+  const showResults = (v: { style: string | null; tag: string | null }) =>
+    router.push({ pathname: '/explore', params: { style: v.style ?? '', tag: v.tag ?? '', apply: String(Date.now()) } });
 
   return (
     <View style={styles.root}>
@@ -70,9 +78,13 @@ export default function HomeScreen() {
           }
         >
           <View style={styles.top}>
-            <HomeHeader firstName={firstName} />
-            <SearchBar />
-            <OfferBanner />
+            <HomeHeader firstName={firstName} scrollY={reveal.value.scrollY} />
+            <EntranceFade index={3}>
+              <SearchBar suggestions={searchSuggestions} placeholder="Search services and ideas" onFilterPress={() => setFiltersOpen(true)} />
+            </EntranceFade>
+            <EntranceFade index={4}>
+              <OfferBanner />
+            </EntranceFade>
           </View>
 
           <Section>
@@ -145,6 +157,8 @@ export default function HomeScreen() {
           </Section>
         </Animated.ScrollView>
       </reveal.Provider>
+      <StatusBarScrim scrollY={reveal.value.scrollY} height={insets.top} />
+      {filtersOpen ? <FilterSheet initial={{ style: null, tag: null }} onApply={showResults} onClose={() => setFiltersOpen(false)} /> : null}
     </View>
   );
 }

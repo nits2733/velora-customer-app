@@ -16,7 +16,7 @@ export interface RoomType extends Labelled {
 export interface RoomElement extends Labelled {
   blurb: string;
   icon: IconName;
-  /** Key of the Velora service that does this work, from the service catalogue. Omit when Velora does not supply it. */
+  /** Key of the Grihvasu service that does this work, from the service catalogue. Omit when Grihvasu does not supply it. */
   service?: string;
   /** Shown under the card, for example that loose furniture is not included. */
   note?: string;
@@ -46,7 +46,7 @@ export type RoomSize = 'compact' | 'medium' | 'large';
 export type RoomBudget = 'budget' | 'mid' | 'premium';
 
 /**
- * A design reference for a room. It describes a kind of room, not a Velora project, and can be adapted to the
+ * A design reference for a room. It describes a kind of room, not a Grihvasu project, and can be adapted to the
  * customer's real dimensions and budget. A design with no photo shows its colour palette instead of a picture.
  */
 export interface RoomDesign {
@@ -129,7 +129,7 @@ export interface RoomConfig {
   };
   /** Short words used in headings and buttons, for example `bedroom` or `workspace`. */
   noun: string;
-  /** A line about what Velora does and does not supply, shown with the elements and on design pages. */
+  /** A line about what Grihvasu does and does not supply, shown with the elements and on design pages. */
   scopeNote?: string;
   /** Services shown at the bottom: catalogue key and a line about it for this room. */
   services: { key: string; blurb: string }[];

@@ -2,7 +2,7 @@
 
 Photographs hosted on Cloudinary (cloud `pcxvleoa`, folder `velora/app`, tag `velora-app`) and referenced from
 `src/content/images.ts`. All are free-to-use Pexels photographs (Pexels licence: free for commercial use, attribution not
-required). Each was looked at before use and picked because it shows what its section is about. Replace with Velora's own
+required). Each was looked at before use and picked because it shows what its section is about. Replace with Grihvasu's own
 project photography when available: upload under the same public ID and the app picks it up on the next version change.
 
 | Cloudinary public ID | Used for | Pexels photo |
@@ -161,7 +161,7 @@ Hosted on Cloudinary (cloud `pcxvleoa`, folder `velora/popular-services`, tag `v
 
 Where no free photo showed a design (a coffered ceiling, a hydraulic bed, a colour scheme on a wall), the image was generated with Cloudinary
 generative AI (`gen_replace` / `gen_recolor`) from a free Pexels base photo in the same room, then re-uploaded as its own asset
-under `velora/popular-services/ai-*`. They illustrate a design idea and are not Velora projects. The base photos are in
+under `velora/popular-services/ai-*`. They illustrate a design idea and are not Grihvasu projects. The base photos are in
 `velora/popular-services/base/` (Pexels IDs in the table above; the empty-room base is Pexels 7027847).
 
 The Home "Before / After" pair (`before-after-living-before` / `-after`) is one room: the finished room (Pexels 7601089) and the same

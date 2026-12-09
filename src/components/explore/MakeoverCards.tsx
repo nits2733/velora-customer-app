@@ -1,18 +1,19 @@
 import { useMemo, useState } from 'react';
 import { FlatList, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { ServiceLine } from '@/components/explore/ServiceLine';
 import { AppText } from '@/components/ui/AppText';
 import { Badge } from '@/components/ui/Badge';
 import { Chip } from '@/components/ui/Chip';
 import { Pressable } from '@/components/ui/Pressable';
 import { RemoteImage } from '@/components/ui/RemoteImage';
-import { makeovers, spaceFilters, type SpaceFilter } from '@/content/explore';
+import { makeovers, spaceFilters, type Makeover, type SpaceFilter } from '@/content/explore';
 import { colors, radius, screenGutter, shadow } from '@/theme';
 
 const IMAGE_H = 150;
 const GAP = 12;
 
 /** Compact-home ideas, filterable by property configuration. */
-export function MakeoverCards({ onOpen }: { onOpen: (id: string) => void }) {
+export function MakeoverCards({ onOpen, serviceNames }: { onOpen: (id: string) => void; serviceNames?: (item: Makeover) => string[] }) {
   const { width } = useWindowDimensions();
   const [space, setSpace] = useState<SpaceFilter>('All');
   const data = useMemo(() => (space === 'All' ? makeovers : makeovers.filter((m) => m.space === space)), [space]);
@@ -56,6 +57,7 @@ export function MakeoverCards({ onOpen }: { onOpen: (id: string) => void }) {
               <AppText variant="caption" color={colors.inkSoft} numberOfLines={3}>
                 {item.detail}
               </AppText>
+              <ServiceLine names={serviceNames?.(item)} />
             </View>
           </Pressable>
         )}

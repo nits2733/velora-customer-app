@@ -31,7 +31,7 @@ const PARTIAL: Record<Exclude<ProjectScope, 'whole-home'>, string> = {
 /**
  * What the indicative rate covers, line by line, what it does not, and an illustration only where it applies. The rate is for
  * a complete-home turnkey fit-out, so choosing selected rooms or specific work shows no figure: it is priced on its own
- * scope after review. It says plainly that it is not a quotation and that Velora confirms the scope and measurement basis.
+ * scope after review. It says plainly that it is not a quotation and that Grihvasu confirms the scope and measurement basis.
  */
 export function PriceEstimator({ aesthetic, scope, onScope, onEstimate, onPlan }: Props) {
   const [area, setArea] = useState(AREA_DEFAULT);
@@ -46,12 +46,12 @@ export function PriceEstimator({ aesthetic, scope, onScope, onEstimate, onPlan }
           <>
             <AppText variant="h1">{formatRupees(rate)} / sq.ft.</AppText>
             <AppText variant="caption" color={colors.inkSoft}>
-              Illustrative rate. Final scope, measurement basis (carpet, built-up or work area) and specifications must be confirmed by Velora.
+              Illustrative rate. Final scope, measurement basis (carpet, built-up or work area) and specifications must be confirmed by Grihvasu.
             </AppText>
           </>
         ) : (
           <AppText variant="body" color={colors.inkSoft}>
-            Velora has not set an indicative rate for this style yet. After your request is reviewed and a professional is assigned, you receive an itemised quotation for the scope you choose.
+            Grihvasu has not set an indicative rate for this style yet. After your request is reviewed and a professional is assigned, you receive an itemised quotation for the scope you choose.
           </AppText>
         )}
       </View>
@@ -152,7 +152,7 @@ export function PriceEstimator({ aesthetic, scope, onScope, onEstimate, onPlan }
           </>
         ) : scope === 'whole-home' ? (
           <AppText variant="caption" color={colors.inkSoft}>
-            Velora has not set a rate for this style, so there is no figure to show. Your itemised quotation covers the whole home after review.
+            Grihvasu has not set a rate for this style, so there is no figure to show. Your itemised quotation covers the whole home after review.
           </AppText>
         ) : (
           <>

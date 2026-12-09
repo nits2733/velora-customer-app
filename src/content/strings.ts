@@ -1,7 +1,7 @@
 /**
  * Every user-facing string for the Requests and Profile tabs, in one place so Hindi and Telugu can be
  * added by supplying another object of the same shape. Plain, warm wording; one term for the thing a
- * customer asks Velora for: "request". Nothing here may promise a response time or mention payments.
+ * customer asks Grihvasu for: "request". Nothing here may promise a response time or mention payments.
  */
 export const strings = {
   auth: {
@@ -35,7 +35,7 @@ export const strings = {
       subtitle: 'Log in to follow your requests and manage your account.',
       submit: 'Continue',
       forgot: 'Forgot password?',
-      noAccount: 'New to Velora?',
+      noAccount: 'New to Grihvasu?',
       createAccount: 'Create an account',
     },
     loginCode: {
@@ -76,7 +76,7 @@ export const strings = {
       done: 'Your password has been changed. Please log in.',
     },
     google: { button: 'Continue with Google', failed: 'Google sign-in did not work. Please try again.' },
-    wrongAccount: 'This app is for homeowners. Please use the Velora professional app.',
+    wrongAccount: 'This app is for homeowners. Please use the Grihvasu professional app.',
   },
   profile: {
     title: 'Profile',
@@ -94,10 +94,12 @@ export const strings = {
       logout: 'Log out',
     },
     unread: (n: number) => (n === 1 ? '1 unread' : `${n} unread`),
+    toReview: (n: number) => (n === 1 ? '1 quotation is waiting for your review' : `${n} quotations are waiting for your review`),
+    groups: { activity: 'Activity', account: 'Account', help: 'Help and legal' },
     support: { title: 'Questions?', body: 'Our team is happy to help with your requests or your account.', action: 'Contact support' },
-    version: (v: string) => `Velora ${v}`,
+    version: (v: string) => `Grihvasu ${v}`,
     loadError: 'We could not load your profile.',
-    logoutConfirm: { title: 'Log out of Velora?', body: 'You can log back in any time with your email and a code.', confirm: 'Log out', keep: 'Stay logged in' },
+    logoutConfirm: { title: 'Log out of Grihvasu?', body: 'You can log back in any time with your email and a code.', confirm: 'Log out', keep: 'Stay logged in' },
   },
   editProfile: {
     title: 'Edit profile',
@@ -127,42 +129,45 @@ export const strings = {
   },
   deleteAccount: {
     title: 'Delete your account?',
-    body: 'Deleting your account removes your access to Velora. We will confirm your request with you by message before anything is deleted.',
+    body: 'Deleting your account removes your access to Grihvasu. We will confirm your request with you by message before anything is deleted.',
     confirm: 'Send deletion request',
     keep: 'Keep my account',
-    message: (id: number) => `Hello, please delete my Velora account (account ID ${id}).`,
+    message: (id: number) => `Hello, please delete my Grihvasu account (account ID ${id}).`,
   },
   guest: {
-    example: 'Example',
-    exampleLabel: 'Example request. This is an example, not your request.',
     login: 'Log in',
     register: 'Create account',
     browseServices: 'Browse Services',
     browseIdeas: 'Browse Design Ideas',
     requests: {
-      headline: 'Track every renovation request in one place',
-      support: 'Follow progress and review quotations once you have made a request.',
-      benefitsTitle: 'What you will see here',
+      headline: 'Your home services, all in one place.',
+      support: "Sign in to track requests, review quotations and follow your home's transformation from start to finish.",
+      benefitsTitle: 'Everything you need to stay updated.',
       benefits: [
-        { icon: 'list', title: 'Status at a glance', body: 'See each request move from submitted to matched, confirmed and completed.' },
-        { icon: 'file-text', title: 'Clear quotations', body: 'Review the line items, then accept or decline.' },
-        { icon: 'user-check', title: 'Your professional', body: 'See who is assigned to your project.' },
+        { icon: 'list', title: 'Track your requests', body: 'Follow each request as it moves from submitted to assigned, confirmed and completed.' },
+        { icon: 'file-text', title: 'Review quotations', body: 'See the line items, then accept or decline. Nothing starts until you approve.' },
+        { icon: 'user-check', title: 'Your assigned professional', body: 'See the professional Grihvasu assigns to your request.' },
+        { icon: 'check-circle', title: 'Quality verification', body: 'Stay informed about supervisor-led quality checks on completed work.' },
       ],
     },
     profile: {
-      headline: 'Welcome to Velora',
+      headline: 'Welcome to Grihvasu',
       support: 'Create an account to request services and track your projects.',
-      howTitle: 'How Velora works',
+      howTitle: 'How Grihvasu works',
       howHint: 'Opens Services',
       explore: 'Explore',
       request: 'Request',
-      matched: 'Get matched',
+      matched: 'Assigned',
+      /** One short line under each step name on the signed-out Profile. */
+      stepBodies: ['Find the service you need', 'Tell us what and when', 'We assign a professional'],
     },
     rows: { help: 'Help and support', privacy: 'Privacy policy', terms: 'Terms of use' },
   },
   requests: {
-    title: 'Your Requests',
-    subtitle: 'Follow what you have asked for, from first request to finished work.',
+    title: 'My Requests',
+    subtitle: 'Track your home-service requests, review quotations and follow progress.',
+    quoteAmount: 'Quotation amount',
+    quoteNote: 'No work begins until you approve the quotation.',
     tabs: { active: 'Active', past: 'Past' },
     actionNeeded: 'Action needed',
     types: { FULL_HOME_PROJECT: 'Full Home', INDIVIDUAL_SERVICE: 'Individual Service', UNKNOWN: 'Request' },
@@ -171,18 +176,18 @@ export const strings = {
     idPrefix: 'Request #',
     created: 'Created',
     scheduledFor: 'Scheduled for',
-    progressSteps: { submitted: 'Submitted', matched: 'Matched', confirmed: 'Confirmed', completed: 'Completed' },
+    progressSteps: { submitted: 'Submitted', matched: 'Assigned', confirmed: 'Confirmed', completed: 'Completed' },
     progressLabel: (step: number, name: string) => `Step ${step} of 4, ${name.toLowerCase()}`,
     /** One line on the card saying what happens next. From the status only: no times, no promises. */
     next: {
-      finding: 'Velora is finding a professional for you.',
+      finding: 'Grihvasu is assigning a professional to your request.',
       waiting_confirm: 'Waiting for your professional to confirm.',
       confirmed: 'Your professional has confirmed.',
       quote_ready: 'A quotation is ready for you to review.',
       quote_declined: 'You declined the quotation. You can cancel or contact support.',
     },
     menu: { open: (title: string) => `More options for ${title}`, close: 'Close menu' },    state: {
-      finding: 'Finding your professional',
+      finding: 'Assigning your professional',
       quote_ready: 'Quotation ready',
       quote_declined: 'Quotation declined',
       waiting_confirm: 'Waiting for professional to confirm',
@@ -202,12 +207,12 @@ export const strings = {
     },
     rating: (rating: number, count: number) => `${rating.toFixed(1)} (${count})`,
     empty: {
-      activeTitle: 'No requests yet',
-      activeBody: 'When you ask for a service, you can follow it here from start to finish.',
+      activeTitle: 'Nothing here just yet.',
+      activeBody: 'Your service requests will appear here once you submit your first request.',
       pastTitle: 'Nothing here yet',
       pastBody: 'Completed and cancelled requests will show up here.',
-      browseServices: 'Browse Services',
-      browseIdeas: 'Browse Design Ideas',
+      browseServices: 'Explore Services',
+      startProject: 'Start a Home Project',
     },
     error: {
       title: 'Something went wrong',
@@ -263,7 +268,7 @@ export const strings = {
   },
   timeline: {
     submitted: 'Request submitted',
-    matched: 'Professional matched',
+    matched: 'Professional assigned',
     confirmed: 'Professional confirmed',
     quotationReceived: 'Quotation received',
     quotationAccepted: 'You accepted the quotation',
@@ -272,7 +277,7 @@ export const strings = {
     cancelled: 'Request cancelled',
     updated: 'Request updated',
     nextConfirm: 'Your professional confirms',
-    nextMatched: 'Matched with a professional',
+    nextMatched: 'A professional is assigned',
     nextCompleted: 'Work completed',
   },
   sheet: {

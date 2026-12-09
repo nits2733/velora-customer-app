@@ -1,6 +1,6 @@
 import { CLOUD_IMG } from '@/content/images';
 /**
- * Living Room page content. The designs are references: they describe kinds of living room, not Velora projects, and can
+ * Living Room page content. The designs are references: they describe kinds of living room, not Grihvasu projects, and can
  * be adapted to the customer’s room and budget. PHOTOS: seven of the app’s stock photos are real living rooms and each
  * is given to the one design it truly shows (a different photo each time). Details on those designs describe only what
  * the photo shows; a TV wall is marked optional where the photo has none. The other designs show their colour palette.
@@ -202,7 +202,7 @@ export const livingConfig: RoomConfig = {
   designs,
   planner: {
     title: 'Let’s plan your living room',
-    intro: 'Tell us about your space, your family and what you would like to improve. Velora reviews your requirements, assigns a suitable professional and shares an itemised quotation.',
+    intro: 'Tell us about your space, your family and what you would like to improve. Grihvasu reviews your requirements, assigns a suitable professional and shares an itemised quotation.',
     typeQuestion: 'What kind of living room do you have?',
     typeOptions: [
       { id: 'family', label: 'Family Living Room' },
@@ -246,7 +246,7 @@ export const livingConfig: RoomConfig = {
       },
     ],
   },
-  scopeNote: 'Velora designs and coordinates custom carpentry, painting, ceiling, flooring and electrical work. Sofas, tables, curtains and decorative pieces are shown as inspiration and are not included unless listed in your quotation.',
+  scopeNote: 'Grihvasu designs and coordinates custom carpentry, painting, ceiling, flooring and electrical work. Sofas, tables, curtains and decorative pieces are shown as inspiration and are not included unless listed in your quotation.',
   services: [
     { key: 'carpentry', blurb: 'TV units, wall panels, storage and custom furniture' },
     { key: 'painting', blurb: 'Accent walls, colours and decorative finishes' },

@@ -44,7 +44,7 @@ const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, 
 
 async function gate(): Promise<void> {
   await wait(scenario === 'slow' ? 2500 : mockControl.latencyMs);
-  if (scenario === 'offline') throw new ApiError('Cannot reach Velora right now. Check your connection.', 0);
+  if (scenario === 'offline') throw new ApiError('Cannot reach Grihvasu right now. Check your connection.', 0);
   if (scenario === 'error') throw new ApiError('Something went wrong on our side.', 500);
 }
 

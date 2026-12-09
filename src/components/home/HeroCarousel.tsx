@@ -81,10 +81,19 @@ function SlideCard({
     };
   });
 
+  // The photo is wider than its card and drifts the opposite way to the swipe, so it seems to sit behind the card.
+  const drift = width * 0.08;
+  const photo = useAnimatedStyle(() => {
+    const input = [(index - 1) * step, index * step, (index + 1) * step];
+    return { transform: [{ translateX: interpolate(scrollX.value, input, [drift, 0, -drift], Extrapolation.CLAMP) }] };
+  });
+
   return (
     <Animated.View style={[styles.card, { width }, anim]}>
       <View style={styles.imageWrap}>
-        <RemoteImage src={item.image} width={width} height={IMAGE_HEIGHT} style={StyleSheet.absoluteFill} />
+        <Animated.View style={[styles.photo, { width: width * 1.2, left: -width * 0.1 }, photo]}>
+          <RemoteImage src={item.image} width={Math.round(width * 1.2)} height={IMAGE_HEIGHT} style={StyleSheet.absoluteFill} />
+        </Animated.View>
         <LinearGradient colors={['transparent', 'rgba(8,24,16,0.85)']} style={styles.fade} />
         <Badge label={item.tag} tone="light" style={styles.tag} />
         <View style={styles.copy}>
@@ -135,6 +144,7 @@ const styles = StyleSheet.create({
   list: { paddingHorizontal: screenGutter },
   card: { backgroundColor: colors.surface, borderRadius: radius.xl, overflow: 'hidden', ...shadow.card },
   imageWrap: { height: IMAGE_HEIGHT, justifyContent: 'flex-end', backgroundColor: colors.surfaceMuted },
+  photo: { position: 'absolute', top: 0, bottom: 0 },
   fade: { ...StyleSheet.absoluteFill, top: '35%' },
   tag: { position: 'absolute', top: 14, left: 14 },
   copy: { padding: 16, gap: 6 },

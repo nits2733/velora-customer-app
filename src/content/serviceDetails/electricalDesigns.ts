@@ -2,7 +2,7 @@ import { CLOUD_IMG } from '@/content/images';
 import type { ServiceDesign } from './types';
 
 /**
- * Switch and lighting references. These describe kinds of fitting, not Velora products or past projects, and they are a
+ * Switch and lighting references. These describe kinds of fitting, not Grihvasu products or past projects, and they are a
  * secondary part of the Electrical page. `itemId` is the work category it relates to, so choosing lighting work brings
  * lighting references first. PHOTOS NEEDED: add `image` to each entry; a card without one shows a labelled tile.
  */

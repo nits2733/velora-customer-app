@@ -9,7 +9,7 @@ import { briefStore } from '@/state/briefStore';
 import { colors, radius, screenGutter } from '@/theme';
 import { planNote, planToBriefPatch, type Plan } from '@/utils/roomBrief';
 
-const NEXT = ['Velora reviews your requirements', 'A suitable professional is assigned', 'You get an itemised quotation to accept or decline'];
+const NEXT = ['Grihvasu reviews your requirements', 'A suitable professional is assigned', 'You get an itemised quotation to accept or decline'];
 
 interface Props {
   config: RoomConfig;

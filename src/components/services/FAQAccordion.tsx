@@ -40,7 +40,7 @@ export function FAQAccordion({ items, limit }: { items: FAQItem[]; limit?: numbe
               <AppText variant="bodyStrong" style={styles.q}>
                 {f.question}
               </AppText>
-              <Feather name={isOpen ? 'chevron-up' : 'chevron-down'} size={18} color={colors.inkSoft} />
+              <Feather name={isOpen ? 'minus' : 'plus'} size={18} color={colors.forest} accessibilityElementsHidden />
             </Pressable>
             {isOpen ? (
               <Animated.View entering={FadeIn.duration(200)}>

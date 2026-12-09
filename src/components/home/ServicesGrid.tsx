@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Pulse } from '@/components/motion/HeaderMotion';
 import { Stagger } from '@/components/motion/Reveal';
 import { AppText } from '@/components/ui/AppText';
 import { Badge } from '@/components/ui/Badge';
@@ -81,7 +82,11 @@ export function ServicesGrid({ services, loading }: Props) {
             <AppText variant="caption" color={t.hot ? colors.clay : colors.inkMuted} style={styles.center} numberOfLines={2}>
               {t.subtitle}
             </AppText>
-            {t.hot ? <Badge label="HOT" tone="clay" style={styles.hot} /> : null}
+            {t.hot ? (
+              <Pulse style={styles.hot}>
+                <Badge label="HOT" tone="clay" style={styles.hotBadge} />
+              </Pulse>
+            ) : null}
           </Pressable>
         </Stagger>
       ))}
@@ -110,5 +115,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   center: { textAlign: 'center' },
-  hot: { position: 'absolute', top: -6, right: -2, paddingHorizontal: 7, paddingVertical: 3 },
+  hot: { position: 'absolute', top: -6, right: -2 },
+  hotBadge: { paddingHorizontal: 7, paddingVertical: 3 },
 });

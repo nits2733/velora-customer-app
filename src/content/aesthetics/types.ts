@@ -21,7 +21,7 @@ export interface MaterialGroup {
   summary: string;
   /** Where it is used. */
   usedIn: string;
-  /** Other ways to get the look, including lower-cost ones. Written without prices unless Velora has verified data. */
+  /** Other ways to get the look, including lower-cost ones. Written without prices unless Grihvasu has verified data. */
   alternatives: string;
   items: Material[];
 }
@@ -89,7 +89,7 @@ export interface Aesthetic {
   materialsLine: string;
   /** Label on the Home card. A curation label, never "match" or "trending" unless real data backs it. */
   badge: string;
-  /** Indicative rate in rupees per square foot. Omit when Velora has not set one. */
+  /** Indicative rate in rupees per square foot. Omit when Grihvasu has not set one. */
   rate?: number;
   /** Words that describe the look, used by Find my interior style to suggest aesthetics. */
   traits: string[];

@@ -56,7 +56,7 @@ export const intensityFor = (
 export const commonFaqs = (name: string): FAQItem[] => [
   faq('apply-one', `Can I apply ${name} to only one or two rooms?`, 'Yes. Choose the rooms that should follow it, and keep the rest as they are or in another style.'),
   faq('combine', `Can I combine ${name} with contemporary interiors?`, 'Yes. Choose a few touches, or a balanced look, to keep some details of this style inside a more contemporary home.'),
-  faq('budget', `Can Velora customise ${name} designs to my budget?`, 'Yes. Materials and finishes can be adjusted, and the itemised quotation shows the effect of each choice.'),
+  faq('budget', `Can Grihvasu customise ${name} designs to my budget?`, 'Yes. Materials and finishes can be adjusted, and the itemised quotation shows the effect of each choice.'),
   faq('price', 'Does the displayed price include furniture and appliances?', 'No. The rate is indicative for the turnkey fit-out scope. Loose furniture and appliances are not included unless your quotation lists them.'),
-  faq('outside', 'Can I share a design I found outside Velora?', 'Yes. Add photos or links to your request. The professional tells you what is practical in your home.'),
+  faq('outside', 'Can I share a design I found outside Grihvasu?', 'Yes. Add photos or links to your request. The professional tells you what is practical in your home.'),
 ];

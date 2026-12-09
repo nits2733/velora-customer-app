@@ -154,7 +154,7 @@ export function savedMaterialLabels(aesthetic: Aesthetic, ids: string[]): string
  */
 export function selectionSummary(aesthetic: Aesthetic, selection: { rooms: string[]; scope: ProjectScope; roomStyles?: Record<string, string> }): { headline: string; detail: string; ready: boolean } {
   const { rooms, scope } = selection;
-  if (scope === 'whole-home') return { headline: `Your complete home in ${aesthetic.short}`, detail: 'Velora confirms the rooms and the scope with you after review.', ready: true };
+  if (scope === 'whole-home') return { headline: `Your complete home in ${aesthetic.short}`, detail: 'Grihvasu confirms the rooms and the scope with you after review.', ready: true };
   if (scope === 'work') return { headline: `A specific job in ${aesthetic.short}`, detail: 'Describe the job in your request. It is priced for that work alone.', ready: true };
   if (!rooms.length) return { headline: 'No rooms chosen yet', detail: 'Choose at least one room to continue.', ready: false };
   const parts = rooms.map((room) => {

@@ -7,6 +7,7 @@ import { Pressable } from '@/components/ui/Pressable';
 import { strings } from '@/content/strings';
 import { colors, radius, screenGutter, shadow } from '@/theme';
 import type { Booking } from '@/types/requests';
+import { formatRupees } from '@/utils/format';
 import { requestBudget, requestMeta, requestTitle } from '@/utils/requestCard';
 import { presentRequest } from '@/utils/requestState';
 import { ProfessionalInline } from './ProfessionalLine';
@@ -45,6 +46,9 @@ export const RequestCard = memo(function RequestCard({ booking, onOpen, onSuppor
   const budget = requestBudget(booking);
   const next = state.next ? strings.requests.next[state.next] : null;
   const idText = `${strings.requests.idPrefix}${booking.id}`;
+  /** The one commercially important state: a quotation waiting for an answer. Amount and the approval rule sit beside the button. */
+  const quoting = state.key === 'quote_ready';
+  const amount = quoting && booking.quotationTotal != null ? formatRupees(booking.quotationTotal) : null;
 
   const menuItems: MenuItem[] = [];
   if (!preview && state.canCancel) {
@@ -58,6 +62,7 @@ export const RequestCard = memo(function RequestCard({ booking, onOpen, onSuppor
     budget ? `Budget ${budget}` : null,
     strings.requests.state[state.key],
     state.progress !== null ? progressLabel(state.progress) : null,
+    amount ? `${strings.requests.quoteAmount} ${amount}` : null,
     next,
     booking.professional?.fullName ? `With ${booking.professional.fullName}` : null,
     idText,
@@ -113,6 +118,14 @@ export const RequestCard = memo(function RequestCard({ booking, onOpen, onSuppor
 
       {actionLabel ? (
         <View style={styles.action}>
+          {amount ? (
+            <View style={styles.amount} accessible accessibilityLabel={`${strings.requests.quoteAmount} ${amount}`}>
+              <AppText variant="caption" color={colors.inkSoft}>
+                {strings.requests.quoteAmount}
+              </AppText>
+              <AppText variant="h2">{amount}</AppText>
+            </View>
+          ) : null}
           {preview ? (
             <View style={styles.previewAction}>
               <AppText variant="button" color={colors.white}>
@@ -127,6 +140,11 @@ export const RequestCard = memo(function RequestCard({ booking, onOpen, onSuppor
               style={styles.button}
             />
           )}
+          {quoting ? (
+            <AppText variant="caption" color={colors.inkSoft} style={styles.note}>
+              {strings.requests.quoteNote}
+            </AppText>
+          ) : null}
         </View>
       ) : null}
 
@@ -146,7 +164,9 @@ const styles = StyleSheet.create({
   title: { flex: 1 },
   id: { paddingTop: 4 },
   status: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 2 },
-  action: { paddingHorizontal: 14, paddingBottom: 14 },
+  action: { paddingHorizontal: 14, paddingBottom: 14, gap: 10 },
+  amount: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', padding: 12, borderRadius: radius.md, backgroundColor: colors.surfaceMuted },
+  note: { textAlign: 'center' },
   button: { minHeight: 48 },
   previewAction: { minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, backgroundColor: colors.forest },
   menu: { position: 'absolute', top: 4, right: 4 },
