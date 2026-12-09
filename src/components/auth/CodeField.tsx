@@ -8,7 +8,8 @@ interface Props {
   value: string;
   onChange: (code: string) => void;
   error?: string;
-  onComplete?: () => void;
+  /** Called once six digits are in, with that code: state has not updated yet, so a handler must not read its own copy. */
+  onComplete?: (code: string) => void;
 }
 
 /** One field for the six-digit emailed code. It takes a paste, and offers the code from the keyboard where the device can. */
@@ -23,7 +24,7 @@ export function CodeField({ value, onChange, error, onComplete }: Props) {
         onChangeText={(text) => {
           const code = digitsOnly(text);
           onChange(code);
-          if (code.length === 6) onComplete?.();
+          if (code.length === 6) onComplete?.(code);
         }}
         keyboardType="number-pad"
         inputMode="numeric"

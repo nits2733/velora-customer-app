@@ -59,7 +59,7 @@ export const RequestCard = memo(function RequestCard({ booking, onOpen, onSuppor
   const spoken = [
     title,
     meta,
-    budget ? `Budget ${budget}` : null,
+    budget ? `${strings.requests.yourBudget} ${budget}` : null,
     strings.requests.state[state.key],
     state.progress !== null ? progressLabel(state.progress) : null,
     amount ? `${strings.requests.quoteAmount} ${amount}` : null,
@@ -92,9 +92,14 @@ export const RequestCard = memo(function RequestCard({ booking, onOpen, onSuppor
           </AppText>
         ) : null}
         {budget ? (
-          <AppText variant="caption" color={colors.inkSoft} numberOfLines={1}>
-            {budget}
-          </AppText>
+          <View style={styles.budget}>
+            <AppText variant="caption" color={colors.inkSoft}>
+              {strings.requests.yourBudget}
+            </AppText>
+            <AppText variant="captionStrong" numberOfLines={1}>
+              {budget}
+            </AppText>
+          </View>
         ) : null}
 
         <View style={styles.status}>
@@ -106,7 +111,11 @@ export const RequestCard = memo(function RequestCard({ booking, onOpen, onSuppor
             </AppText>
           ) : null}
         </View>
-        {state.progress !== null ? <ProgressSteps done={state.progress} showLabel={false} /> : null}
+        {state.progress !== null ? (
+          <View style={styles.stepper}>
+            <ProgressSteps done={state.progress} />
+          </View>
+        ) : null}
 
         {next ? (
           <AppText variant="body" color={colors.inkSoft}>
@@ -114,6 +123,14 @@ export const RequestCard = memo(function RequestCard({ booking, onOpen, onSuppor
           </AppText>
         ) : null}
         {booking.professional ? <ProfessionalInline professional={booking.professional} /> : null}
+        {!actionLabel ? (
+          <View style={styles.more}>
+            <AppText variant="captionStrong" color={colors.forest}>
+              {strings.requests.viewDetails}
+            </AppText>
+            <Feather name="chevron-right" size={16} color={colors.forest} />
+          </View>
+        ) : null}
       </Body>
 
       {actionLabel ? (
@@ -164,6 +181,9 @@ const styles = StyleSheet.create({
   title: { flex: 1 },
   id: { paddingTop: 4 },
   status: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 2 },
+  budget: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  stepper: { marginTop: 8, marginBottom: 2 },
+  more: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-end', gap: 2, marginTop: 2 },
   action: { paddingHorizontal: 14, paddingBottom: 14, gap: 10 },
   amount: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', padding: 12, borderRadius: radius.md, backgroundColor: colors.surfaceMuted },
   note: { textAlign: 'center' },

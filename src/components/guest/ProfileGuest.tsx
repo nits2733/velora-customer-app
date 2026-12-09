@@ -6,6 +6,7 @@ import { SettingsGroup, SettingsRow } from '@/components/profile/SettingsRow';
 import { AppText } from '@/components/ui/AppText';
 import { legalLinks } from '@/config/links';
 import { strings } from '@/content/strings';
+import { useFavorites } from '@/hooks/useFavorites';
 import { useSupport } from '@/hooks/useSupport';
 import { colors } from '@/theme';
 import { track } from '@/utils/analytics';
@@ -22,6 +23,7 @@ const open = (url: string) => Linking.openURL(url).catch(() => {});
 export function ProfileGuest() {
   const g = strings.guest;
   const support = useSupport();
+  const saved = useFavorites();
   const version = Constants.expoConfig?.version ?? '';
 
   useEffect(() => {
@@ -40,6 +42,7 @@ export function ProfileGuest() {
             router.push('/services');
           }}
         />
+        <SettingsRow icon="heart" label={strings.saved.row} value={saved.count ? String(saved.count) : undefined} onPress={() => router.push('/saved')} />
         <SettingsRow icon="compass" label={g.browseIdeas} onPress={() => router.push('/explore')} />
         <SettingsRow icon="life-buoy" label={g.rows.help} onPress={() => support.open('profile_guest')} />
         {legalLinks.privacy ? <SettingsRow icon="shield" label={g.rows.privacy} onPress={() => open(legalLinks.privacy!)} /> : null}

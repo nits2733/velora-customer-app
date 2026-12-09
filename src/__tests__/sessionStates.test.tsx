@@ -7,7 +7,8 @@ import RequestsScreen from '@/app/(tabs)/requests';
 
 jest.mock('expo-secure-store', () => ({ getItemAsync: jest.fn(), setItemAsync: jest.fn(), deleteItemAsync: jest.fn() }));
 jest.mock('expo-haptics', () => ({ impactAsync: jest.fn(() => Promise.resolve()), selectionAsync: jest.fn(() => Promise.resolve()), ImpactFeedbackStyle: { Light: 'light' } }));
-jest.mock('expo-router', () => ({ router: { push: jest.fn(), replace: jest.fn() } }));
+let mockParams: Record<string, string> = {};
+jest.mock('expo-router', () => ({ router: { push: jest.fn(), replace: jest.fn() }, useLocalSearchParams: () => mockParams }));
 jest.mock('expo-constants', () => ({ __esModule: true, default: { expoConfig: { version: '1.2.3' } } }));
 jest.mock('@/components/layout/FloatingTabBar', () => ({ useTabBarSpace: () => 80 }));
 jest.mock('@/hooks/useTopPad', () => ({ useTopPad: () => 16 }));

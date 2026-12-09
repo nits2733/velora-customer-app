@@ -15,13 +15,13 @@ export default function VerifyResetScreen() {
   const [error, setError] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
 
-  const submit = async () => {
-    const problem = checkCode(code);
+  const submit = async (entered: string = code) => {
+    const problem = checkCode(entered);
     setError(problem);
     if (problem) return;
     setBusy(true);
     try {
-      authFlow.setResetToken(await authService.verifyResetCode(email, code));
+      authFlow.setResetToken(await authService.verifyResetCode(email, entered));
       router.push('/reset-password');
     } catch (e) {
       setError(authErrorMessage(e));
@@ -33,7 +33,7 @@ export default function VerifyResetScreen() {
   return (
     <AuthLayout title={t.title} subtitle={t.subtitle(email)}>
       <CodeField value={code} onChange={setCode} error={error} onComplete={submit} />
-      <Button label={t.submit} loading={busy} onPress={submit} />
+      <Button label={t.submit} loading={busy} onPress={() => submit()} />
     </AuthLayout>
   );
 }

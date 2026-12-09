@@ -11,11 +11,13 @@ import { SettingsGroup, SettingsRow } from '@/components/profile/SettingsRow';
 import { ConfirmSheet } from '@/components/requests/ConfirmSheet';
 import { RequestsError } from '@/components/requests/states';
 import { AppText } from '@/components/ui/AppText';
+import { Pressable } from '@/components/ui/Pressable';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { legalLinks } from '@/config/links';
 import { supportConfig } from '@/config/support';
 import { strings } from '@/content/strings';
 import { useProfile, useUnreadCount } from '@/hooks/useAccount';
+import { useFavorites } from '@/hooks/useFavorites';
 import { useIsOffline, usePinnedRequests, useRequestCounts } from '@/hooks/useRequests';
 import { useSupport } from '@/hooks/useSupport';
 import { useSession } from '@/session/useSession';
@@ -40,6 +42,7 @@ export default function ProfileScreen() {
   const counts = useRequestCounts(signedIn);
   const unread = useUnreadCount(signedIn);
   const pinnedQuery = usePinnedRequests(signedIn);
+  const saved = useFavorites();
   const [sheet, setSheet] = useState<Sheet>(null);
   const [busy, setBusy] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -97,12 +100,12 @@ export default function ProfileScreen() {
   const name = user?.fullName || session.user?.fullName || '';
   const email = user?.email ?? session.user?.email ?? '';
   const since = user?.createdAt ? formatMonthYear(user.createdAt) : '';
-  const goRequests = () => router.push('/requests');
+  const goRequests = (tab?: 'active' | 'past') => router.push(tab ? { pathname: '/requests', params: { tab, t: String(Date.now()) } } : '/requests');
 
   return (
     <View style={styles.root}>
       <ScrollView
-        contentContainerStyle={{ paddingBottom: tabBarSpace + 28, gap: 18 }}
+        contentContainerStyle={{ paddingBottom: tabBarSpace + 40, gap: 18 }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors.forest} />}
         showsVerticalScrollIndicator={false}
       >
@@ -122,10 +125,11 @@ export default function ProfileScreen() {
           />
         )}
 
-        <ActivityTiles active={totals ? totals.active : null} completed={completed} toReview={toReview} onOpenRequests={goRequests} />
+        <ActivityTiles active={totals ? totals.active : null} completed={completed} saved={saved.count} toReview={toReview} onOpenRequests={goRequests} onOpenSaved={() => router.push('/saved')} />
 
         <SettingsGroup title={t.groups.activity}>
-          <SettingsRow icon="clipboard" label={t.rows.requests} onPress={goRequests} />
+          <SettingsRow icon="clipboard" label={t.rows.requests} onPress={() => goRequests()} />
+          <SettingsRow icon="heart" label={strings.saved.row} value={saved.count ? String(saved.count) : undefined} onPress={() => router.push('/saved')} />
           <SettingsRow
             icon="bell"
             label={t.rows.notifications}
@@ -141,6 +145,7 @@ export default function ProfileScreen() {
         <View style={styles.helpGroup}>
           <SettingsGroup title={t.groups.help}>
             <SettingsRow icon="life-buoy" label={t.rows.help} onPress={() => support.open('profile_row')} />
+            <SettingsRow icon="help-circle" label={t.rows.faq} onPress={() => router.push('/faq')} />
             {legalLinks.privacy ? <SettingsRow icon="shield" label={t.rows.privacy} onPress={() => open(legalLinks.privacy!)} /> : null}
             {legalLinks.terms ? <SettingsRow icon="file-text" label={t.rows.terms} onPress={() => open(legalLinks.terms!)} /> : null}
           </SettingsGroup>
@@ -152,9 +157,14 @@ export default function ProfileScreen() {
         </View>
 
         <SettingsGroup>
-          <SettingsRow icon="log-out" label={t.rows.logout} onPress={() => setSheet('logout')} />
-          <SettingsRow icon="trash-2" label={t.rows.delete} destructive onPress={() => setSheet('delete')} />
+          <SettingsRow icon="log-out" label={t.rows.logout} destructive onPress={() => setSheet('logout')} />
         </SettingsGroup>
+
+        <Pressable style={styles.deleteLink} onPress={() => setSheet('delete')} accessibilityRole="button" accessibilityLabel={t.rows.delete}>
+          <AppText variant="caption" color={colors.inkSoft}>
+            {t.rows.delete}
+          </AppText>
+        </Pressable>
 
         {version ? (
           <AppText variant="caption" color={colors.inkSoft} style={styles.version}>
@@ -193,4 +203,5 @@ const styles = StyleSheet.create({
   helpGroup: { gap: 8 },
   hours: { marginHorizontal: screenGutter + 4 },
   version: { textAlign: 'center' },
+  deleteLink: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
 });

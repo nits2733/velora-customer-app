@@ -5,11 +5,9 @@ import { RefreshControl, ScrollView, StyleSheet, View, type ScrollViewInstance }
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ConfirmSheet } from '@/components/requests/ConfirmSheet';
 import { ProfessionalLine } from '@/components/requests/ProfessionalLine';
-import { ProgressSteps } from '@/components/requests/ProgressSteps';
+import { StatusHero } from '@/components/requests/StatusHero';
 import { QuotationView } from '@/components/requests/QuotationView';
 import { ReviewPrompt } from '@/components/requests/ReviewPrompt';
-import { StatusPill } from '@/components/requests/StatusPill';
-import { Badge } from '@/components/ui/Badge';
 import { StatusTimeline } from '@/components/requests/StatusTimeline';
 import { SupportCard } from '@/components/requests/SupportCard';
 import { RequestsError } from '@/components/requests/states';
@@ -130,12 +128,17 @@ function RequestDetailContent() {
         <Pressable style={styles.back} onPress={back} accessibilityRole="button" accessibilityLabel={strings.detail.back}>
           <Feather name="arrow-left" size={22} color={colors.ink} />
         </Pressable>
+        <AppText variant="bodyStrong" accessibilityRole="header" style={styles.barTitle}>
+          {strings.detail.headerTitle}
+        </AppText>
         {data ? (
-          <AppText variant="caption" color={colors.inkSoft}>
+          <AppText variant="caption" color={colors.inkSoft} style={styles.barId}>
             {strings.requests.idPrefix}
             {data.id}
           </AppText>
-        ) : null}
+        ) : (
+          <View style={styles.barId} />
+        )}
       </View>
 
       <ScrollView
@@ -164,29 +167,25 @@ function RequestDetailContent() {
           </View>
         ) : (
           <>
-            <View style={styles.head}>
-              <AppText variant="h1" accessibilityRole="header">
-                {data.categoryName ?? strings.requests.types[data.requestType]}
-              </AppText>
-              <View style={styles.pills}>
-                <StatusPill state={state.key} tone={state.tone} icon={state.icon} />
-                {data.urgent ? <Badge label="URGENT" tone="clay" /> : null}
-                {state.chip ? (
-                  <View style={[styles.chip, { backgroundColor: tonePalette[state.chip.tone].bg }]}>
-                    <AppText variant="captionStrong" color={tonePalette[state.chip.tone].fg} maxFontSizeMultiplier={1.5}>
-                      {strings.requests.chip[state.chip.key]}
-                    </AppText>
-                  </View>
-                ) : null}
-              </View>
-              {state.progress !== null ? <ProgressSteps done={state.progress} /> : null}
-            </View>
+            <StatusHero title={data.categoryName ?? strings.requests.types[data.requestType]} state={state} urgent={data.urgent} />
 
             {notice ? (
               <View style={styles.notice} accessibilityRole="alert">
                 <AppText variant="bodyStrong" color={tonePalette.amber.fg}>
                   {notice}
                 </AppText>
+              </View>
+            ) : null}
+
+            {hasQuotation ? (
+              <View onLayout={(e) => (anchors.current.quotation = e.nativeEvent.layout.y)}>
+                {quotation.data ? (
+                  <QuotationView quotation={quotation.data} />
+                ) : quotation.isError ? (
+                  <RequestsError offline={offline} onRetry={() => quotation.refetch()} />
+                ) : (
+                  <Skeleton height={200} style={styles.sk} r={radius.lg} />
+                )}
               </View>
             ) : null}
 
@@ -221,24 +220,15 @@ function RequestDetailContent() {
                 <AppText variant="h3" accessibilityRole="header">
                   {strings.detail.professional}
                 </AppText>
+                <AppText variant="caption" color={colors.forest}>
+                  {strings.detail.assignedBy}
+                </AppText>
                 <ProfessionalLine professional={data.professional} />
                 {data.professional.yearsExperience ? (
                   <AppText variant="caption" color={colors.inkSoft}>
                     {strings.detail.professionalYears(data.professional.yearsExperience)}
                   </AppText>
                 ) : null}
-              </View>
-            ) : null}
-
-            {hasQuotation ? (
-              <View onLayout={(e) => (anchors.current.quotation = e.nativeEvent.layout.y)}>
-                {quotation.data ? (
-                  <QuotationView quotation={quotation.data} />
-                ) : quotation.isError ? (
-                  <RequestsError offline={offline} onRetry={() => quotation.refetch()} />
-                ) : (
-                  <Skeleton height={200} style={styles.sk} r={radius.lg} />
-                )}
               </View>
             ) : null}
 
@@ -340,6 +330,8 @@ function RequestDetailContent() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: screenGutter, paddingBottom: 6 },
+  barTitle: { flex: 1, textAlign: 'center' },
+  barId: { minWidth: 44, textAlign: 'right' },
   back: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface },
   head: { paddingHorizontal: screenGutter, gap: 10 },
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center' },

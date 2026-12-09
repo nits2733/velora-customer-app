@@ -18,59 +18,66 @@ interface Props {
   onEdit: () => void;
 }
 
-/** Who is signed in: photo, name, contact lines and a quiet Edit button. Only fields the account really has are shown. */
+const AVATAR = 80;
+const RING = 3;
+
+/** Who is signed in: a forest band with the photo resting on its edge, then name, contact lines and an Edit button on the band. */
 export function ProfileHeader({ name, email, phone, avatarUrl, memberSince, loading, onEdit }: Props) {
   return (
     <View style={styles.card}>
-      <View style={styles.top}>
-        <Avatar name={name || email} url={avatarUrl} size={72} />
-        <View style={styles.copy}>
-          {loading ? (
-            <Skeleton height={26} width="70%" />
-          ) : (
-            <AppText variant="h1" numberOfLines={2} accessibilityRole="header">
-              {name}
+      <View style={styles.band}>
+        <Pressable style={styles.edit} onPress={onEdit} accessibilityRole="button" accessibilityLabel={strings.profile.edit}>
+          <Feather name="edit-2" size={13} color={colors.forestDeep} />
+          <AppText variant="captionStrong" color={colors.forestDeep}>
+            {strings.profile.edit}
+          </AppText>
+        </Pressable>
+      </View>
+      <View style={styles.photo}>
+        <Avatar name={name || email} url={avatarUrl} size={AVATAR} />
+      </View>
+      <View style={styles.body}>
+        {loading ? (
+          <Skeleton height={28} width="60%" />
+        ) : (
+          <AppText variant="h1" numberOfLines={2} accessibilityRole="header">
+            {name}
+          </AppText>
+        )}
+        {memberSince ? (
+          <AppText variant="caption" color={colors.clay}>
+            {memberSince}
+          </AppText>
+        ) : null}
+        <View style={styles.lines}>
+          <View style={styles.line}>
+            <Feather name="mail" size={14} color={colors.inkSoft} accessibilityElementsHidden />
+            <AppText variant="body" color={colors.inkSoft} numberOfLines={1} style={styles.lineText}>
+              {email}
             </AppText>
-          )}
-          {memberSince ? (
-            <AppText variant="eyebrow" color={colors.clay}>
-              {memberSince.toUpperCase()}
-            </AppText>
+          </View>
+          {phone ? (
+            <View style={styles.line}>
+              <Feather name="phone" size={14} color={colors.inkSoft} accessibilityElementsHidden />
+              <AppText variant="body" color={colors.inkSoft} style={styles.lineText}>
+                {phone}
+              </AppText>
+            </View>
           ) : null}
         </View>
       </View>
-      <View style={styles.lines}>
-        <View style={styles.line}>
-          <Feather name="mail" size={14} color={colors.inkSoft} accessibilityElementsHidden />
-          <AppText variant="body" color={colors.inkSoft} numberOfLines={1} style={styles.lineText}>
-            {email}
-          </AppText>
-        </View>
-        {phone ? (
-          <View style={styles.line}>
-            <Feather name="phone" size={14} color={colors.inkSoft} accessibilityElementsHidden />
-            <AppText variant="body" color={colors.inkSoft} style={styles.lineText}>
-              {phone}
-            </AppText>
-          </View>
-        ) : null}
-      </View>
-      <Pressable style={styles.edit} onPress={onEdit} accessibilityRole="button" accessibilityLabel={strings.profile.edit}>
-        <Feather name="edit-2" size={14} color={colors.forest} />
-        <AppText variant="captionStrong" color={colors.forest}>
-          {strings.profile.edit}
-        </AppText>
-      </Pressable>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { marginHorizontal: screenGutter, padding: 18, gap: 14, borderRadius: radius.xl, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
-  top: { flexDirection: 'row', gap: 14, alignItems: 'center' },
-  copy: { flex: 1, gap: 4 },
-  lines: { gap: 6 },
+  card: { marginHorizontal: screenGutter, borderRadius: radius.xl, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
+  band: { height: 60, backgroundColor: colors.forestDeep, alignItems: 'flex-end', padding: 12 },
+  edit: { minHeight: 36, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: colors.mint },
+  /** Pulled up so the photo overlaps the band, with a ring in the card colour. */
+  photo: { marginTop: -(AVATAR / 2 + RING), marginLeft: 18, width: AVATAR + RING * 2, height: AVATAR + RING * 2, borderRadius: (AVATAR + RING * 2) / 2, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
+  body: { paddingHorizontal: 18, paddingTop: 8, paddingBottom: 16, gap: 2 },
+  lines: { gap: 4, marginTop: 8 },
   line: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   lineText: { flex: 1 },
-  edit: { alignSelf: 'flex-start', minHeight: 40, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: colors.forestSoft },
 });

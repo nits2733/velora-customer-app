@@ -25,14 +25,14 @@ export default function VerifyEmailScreen() {
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const submit = async () => {
-    const problem = checkCode(code);
+  const submit = async (entered: string = code) => {
+    const problem = checkCode(entered);
     setError(problem);
     setNotice(null);
     if (problem) return;
     setBusy(true);
     try {
-      await sessionStore.signIn(await authService.verifyEmail(email, code));
+      await sessionStore.signIn(await authService.verifyEmail(email, entered));
       track({ name: 'auth_signed_up' });
       finishSignIn(next);
     } catch (e) {
@@ -56,7 +56,7 @@ export default function VerifyEmailScreen() {
   return (
     <AuthLayout title={t.title} subtitle={t.subtitle(email)} notice={notice ?? undefined}>
       <CodeField value={code} onChange={setCode} error={error} onComplete={submit} />
-      <Button label={t.submit} loading={busy} onPress={submit} />
+      <Button label={t.submit} loading={busy} onPress={() => submit()} />
       <Pressable
         style={[styles.link, !timer.ready && styles.disabled]}
         disabled={!timer.ready}

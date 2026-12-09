@@ -31,6 +31,7 @@ describe('RequestCard anatomy', () => {
 
     expect(screen.getByText('Modular Kitchen')).toBeTruthy();
     expect(screen.getByText('Pune · 11 Sep')).toBeTruthy();
+    expect(screen.getByText('Your budget')).toBeTruthy();
     expect(screen.getByText('₹5L–₹8L')).toBeTruthy();
     expect(screen.getByText('Request #2047')).toBeTruthy();
     expect(screen.getAllByText('Quotation ready')).toHaveLength(1);
@@ -48,9 +49,10 @@ describe('RequestCard anatomy', () => {
     expect(screen.getByLabelText(/Modular Kitchen\..*Quotation ready\. Step 2 of 4, assigned\..*Request #2047/)).toBeTruthy();
   });
 
-  it('is one tappable card, with no "View details" button', async () => {
+  it('is one tappable card; "View details" is a hint inside it, not a second button', async () => {
     const { onOpen } = await card({ status: 'CONFIRMED' });
-    expect(screen.queryByText(strings.requests.action.view)).toBeNull();
+    expect(screen.getByText(strings.requests.action.view)).toBeTruthy();
+    expect(screen.queryAllByRole('button')).toHaveLength(2);
     await fireEvent.press(screen.getByRole('button', { name: /Modular Kitchen\./ }));
     expect(onOpen).toHaveBeenCalledWith(2047);
   });

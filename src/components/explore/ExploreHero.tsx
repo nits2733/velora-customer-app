@@ -7,6 +7,8 @@ import { RemoteImage } from '@/components/ui/RemoteImage';
 import { IMG } from '@/content/home';
 import { CLOUD_IMG } from '@/content/images';
 import { FULL_HOME_ID } from '@/content/services';
+import { strings } from '@/content/strings';
+import { useFavorites } from '@/hooks/useFavorites';
 import { colors, radius, screenGutter, shadow } from '@/theme';
 
 const GAP = 12;
@@ -14,11 +16,22 @@ const IMAGE_H = 104;
 
 /** Headline that says what Grihvasu does, shown under the top bar and above the search. */
 export function ExploreHeadline() {
+  const { count } = useFavorites();
   return (
     <View style={styles.headline}>
-      <AppText variant="display" accessibilityRole="header">
-        Everything your home needs
-      </AppText>
+      <View style={styles.titleRow}>
+        <AppText variant="display" accessibilityRole="header" style={styles.title}>
+          Everything your home needs
+        </AppText>
+        {count > 0 ? (
+          <Pressable style={styles.saved} onPress={() => router.push('/saved')} accessibilityRole="button" accessibilityLabel={`${strings.saved.title}, ${count}`}>
+            <Feather name="heart" size={14} color={colors.accentRed} />
+            <AppText variant="captionStrong" color={colors.forestDeep}>
+              {count}
+            </AppText>
+          </Pressable>
+        ) : null}
+      </View>
       <AppText variant="body" color={colors.inkSoft}>
         Discover services, explore ideas and let Grihvasu take care of the work.
       </AppText>
@@ -87,6 +100,9 @@ export function EntryCards() {
 
 const styles = StyleSheet.create({
   headline: { paddingHorizontal: screenGutter, gap: 6 },
+  titleRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
+  title: { flex: 1 },
+  saved: { minHeight: 40, minWidth: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   entries: { flexDirection: 'row', gap: GAP, paddingHorizontal: screenGutter },
   card: { borderRadius: radius.lg, backgroundColor: colors.surface, overflow: 'hidden', ...shadow.card },
   body: { padding: 12, gap: 4 },

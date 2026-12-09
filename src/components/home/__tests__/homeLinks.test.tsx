@@ -35,7 +35,7 @@ describe('Fresh Inspiration', () => {
   it('saves a design with its heart, in step with the design pages', async () => {
     await render(<FreshInspiration />);
     favorites.toggle(freshDesignIds[0]);
-    expect(favorites.snapshot().has(freshDesignIds[0])).toBe(true);
+    expect(favorites.snapshot().saved.has(freshDesignIds[0])).toBe(true);
     favorites.toggle(freshDesignIds[0]);
   });
 });

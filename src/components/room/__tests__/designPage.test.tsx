@@ -137,7 +137,7 @@ describe('editorial design page', () => {
     expect(briefStore.get('full-home').designs).toContain('kitchen-marble-island');
     expect(screen.getByLabelText('Continue planning')).toBeTruthy();
     await act(async () => favorites.toggle('kitchen-marble-island'));
-    expect(favorites.snapshot().has('kitchen-marble-island')).toBe(true);
+    expect(favorites.snapshot().saved.has('kitchen-marble-island')).toBe(true);
     await act(async () => favorites.toggle('kitchen-marble-island'));
   });
 

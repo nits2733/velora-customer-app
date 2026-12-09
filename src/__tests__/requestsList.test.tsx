@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import { strings } from '@/content/strings';
 import { sessionStore } from '@/session/sessionStore';
 import { tokenStore } from '@/session/tokenStore';
@@ -7,7 +8,8 @@ import RequestsScreen from '@/app/(tabs)/requests';
 
 jest.mock('expo-secure-store', () => ({ getItemAsync: jest.fn(), setItemAsync: jest.fn(), deleteItemAsync: jest.fn() }));
 jest.mock('expo-haptics', () => ({ impactAsync: jest.fn(() => Promise.resolve()), selectionAsync: jest.fn(() => Promise.resolve()), ImpactFeedbackStyle: { Light: 'light' } }));
-jest.mock('expo-router', () => ({ router: { push: jest.fn(), replace: jest.fn() } }));
+let mockParams: Record<string, string> = {};
+jest.mock('expo-router', () => ({ router: { push: jest.fn(), replace: jest.fn() }, useLocalSearchParams: () => mockParams }));
 jest.mock('@/components/layout/FloatingTabBar', () => ({ useTabBarSpace: () => 80 }));
 jest.mock('@/hooks/useTopPad', () => ({ useTopPad: () => 16 }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
@@ -38,6 +40,7 @@ const finding = (id: number) => make(id, {});
 const quoted = (id: number) => make(id, { status: 'PENDING', quotationStatus: 'SENT' });
 
 beforeEach(async () => {
+  mockParams = {};
   mockList = [];
   mockPinned = [];
   mockLoading = false;
@@ -115,5 +118,47 @@ describe('Requests list: empty and loading', () => {
     await render(<RequestsScreen />);
     expect(screen.getByLabelText('Loading your requests')).toBeTruthy();
     expect(screen.queryByText(r.empty.activeTitle)).toBeNull();
+  });
+});
+
+describe('Requests list: opening on a tab from Profile', () => {
+  it('opens on Past when Profile asks for it, and Active by default', async () => {
+    await render(<RequestsScreen />);
+    expect(screen.getByRole('tab', { name: new RegExp(`^${r.tabs.active}`) }).props.accessibilityState.selected).toBe(true);
+  });
+
+  it('shows the Past tab selected when the link says tab=past', async () => {
+    mockParams = { tab: 'past', t: '1' };
+    await render(<RequestsScreen />);
+    expect(screen.getByRole('tab', { name: new RegExp(`^${r.tabs.past}`) }).props.accessibilityState.selected).toBe(true);
+  });
+});
+
+describe('Requests list: header, summary and help', () => {
+  it('"New request" opens the services list', async () => {
+    await render(<RequestsScreen />);
+    await fireEvent.press(screen.getByLabelText(r.newRequest));
+    expect(router.push).toHaveBeenCalledWith('/services');
+  });
+
+  it('summary shows Active, Past and a Needs action count from the pinned quotations', async () => {
+    mockPinned = [quoted(30), quoted(31)];
+    await render(<RequestsScreen />);
+    expect(screen.getByLabelText(/^2 Needs action/)).toBeTruthy();
+    expect(screen.getByLabelText(/^0 Active/)).toBeTruthy();
+    expect(screen.getByLabelText(/^0 Past/)).toBeTruthy();
+  });
+
+  it('the Past tile switches to the past list', async () => {
+    await render(<RequestsScreen />);
+    await fireEvent.press(screen.getByLabelText(/^0 Past/));
+    expect(screen.getByLabelText(/^Past/).props.accessibilityState.selected).toBe(true);
+  });
+
+  it('ends with a working support section', async () => {
+    mockList = [finding(22)];
+    await render(<RequestsScreen />);
+    expect(screen.getByText(r.help.title)).toBeTruthy();
+    expect(screen.getByLabelText(r.action.support)).toBeTruthy();
   });
 });

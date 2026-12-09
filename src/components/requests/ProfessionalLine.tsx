@@ -14,7 +14,7 @@ export function Avatar({ name, url, size = 36 }: { name: string; url: string | n
     <RemoteImage src={url} width={size} height={size} style={{ width: size, height: size, borderRadius: size / 2 }} accessibilityLabel={name} />
   ) : (
     <View style={[styles.initials, { width: size, height: size, borderRadius: size / 2 }]} accessibilityLabel={name}>
-      <AppText variant="captionStrong" color={colors.forestDeep}>
+      <AppText variant={size >= 56 ? 'h2' : 'captionStrong'} color={colors.forestDeep}>
         {initials(name)}
       </AppText>
     </View>

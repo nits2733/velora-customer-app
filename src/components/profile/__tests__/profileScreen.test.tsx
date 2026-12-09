@@ -39,9 +39,13 @@ describe('Profile tab, signed in', () => {
   it('shows real request counts, and they open My requests', async () => {
     await render(<ProfileScreen />);
     expect(screen.getByLabelText('Active requests: 2. Opens My requests')).toBeTruthy();
-    expect(screen.getByLabelText('Completed requests: 5. Opens My requests')).toBeTruthy();
-    await fireEvent.press(screen.getByLabelText('Completed requests: 5. Opens My requests'));
-    expect(router.push).toHaveBeenLastCalledWith('/requests');
+    expect(screen.getByLabelText('Completed requests: 5. Opens past requests')).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Completed requests: 5. Opens past requests'));
+    expect(router.push).toHaveBeenLastCalledWith({ pathname: '/requests', params: expect.objectContaining({ tab: 'past' }) });
+    await fireEvent.press(screen.getByLabelText('Active requests: 2. Opens My requests'));
+    expect(router.push).toHaveBeenLastCalledWith({ pathname: '/requests', params: expect.objectContaining({ tab: 'active' }) });
+    await fireEvent.press(screen.getByLabelText('Saved items: 0. Opens Saved'));
+    expect(router.push).toHaveBeenLastCalledWith('/saved');
   });
 
   it('shows no review banner unless a quotation is waiting, then names the count', async () => {
@@ -50,12 +54,12 @@ describe('Profile tab, signed in', () => {
     mockPinned.current = [{ id: 9, status: 'PENDING', quotationStatus: 'SENT' }];
     await render(<ProfileScreen />);
     await fireEvent.press(screen.getByLabelText('1 quotation is waiting for your review'));
-    expect(router.push).toHaveBeenLastCalledWith('/requests');
+    expect(router.push).toHaveBeenLastCalledWith({ pathname: '/requests', params: expect.objectContaining({ tab: 'active' }) });
   });
 
   it('groups the settings and keeps Log out and Delete account last', async () => {
     await render(<ProfileScreen />);
-    for (const g of ['ACTIVITY', 'ACCOUNT', 'HELP AND LEGAL']) expect(screen.getByText(g)).toBeTruthy();
+    for (const g of ['ACTIVITY', 'ACCOUNT', 'HELP AND SUPPORT']) expect(screen.getByText(g)).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Notifications, 2 unread'));
     expect(router.push).toHaveBeenLastCalledWith('/notifications');
     await fireEvent.press(screen.getByLabelText('Change password'));
@@ -63,6 +67,13 @@ describe('Profile tab, signed in', () => {
     const labels = screen.getAllByRole('button').map((b) => String(b.props.accessibilityLabel));
     expect(labels.indexOf('Log out')).toBeGreaterThan(labels.indexOf('Help and support'));
     expect(labels.indexOf('Delete account')).toBeGreaterThan(labels.indexOf('Log out'));
+  });
+
+  it('opens the FAQ and shows Delete account as a quiet link after Log out', async () => {
+    await render(<ProfileScreen />);
+    await fireEvent.press(screen.getByLabelText('Frequently asked questions'));
+    expect(router.push).toHaveBeenLastCalledWith('/faq');
+    expect(screen.getByLabelText('Delete account')).toBeTruthy();
   });
 
   it('asks before logging out', async () => {

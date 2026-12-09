@@ -22,13 +22,13 @@ export default function VerifyLoginScreen() {
   const [error, setError] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
 
-  const submit = async () => {
-    const problem = checkCode(code);
+  const submit = async (entered: string = code) => {
+    const problem = checkCode(entered);
     setError(problem);
     if (problem) return;
     setBusy(true);
     try {
-      await sessionStore.signIn(await authService.verifyLoginCode(email, code));
+      await sessionStore.signIn(await authService.verifyLoginCode(email, entered));
       track({ name: 'auth_signed_in', method: 'password' });
       finishSignIn(next);
     } catch (e) {
@@ -41,7 +41,7 @@ export default function VerifyLoginScreen() {
   return (
     <AuthLayout title={t.title} subtitle={t.subtitle(email)}>
       <CodeField value={code} onChange={setCode} error={error} onComplete={submit} />
-      <Button label={t.submit} loading={busy} onPress={submit} />
+      <Button label={t.submit} loading={busy} onPress={() => submit()} />
       <Pressable style={styles.link} onPress={() => router.back()} accessibilityRole="link" accessibilityLabel={t.resend}>
         <AppText variant="bodyStrong" color={colors.forest} style={styles.center}>
           {t.resend}
