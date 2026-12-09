@@ -71,6 +71,35 @@ export interface RoomDesign {
   special: string[];
 }
 
+/** One spot on the photo that can be tapped to learn what it is and why it is there. */
+export interface DesignHotspot {
+  id: string;
+  /** Position on the photo, 0-1 from the left and top. */
+  x: number;
+  y: number;
+  /** Id of a room element, so the spot can be added to the brief. */
+  element?: string;
+  title: string;
+  /** What it is, in one or two sentences. */
+  body: string;
+  /** Why it is in the design. */
+  purpose: string;
+  /** Material and finish. */
+  finish: string;
+  /** Centre and zoom of the close-up cut from the same photo. */
+  crop: { x: number; y: number; zoom: number };
+}
+
+/** Hand-written editorial content for one design: its story and the tappable details on its photo. Kept in content/rooms/editorial.ts. */
+export interface DesignEditorial {
+  /** Width over height of the photo, so pins line up with it. Defaults to 1.477. */
+  aspect?: number;
+  /** Tile photos for elements the main photo does not show: element id to another hosted photo and the crop to show. */
+  elementPhotos?: Record<string, { src: string; crop: { x: number; y: number; zoom: number } }>;
+  story: { title: string; body: string }[];
+  hotspots: DesignHotspot[];
+}
+
 /** Everything a room page needs. Another room is another config; the page does not change. */
 export interface RoomConfig {
   /** Lower-cased category name, for example `bedroom`. */

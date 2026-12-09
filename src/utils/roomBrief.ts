@@ -36,13 +36,14 @@ export const photosFirst = (designs: RoomDesign[]): RoomDesign[] => [...designs.
 export function similarDesigns(config: RoomConfig, design: RoomDesign, limit = 4): RoomDesign[] {
   const score = (d: RoomDesign) =>
     (d.type === design.type ? 3 : 0) + (d.style === design.style ? 2 : 0) + d.elements.filter((e) => design.elements.includes(e)).length * 0.5;
-  return config.designs
+  const ranked = config.designs
     .filter((d) => d.id !== design.id)
     .map((d) => ({ d, s: score(d) }))
     .filter((x) => x.s > 0)
     .sort((a, b) => b.s - a.s)
-    .slice(0, limit)
     .map((x) => x.d);
+  // Designs with a photo come first, so a page of suggestions is not full of colour bands.
+  return [...ranked.filter((d) => d.image), ...ranked.filter((d) => !d.image)].slice(0, limit);
 }
 
 export interface Plan {
@@ -140,4 +141,17 @@ export function elementToBriefPatch(config: RoomConfig, current: Brief, elementI
     answers: { ...current.answers, rooms: unique([...chosenRooms, option.id]) },
     roomWork: { ...current.roomWork, [option.id]: { work: unique([...existing.work, ...(element.work ?? [])]), note } },
   };
+}
+
+/**
+ * Takes one element back out of the brief: its line leaves the room's note. The work it ticked stays, because other choices in the
+ * same room may rely on it.
+ */
+export function elementOutOfBriefPatch(config: RoomConfig, current: Brief, elementId: string): Partial<Brief> {
+  const element = config.elements.find((e) => e.id === elementId);
+  if (!element) throw new Error(`No element ${elementId}`);
+  const option = roomOptionFor(config);
+  const existing = current.roomWork[option.id] ?? { work: [], note: '' };
+  const note = existing.note.split(elementNote(element.label)).join('').replace(/\s{2,}/g, ' ').trim();
+  return { roomWork: { ...current.roomWork, [option.id]: { ...existing, note } } };
 }
