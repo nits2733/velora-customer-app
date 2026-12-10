@@ -1,13 +1,11 @@
 /**
- * Editorial content for the Home screen.
+ * Editorial content for the Home screen: marketing copy, hero slides, and the artwork around them.
  *
- * The Grihvasu backend has no CMS / home-feed endpoint yet (portfolio browsing is
- * admin-only by design), so marketing copy lives here. Everything transactional -
- * categories, auth, bookings - comes from the real API.
+ * Admin-managed content does not live here. Categories (rooms and services, with their names, images and order) come
+ * from `GET /api/categories`, and Fresh Inspiration comes from `GET /api/explore/designs`. What is left in this
+ * file is intentionally static: nothing an administrator edits in the dashboard.
  *
- * Images: each `image` is either a full URL or a Cloudinary public ID. Replace the
- * placeholder photo URLs with Cloudinary public IDs once the assets are uploaded;
- * `optimizedImage()` handles both.
+ * Images: each `image` is either a full URL or a Cloudinary public ID; `optimizedImage()` handles both.
  */
 import { CLOUD_IMG } from './images';
 
@@ -68,18 +66,6 @@ export const heroSlides = [
 
 export const heroStats = { rating: '4.9', homesDelivered: 142 };
 
-/** Fallback artwork for room categories that have no imageUrl in the database. */
-export const roomFallbackImages: Record<string, string> = {
-  'living room': CLOUD_IMG.roomsLiving,
-  bedroom: CLOUD_IMG.roomsBedroom,
-  kitchen: CLOUD_IMG.roomsKitchen,
-  bathroom: CLOUD_IMG.roomsBathroom,
-  'office/study': CLOUD_IMG.roomsOffice,
-  'dining room': CLOUD_IMG.roomsDining,
-  'balcony/outdoor': CLOUD_IMG.roomsBalcony,
-};
-export const roomFallbackImage = IMG.livingWarm;
-
 /** Optional marketing flourish per service category (keyed by lower-cased name). */
 export const serviceFlair: Record<string, { subtitle: string; icon: string; badge?: string }> = {
   painting: { subtitle: 'Limewash & more', icon: 'edit-3' },
@@ -99,9 +85,6 @@ export const beforeAfter = {
   turnaround: '28 Days',
   budget: '₹18.4 Lakhs',
 };
-
-/** Fresh Inspiration: real designs from the room galleries, each opening its own design page. Ids must exist in `src/content/rooms`. */
-export const freshDesignIds = ['kitchen-marble-island', 'living-arc-lamp', 'bathroom-spa-travertine', 'outdoor-terrace-entertain'];
 
 export const howItWorks = [
   { n: 1, title: 'Discover', body: 'Explore curated room styles, materials and ideas for your home.' },

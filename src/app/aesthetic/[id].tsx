@@ -3,6 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
 import { ScrollView, Share, StyleSheet, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { LiveStyleIdeas } from '@/components/aesthetic/LiveStyleIdeas';
 import { AestheticPicture } from '@/components/aesthetic/AestheticPicture';
 import { MaterialBoard } from '@/components/aesthetic/MaterialBoard';
 import { Personaliser } from '@/components/aesthetic/Personaliser';
@@ -16,9 +17,8 @@ import { Chip } from '@/components/ui/Chip';
 import { HeartButton } from '@/components/ui/HeartButton';
 import { Pressable } from '@/components/ui/Pressable';
 import { aestheticById } from '@/content/aesthetics';
-import { useAsync } from '@/hooks/useAsync';
+import { useCategories } from '@/hooks/useCategories';
 import { useFavorites } from '@/hooks/useFavorites';
-import { categoryService } from '@/services/categoryService';
 import { useSession } from '@/session/useSession';
 import { aestheticStore, useAestheticDraft } from '@/state/aestheticStore';
 import { briefStore } from '@/state/briefStore';
@@ -40,7 +40,7 @@ export default function AestheticScreen() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const { isSaved, toggle } = useFavorites();
-  const categories = useAsync(categoryService.list);
+  const categories = useCategories();
   const aesthetic = aestheticById(id);
   const draft = useAestheticDraft(id ?? '');
   const { status } = useSession();
@@ -144,6 +144,8 @@ export default function AestheticScreen() {
         <SectionBlock eyebrow="Rooms" title={`See ${aesthetic.short} in different rooms`}>
           <RoomApplications aesthetic={aesthetic} categories={categories.data ?? []} />
         </SectionBlock>
+
+        <LiveStyleIdeas short={aesthetic.short} />
 
         <View {...mark('materials')}>
           <SectionBlock eyebrow="Colours and materials" title="What it is made of, in plain words">

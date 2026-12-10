@@ -1,3 +1,4 @@
+import { apiDesigns } from '@/state/apiDesigns';
 import { serviceCatalog } from '@/content/serviceDetails';
 import { emptyBrief, emptyItem, type Brief, type ItemEntry } from '@/state/briefStore';
 import type { Category } from '@/types/api';
@@ -755,3 +756,29 @@ function paintingRoomIds(config: (typeof serviceCatalog)[string]): string[] {
   const q = config.questions.find((x) => x.id === 'rooms');
   return q && 'options' in q ? q.options.map((o) => o.id) : [];
 }
+
+describe('a design from the live library on the request', () => {
+  const cfg = serviceCatalog['full-home'];
+  const base = () => ({ ...brief({ dayOffset: 2, slot: 'morning' as const, designs: [] }) });
+
+  it('sends the first live design as portfolioItemId and the others only in the notes', () => {
+    apiDesigns.reset();
+    apiDesigns.remember({ id: 12, title: 'Reading Nook', image: 'https://img.example.com/a.jpg', categoryName: 'Living Room' });
+    apiDesigns.remember({ id: 13, title: 'Marble Lounge', image: null, categoryName: 'Living Room' });
+    const input = toProjectRequest(cfg, { ...base(), designs: ['api-13', 'api-12'] }, 'Pune', 2, { floorPlans: [], photos: [] });
+    expect(input.portfolioItemId).toBe(13);
+    expect(input.notes).toContain('Reading Nook');
+    expect(input.notes).toContain('Marble Lounge');
+  });
+
+  it('sends no portfolioItemId for bundled designs only', () => {
+    const input = toProjectRequest(cfg, { ...base(), designs: ['not-an-api-id'] }, 'Pune', 2, { floorPlans: [], photos: [] });
+    expect(input.portfolioItemId).toBeUndefined();
+  });
+
+  it('keeps a live design’s cover among the request’s inspiration images', () => {
+    apiDesigns.remember({ id: 12, title: 'Reading Nook', image: 'https://img.example.com/a.jpg', categoryName: 'Living Room' });
+    const input = toProjectRequest(cfg, { ...base(), designs: ['api-12'] }, 'Pune', 2, { floorPlans: [], photos: [] });
+    expect(input.inspirationImageUrls).toContain('https://img.example.com/a.jpg');
+  });
+});

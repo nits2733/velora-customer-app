@@ -27,6 +27,8 @@ export interface NewRequest {
   inspirationImageUrls?: string[];
   /** A time-sensitive problem. Flags the request and moves it up the queue; it is not an emergency call-out. */
   urgent?: boolean;
+  /** The design from the live library the customer liked. It must still be published, or the server answers 404. */
+  portfolioItemId?: number;
 }
 
 export interface ListParams {

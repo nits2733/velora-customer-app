@@ -27,10 +27,9 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { copy, faqs } from '@/content/marketing';
 import { FULL_HOME_ID, discovery, servicesIntro, type PromoTarget } from '@/content/services';
-import { useAsync } from '@/hooks/useAsync';
+import { useCategories, useRefreshCatalogueOnFocus } from '@/hooks/useCategories';
 import { useServices, type ResolvedPromo, type ServiceItem } from '@/hooks/useServices';
 import { useTopPad } from '@/hooks/useTopPad';
-import { categoryService } from '@/services/categoryService';
 import { colors, radius, screenGutter } from '@/theme';
 import { track } from '@/utils/analytics';
 
@@ -41,7 +40,8 @@ export default function ServicesScreen() {
   const scrollRef = useRef<Animated.ScrollView>(null);
   const discoveryTop = useRef(0);
   const [mode, setMode] = useState<ServiceMode>('individual');
-  const categories = useAsync(categoryService.list);
+  const categories = useCategories();
+  useRefreshCatalogueOnFocus();
   const s = useServices(categories.data);
   const { visible } = s;
 

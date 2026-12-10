@@ -1,6 +1,5 @@
 import { DESIGN_IMG } from '@/content/designImages';
 import { aesthetics } from '@/content/aesthetics';
-import { roomFallbackImages } from '@/content/home';
 import { CLOUD_IMG } from '@/content/images';
 import { allRoomDesigns, roomConfigFor } from '@/content/rooms';
 import { serviceCatalog } from '@/content/serviceDetails';
@@ -43,12 +42,6 @@ describe('every room page shows a photo of that room', () => {
     expect(heroes[4]).toBe(CLOUD_IMG.roomsOffice);
   });
 
-  it('uses the same photo for the room card on Home', () => {
-    expect(roomFallbackImages['living room']).toBe(CLOUD_IMG.roomsLiving);
-    expect(roomFallbackImages['office/study']).toBe(CLOUD_IMG.roomsOffice);
-    expect(roomFallbackImages['dining room']).toBe(CLOUD_IMG.roomsDining);
-    expect(roomFallbackImages['balcony/outdoor']).toBe(CLOUD_IMG.roomsBalcony);
-  });
 });
 
 describe('services show their own work', () => {

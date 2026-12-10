@@ -1,11 +1,11 @@
 /**
- * Editorial content for the Explore tab.
+ * Editorial content for the Explore tab, and the designs bundled with the app.
  *
- * BACKEND GAP: the Grihvasu API exposes only `GET /api/categories` to customers. There is no
- * public endpoint for stories, moodboards, the design gallery, projects or favorites (portfolio
- * browsing is admin-only by design). Until those exist, this file is the content source; rooms
- * and the room chips come from the real categories API. `room` values match backend category
- * names so the two stay joined.
+ * The admin's published designs, categories and style list come from the API (`GET /api/explore/designs`,
+ * `/api/explore/designs/{id}`, `/api/explore/styles`, `/api/categories`; see services/exploreService and
+ * hooks/useExplore). The designs in this file are only the fallback that follows them in the gallery, so Explore is
+ * never empty; stories, moodboards, makeovers and materials have no endpoint and stay editorial. `room` values match
+ * backend category names so the two stay joined.
  *
  * Everything here is presented as design inspiration. It deliberately carries no prices,
  * ratings, like counts or completed-project claims, because none are backed by data.

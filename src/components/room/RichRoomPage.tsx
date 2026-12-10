@@ -15,6 +15,7 @@ import { useFavorites } from '@/hooks/useFavorites';
 import type { Category } from '@/types/api';
 import { colors, radius, screenGutter, shadow } from '@/theme';
 import type { DesignFilters } from '@/utils/roomBrief';
+import { LiveRoomIdeas } from './LiveRoomIdeas';
 import { RoomDesignGallery } from './RoomDesignGallery';
 import { RoomPlanner } from './RoomPlanner';
 
@@ -53,7 +54,7 @@ export function RichRoomPage({ config, categories, room, initialFilters = {} }: 
   return (
     <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: insets.bottom + 32 }} showsVerticalScrollIndicator={false}>
       <View style={{ height: HERO_H }}>
-        <RemoteImage src={config.hero.image} width={width} height={HERO_H} style={StyleSheet.absoluteFill} />
+        <RemoteImage src={room.imageUrl ?? config.hero.image} width={width} height={HERO_H} style={StyleSheet.absoluteFill} />
         <LinearGradient colors={['rgba(8,24,16,0.45)', 'transparent']} style={styles.top} pointerEvents="none" />
         <LinearGradient colors={['transparent', 'rgba(8,24,16,0.85)']} style={styles.bottom} pointerEvents="none" />
         <Pressable
@@ -123,6 +124,8 @@ export function RichRoomPage({ config, categories, room, initialFilters = {} }: 
           ))}
         </View>
       </SectionBlock>
+
+      <LiveRoomIdeas categoryId={room.id} roomName={room.name} titled={`Latest ${config.noun} designs`} />
 
       <View {...mark('gallery')}>
         <SectionBlock eyebrow="Inspiration" title={`Ideas for your ${config.noun}`}>

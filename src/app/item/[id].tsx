@@ -13,17 +13,16 @@ import { RemoteImage } from '@/components/ui/RemoteImage';
 import { findDetail } from '@/content/explore';
 import { servicesFor } from '@/content/inspirationServices';
 import { FULL_HOME_ID } from '@/content/services';
-import { useAsync } from '@/hooks/useAsync';
+import { useCategories } from '@/hooks/useCategories';
 import { useFavorites } from '@/hooks/useFavorites';
 import { useServices } from '@/hooks/useServices';
-import { categoryService } from '@/services/categoryService';
 import { colors, radius, screenGutter } from '@/theme';
 
 const HERO_H = 380;
 
 /**
- * Minimal detail screen shared by every Explore card until dedicated story / design / project
- * screens exist (they need backend content endpoints that are not available yet).
+ * Detail screen for the designs bundled with the app (Explore's fallback cards and editorial items). A design
+ * from the admin's live library opens `/design/[id]` instead, which reads the backend.
  */
 export default function ItemDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -31,7 +30,7 @@ export default function ItemDetailScreen() {
   const { width } = useWindowDimensions();
   const { isSaved, toggle } = useFavorites();
   const item = id ? findDetail(id) : undefined;
-  const categories = useAsync(categoryService.list);
+  const categories = useCategories();
   const { services } = useServices(categories.data);
   // Only services that exist in the live catalogue are shown, so every row opens a real page.
   const involved = useMemo(() => {

@@ -20,13 +20,15 @@ interface Props {
   initial: SheetValue;
   onApply: (v: SheetValue) => void;
   onClose: () => void;
+  /** Style labels to offer. Defaults to the app's own; Explore passes the live library's first. */
+  styleChoices?: readonly string[];
 }
 
 const SLIDE = 520;
 const TAGS = materials.map((m) => m.name);
 
 /** Bottom sheet. Mount to open; it animates out and then calls onClose, so the parent just unmounts it. */
-export function FilterSheet({ initial, onApply, onClose }: Props) {
+export function FilterSheet({ initial, onApply, onClose, styleChoices = styleOptions }: Props) {
   const insets = useSafeAreaInsets();
   const [draft, setDraft] = useState<SheetValue>(initial);
   const p = useSharedValue(0);
@@ -70,7 +72,7 @@ export function FilterSheet({ initial, onApply, onClose }: Props) {
             Design style
           </AppText>
           <View style={styles.wrap}>
-            {styleOptions.map((s) => (
+            {styleChoices.map((s) => (
               <Chip key={s} label={s} selected={draft.style === s} onPress={() => setDraft((d) => ({ ...d, style: d.style === s ? null : s }))} />
             ))}
           </View>

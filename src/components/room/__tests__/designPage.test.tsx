@@ -1,4 +1,5 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent,  screen } from '@testing-library/react-native';
+import { renderWithQuery as render } from '@/testing/queryWrapper';
 import { router } from 'expo-router';
 import RoomDesignScreen from '@/app/room/design/[id]';
 import { editorialFor } from '@/content/rooms/editorial';
@@ -9,7 +10,7 @@ import { cropAround, optimizedImage } from '@/utils/cloudinary';
 import { elementInBrief, elementOutOfBriefPatch, elementToBriefPatch } from '@/utils/roomBrief';
 
 let mockId = 'kitchen-marble-island';
-jest.mock('expo-router', () => ({
+jest.mock('expo-router', () => ({ useFocusEffect: () => {},
   router: { push: jest.fn(), back: jest.fn(), replace: jest.fn(), canGoBack: () => true },
   useLocalSearchParams: () => ({ id: mockId }),
 }));

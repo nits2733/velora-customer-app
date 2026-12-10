@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { renderWithQuery as render } from '@/testing/queryWrapper';
 import { router } from 'expo-router';
 import SavedScreen from '@/app/saved';
 import { galleryItems } from '@/content/explore';
@@ -15,6 +16,14 @@ jest.mock('expo-haptics', () => ({ impactAsync: jest.fn(() => Promise.resolve())
 
 const mockCategories = [{ id: 21, name: 'Carpentry', serviceGroup: 'INDIVIDUAL_SERVICE', description: 'Joinery' }] as Category[];
 jest.mock('@/services/categoryService', () => ({ categoryService: { list: jest.fn(() => Promise.resolve(mockCategories)) } }));
+jest.mock('@/services/exploreService', () => ({
+  EXPLORE_PAGE_SIZE: 20,
+  exploreService: {
+    list: jest.fn(() => Promise.resolve({ content: [], page: 0, totalElements: 0, last: true })),
+    styles: jest.fn(() => Promise.resolve([])),
+    get: jest.fn(() => Promise.reject(new Error('not used'))),
+  },
+}));
 
 const design = allRoomDesigns()[0];
 const idea = galleryItems[0];
@@ -123,5 +132,31 @@ describe('Saved screen', () => {
     favorites.toggle('service-21');
     await render(<SavedScreen />);
     expect(await screen.findByLabelText(/^Carpentry/)).toBeTruthy();
+  });
+});
+
+describe('Saved screen: designs from the live library', () => {
+  const { exploreService } = jest.requireMock('@/services/exploreService') as { exploreService: { get: jest.Mock } };
+  const live = { id: 12, title: 'Scandinavian Reading Nook', categoryName: 'Living Room', coverImageUrl: 'https://img.example.com/a.jpg', styleTags: ['scandinavian'], images: [], summary: null, description: null };
+
+  afterEach(() => exploreService.get.mockReset());
+
+  it('lists a saved live design among the room designs and opens its page', async () => {
+    exploreService.get.mockResolvedValue(live);
+    favorites.toggle('api-12');
+    await render(<SavedScreen />);
+    await fireEvent.press(await screen.findByLabelText(/^Scandinavian Reading Nook/));
+    expect(router.push).toHaveBeenLastCalledWith({ pathname: '/design/[id]', params: { id: '12' } });
+  });
+
+  it('quietly drops a saved design that is no longer published, from the list and the saved count', async () => {
+    const { ApiError } = jest.requireActual('@/services/apiClient');
+    exploreService.get.mockRejectedValue(new ApiError('Not found', 404));
+    favorites.toggle('api-12');
+    favorites.toggle(idea.id);
+    await render(<SavedScreen />);
+    await screen.findByLabelText(new RegExp(`^${idea.title}`));
+    await waitFor(() => expect(favorites.snapshot().keys).toEqual([idea.id]));
+    expect(screen.queryByText(/Scandinavian/)).toBeNull();
   });
 });

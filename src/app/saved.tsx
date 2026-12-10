@@ -10,10 +10,10 @@ import { Chip } from '@/components/ui/Chip';
 import { Pressable } from '@/components/ui/Pressable';
 import { resolveSaved, sectionsOf, savedKindLabel, type SavedEntry, type SavedKind } from '@/content/saved';
 import { strings } from '@/content/strings';
-import { useAsync } from '@/hooks/useAsync';
+import { useCategories } from '@/hooks/useCategories';
 import { useFavorites } from '@/hooks/useFavorites';
+import { useSavedDesigns } from '@/hooks/useSavedDesigns';
 import { useServices } from '@/hooks/useServices';
-import { categoryService } from '@/services/categoryService';
 import { colors, radius, screenGutter } from '@/theme';
 
 const GAP = 12;
@@ -24,12 +24,13 @@ export default function SavedScreen() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const { keys, toggle } = useFavorites();
-  const categories = useAsync(categoryService.list);
+  const categories = useCategories();
   const { services } = useServices(categories.data);
   const [kind, setKind] = useState<SavedKind | typeof ALL>(ALL);
   const t = strings.saved;
 
-  const entries = useMemo(() => keys.flatMap((k) => resolveSaved(k, services) ?? []), [keys, services]);
+  const live = useSavedDesigns(keys);
+  const entries = useMemo(() => keys.flatMap((k) => live.get(k) ?? resolveSaved(k, services) ?? []), [keys, services, live]);
   const sections = useMemo(() => sectionsOf(entries), [entries]);
   const shown = kind === ALL ? sections : sections.filter((s) => s.kind === kind);
   // A chip for a kind that has just become empty would show nothing, so fall back to All.

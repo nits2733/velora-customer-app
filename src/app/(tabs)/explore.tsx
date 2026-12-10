@@ -2,8 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RefreshControl, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
-import Animated, { useAnimatedReaction, useSharedValue } from 'react-native-reanimated';
-import { scheduleOnRN } from 'react-native-worklets';
+import Animated from 'react-native-reanimated';
 import { ActiveFilters, type ActiveFilter } from '@/components/explore/ActiveFilters';
 import { CategoryChips } from '@/components/explore/CategoryChips';
 import { FilterSheet, type SheetValue } from '@/components/explore/FilterSheet';
@@ -12,7 +11,7 @@ import { ExploreCta } from '@/components/explore/ExploreCta';
 import { LoadMoreFooter } from '@/components/explore/LoadMoreFooter';
 import { MakeoverCards } from '@/components/explore/MakeoverCards';
 import { MaterialsSection } from '@/components/explore/MaterialsSection';
-import { MasonryGallery } from '@/components/explore/MasonryGallery';
+import { GallerySkeleton, MasonryGallery } from '@/components/explore/MasonryGallery';
 import { ServiceRail } from '@/components/explore/ServiceRail';
 import { SortPill } from '@/components/explore/SortPill';
 import { StoryCard } from '@/components/explore/StoryCard';
@@ -33,26 +32,29 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { searchSuggestions } from '@/content/home';
 import { servicesFor, type InspirationInput } from '@/content/inspirationServices';
 import { FULL_HOME_ID, fullHome } from '@/content/services';
-import { useAsync } from '@/hooks/useAsync';
+import { useCategories, useRefreshCatalogueOnFocus } from '@/hooks/useCategories';
 import { ALL_ROOMS, useExplore } from '@/hooks/useExplore';
 import { useServices } from '@/hooks/useServices';
 import { useTopPad } from '@/hooks/useTopPad';
-import { categoryService } from '@/services/categoryService';
 import { colors, radius, screenGutter } from '@/theme';
 import type { Category } from '@/types/api';
+import type { GalleryCard } from '@/utils/exploreFeed';
 
 /** Start loading the next gallery page this far before the gallery's end scrolls into view. */
-const LOAD_AHEAD = 320;
 
 const openItem = (id: string) => router.push({ pathname: '/item/[id]', params: { id } });
+/** A design from the live library has its own page; the bundled ones keep the editorial pages. */
+const openCard = (card: GalleryCard) =>
+  card.apiId !== null ? router.push({ pathname: '/design/[id]', params: { id: String(card.apiId) } }) : openItem(card.key);
 
 export default function ExploreScreen() {
   const topPad = useTopPad();
   const tabBarSpace = useTabBarSpace();
   const reveal = useRevealScroll();
   const scrollRef = useRef<Animated.ScrollView>(null);
-  const categories = useAsync(categoryService.list);
-  const ex = useExplore();
+  const categories = useCategories();
+  useRefreshCatalogueOnFocus();
+  const ex = useExplore(categories.data);
   const {
     q,
     room: roomParam,
@@ -90,21 +92,6 @@ export default function ExploreScreen() {
   );
   const chipOptions = useMemo(() => [ALL_ROOMS, ...rooms.map((r) => r.name)], [rooms]);
   const roomsFailed = categories.error && !categories.data;
-
-  // Infinite scroll: a zero-height sentinel right under the gallery. When it nears the viewport
-  // bottom, ask for the next page.
-  // Capture only shared values and the callback: on web Reanimated recursively scans everything a
-  // worklet closes over, and `reveal` (React context) is cyclic, which overflows the stack.
-  const sentinelY = useSharedValue(-1);
-  const { scrollY, viewH } = reveal.value;
-  const { loadMore } = ex;
-  useAnimatedReaction(
-    () => sentinelY.value >= 0 && scrollY.value + viewH.value > sentinelY.value - LOAD_AHEAD,
-    (near, prev) => {
-      if (near && !prev) scheduleOnRN(loadMore);
-    },
-    [loadMore],
-  );
 
   const scrollToGallery = useCallback(() => scrollRef.current?.scrollTo({ y: Math.max(galleryTop.current - topPad, 0), animated: true }), [topPad]);
   // After Home's filter sheet applies a choice, show the results it changed once the page has laid out.
@@ -154,7 +141,9 @@ export default function ExploreScreen() {
           contentContainerStyle={{ paddingTop: topPad, paddingBottom: tabBarSpace + 28 }}
           showsVerticalScrollIndicator={false}
           refreshControl={
-            <RefreshControl refreshing={categories.refreshing} onRefresh={categories.refresh} tintColor={colors.forest} />
+            <RefreshControl refreshing={categories.refreshing} onRefresh={async () => {
+                await Promise.all([categories.refresh(), ex.library.refresh()]);
+              }} tintColor={colors.forest} />
           }
         >
           <View style={styles.top}>
@@ -252,7 +241,7 @@ export default function ExploreScreen() {
                 <SortPill value={ex.filters.sort} onChange={(sort) => ex.update({ sort })} />
               </View>
               <View style={styles.filters}>
-                <CategoryChips options={chipOptions} selected={ex.filters.room} onSelect={selectRoom} counts={ex.roomCounts} />
+                <CategoryChips options={chipOptions} selected={ex.filters.room} onSelect={selectRoom} />
                 <Pressable
                   style={styles.materialsToggle}
                   onPress={() => setMaterialsOpen((o) => !o)}
@@ -269,21 +258,24 @@ export default function ExploreScreen() {
                 {materialsOpen ? <MaterialsSection tag={ex.filters.tag} onToggleTag={toggleTag} /> : null}
                 <ActiveFilters filters={activeFilters} onClearAll={ex.clearAll} />
               </View>
-              {ex.gallery.length ? (
+              {ex.library.failed ? (
+                <LibraryNotice offline={ex.library.offline} onRetry={ex.library.retry} />
+              ) : ex.library.loading && !ex.gallery.length ? (
+                <GallerySkeleton />
+              ) : ex.gallery.length ? (
                 <>
                   <MasonryGallery
                     items={ex.gallery}
-                    onOpen={openItem}
+                    onOpen={openCard}
                     serviceNames={(g) => involved({ room: g.room, text: `${g.title} ${g.subtitle} ${g.tags.join(' ')}` })}
                   />
-                  <LoadMoreFooter loading={ex.loadingMore} hasMore={ex.hasMore} total={ex.totalGallery} />
+                  <LoadMoreFooter loading={ex.loadingMore} hasMore={ex.hasMore} total={ex.totalGallery} onLoadMore={ex.loadMore} />
                 </>
               ) : (
                 <NoMatches onClear={ex.clearAll} />
               )}
             </Section>
           </View>
-          <View onLayout={(e) => sentinelY.set(galleryTop.current + e.nativeEvent.layout.y)} />
 
           <Section>
             <SectionHeader title="Small Space Makeovers" subtitle="Smart layouts for 1BHK, 2BHK and studios" />
@@ -309,10 +301,28 @@ export default function ExploreScreen() {
       {sheetOpen ? (
         <FilterSheet
           initial={{ style: ex.filters.style, tag: ex.filters.tag } satisfies SheetValue}
+          styleChoices={ex.styleChoices}
           onApply={(v) => ex.update(v)}
           onClose={() => setSheetOpen(false)}
         />
       ) : null}
+    </View>
+  );
+}
+
+/** The live library could not be reached and nothing was fetched earlier. Designs already fetched stay on screen instead of this. */
+function LibraryNotice({ offline, onRetry }: { offline: boolean; onRetry: () => void }) {
+  return (
+    <View style={styles.notice} accessibilityRole="alert">
+      <Feather name={offline ? 'wifi-off' : 'alert-circle'} size={16} color={colors.inkSoft} />
+      <AppText variant="caption" color={colors.inkSoft} style={styles.noticeText}>
+        {offline ? 'You are offline. Designs will load when you are back online.' : 'We could not load the designs right now.'}
+      </AppText>
+      <Pressable onPress={onRetry} style={styles.noticeBtn} accessibilityRole="button" accessibilityLabel="Try loading the latest designs again">
+        <AppText variant="captionStrong" color={colors.forest}>
+          Try again
+        </AppText>
+      </Pressable>
     </View>
   );
 }
@@ -344,4 +354,7 @@ const styles = StyleSheet.create({
   emptyCompact: { padding: 14 },
   emptyText: { textAlign: 'center' },
   emptyBtn: { marginTop: 8, alignSelf: 'stretch' },
+  notice: { marginHorizontal: screenGutter, marginBottom: 12, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: radius.md, backgroundColor: colors.surfaceMuted },
+  noticeText: { flex: 1 },
+  noticeBtn: { minHeight: 44, paddingHorizontal: 8, justifyContent: 'center' },
 });

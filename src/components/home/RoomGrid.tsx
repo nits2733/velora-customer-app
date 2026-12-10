@@ -5,7 +5,6 @@ import { Badge } from '@/components/ui/Badge';
 import { Pressable } from '@/components/ui/Pressable';
 import { RemoteImage } from '@/components/ui/RemoteImage';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { roomFallbackImage, roomFallbackImages } from '@/content/home';
 import type { Category } from '@/types/api';
 import { colors, radius, screenGutter, shadow } from '@/theme';
 
@@ -47,7 +46,7 @@ export function RoomGrid({ rooms, loading, onSelect, counts, selected }: Props) 
           accessibilityLabel={`${room.name} designs`}
         >
           <RemoteImage
-            src={room.imageUrl ?? roomFallbackImages[room.name.toLowerCase()] ?? roomFallbackImage}
+            src={room.imageUrl}
             width={cardW}
             height={IMAGE_H}
             style={styles.image}

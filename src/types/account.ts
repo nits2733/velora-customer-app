@@ -39,6 +39,9 @@ const notificationTypes: Record<NotificationType, true> = {
   QUOTATION_SENT: true,
   QUOTATION_ACCEPTED: true,
   QUOTATION_REJECTED: true,
+  // Sent to professionals and admins; a customer never receives them, but the contract lists them.
+  PROFESSIONAL_SIGNUP: true,
+  PROFESSIONAL_APPROVAL_UPDATED: true,
 };
 
 export function parseUserProfile(dto: Schemas['UserProfileResponse']): UserProfile {

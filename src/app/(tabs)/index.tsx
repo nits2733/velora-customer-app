@@ -22,9 +22,9 @@ import { useRevealScroll } from '@/components/motion/Reveal';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { searchSuggestions } from '@/content/home';
-import { useAsync } from '@/hooks/useAsync';
+import { useCategories, useInvalidateCatalogue, useRefreshCatalogueOnFocus } from '@/hooks/useCategories';
+import { useShowFreshInspiration } from '@/hooks/useExploreApi';
 import { useTopPad } from '@/hooks/useTopPad';
-import { categoryService } from '@/services/categoryService';
 import { useSession } from '@/session/useSession';
 import { SolutionsSection } from '@/components/solutions/SolutionsSection';
 import { colors } from '@/theme';
@@ -38,8 +38,11 @@ export default function HomeScreen() {
   const { user } = useSession();
   const firstName = user?.fullName?.trim().split(/\s+/)[0];
   const tabBarSpace = useTabBarSpace();
-  const categories = useAsync(categoryService.list);
+  const categories = useCategories();
+  useRefreshCatalogueOnFocus();
+  const invalidateCatalogue = useInvalidateCatalogue();
   const reveal = useRevealScroll();
+  const showFresh = useShowFreshInspiration();
 
   const { rooms, services } = useMemo(() => {
     const all = categories.data ?? [];
@@ -71,7 +74,7 @@ export default function HomeScreen() {
           refreshControl={
             <RefreshControl
               refreshing={categories.refreshing}
-              onRefresh={categories.refresh}
+              onRefresh={() => void Promise.all([categories.refresh(), invalidateCatalogue()])}
               tintColor={colors.forest}
               progressViewOffset={insets.top}
             />
@@ -138,15 +141,17 @@ export default function HomeScreen() {
             <SolutionsSection />
           </Section>
 
+          {showFresh ? (
           <Section>
-            <SectionHeader
-              title="Fresh Inspiration"
-              subtitle="Designs to save and reuse in your own home"
-              actionLabel="More Designs"
-              onAction={goExplore}
-            />
-            <FreshInspiration />
-          </Section>
+              <SectionHeader
+                title="Fresh Inspiration"
+                subtitle="Designs to save and reuse in your own home"
+                actionLabel="More Designs"
+                onAction={goExplore}
+              />
+              <FreshInspiration />
+            </Section>
+          ) : null}
 
           <Section stagger>
             <HowItWorks />

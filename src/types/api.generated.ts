@@ -31,11 +31,28 @@ export interface paths {
         };
         /** Get portfolio item details by id (admin only) */
         get: operations["getById"];
-        /** Replace one of your own portfolio items (professional only) */
+        /** Replace a portfolio item - a professional their own, an admin any. For an admin it is a full replacement including the optional professionalId query parameter: leave it off and the item is credited to no professional */
         put: operations["update"];
         post?: never;
-        /** Delete one of your own portfolio items (professional only, blocked while a booking still references it) */
+        /** Delete a portfolio item - a professional their own, an admin any (blocked while a booking still references it) */
         delete: operations["delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/moodboards/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Make a moodboard hold exactly these items (idempotent) */
+        put: operations["replace"];
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -66,10 +83,27 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get the quotation for a booking (customer or assigned professional only) */
-        get: operations["get_1"];
+        /** Get the quotation for a booking (its customer, its assigned professional, or an admin) */
+        get: operations["get_3"];
         /** Create or update a draft quotation for a booking (professional only) */
         put: operations["saveDraft"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/customers/{id}/note": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save the admin's private note about a customer (max 2000 characters); an empty note clears it. Returns the updated customer (admin only) */
+        put: operations["setNote"];
         post?: never;
         delete?: never;
         options?: never;
@@ -118,12 +152,30 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Search/browse the portfolio catalog with pagination and filters (admin only) */
+        /** Browse the portfolio catalog with pagination and filters (admin only). Each row carries everything a card needs: status, style tags, images, owner and booking-reference counts. `style` may be repeated and matches an item with ANY of them; `search` matches title, description, a style label, or a reference like PRT-108 */
         get: operations["search_1"];
         put?: never;
-        /** Upload a new portfolio item (professional only) */
+        /** Upload a new portfolio item. A professional adds to their own portfolio; an admin adds on a professional's behalf and may name one with the optional professionalId query parameter */
         post: operations["create"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notifications/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Register this phone's push token for the current user (idempotent) */
+        post: operations["registerDevice"];
+        /** Remove this phone's push token (call on logout) */
+        delete: operations["unregisterDevice"];
         options?: never;
         head?: never;
         patch?: never;
@@ -153,7 +205,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List all design categories */
+        /** The service catalogue in display order, with how each is presented (icon, blurb, scope, typical jobs, browse group). Public; customers get only categories that are switched on. includeInactive=true also returns hidden ones, for an admin only */
         get: operations["getAll"];
         put?: never;
         /** Create a category or subcategory (admin only) */
@@ -171,7 +223,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List bookings for the current user (customer sees own newest first, professional sees assigned by scheduled date). Optional repeatable status filter; actionNeeded=true (customers only) keeps active bookings whose quotation is waiting for an answer */
+        /** List bookings for the current user (customer sees own newest first, professional sees assigned by scheduled date, admin sees every booking urgent-first then newest). Optional repeatable status filter; actionNeeded=true (customers only) keeps active bookings whose quotation is waiting for an answer. Admin only: requestType, categoryId, city, urgent, assigned, professionalId, customerId, from/to (yyyy-MM-dd, inclusive) and q (booking id, customer or professional name, customer email, location/city) */
         get: operations["getBookings"];
         put?: never;
         /** Create a booking - Full Home Services or Individual Service; always starts awaiting admin assignment, the customer never names a professional directly */
@@ -206,7 +258,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** The customer review left for a booking (admin only); 404 when there is none yet */
+        get: operations["get_2"];
         put?: never;
         /** Leave a review for a completed booking (customer only) */
         post: operations["create_3"];
@@ -488,6 +541,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/auth/admin/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admin dashboard login step 1: like /login, but refuses non-admin accounts before any OTP is sent. Step 2 is the shared /verify-login-otp */
+        post: operations["adminLogin"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/quotations/{id}/reminder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send the customer a follow-up reminder about a quotation they have not answered. 409 unless it is SENT; 429 if one was already sent in the last 24 hours (admin only) */
+        post: operations["sendReminder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/professionals/{id}/approval": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Approve, reject or suspend a professional (admin only). Only APPROVED professionals can be recommended or assigned. A reason is required for REJECTED and SUSPENDED; the professional is notified */
+        patch: operations["decideApproval"];
+        trace?: never;
+    };
     "/api/notifications/{id}/read": {
         parameters: {
             query?: never;
@@ -503,6 +607,23 @@ export interface paths {
         head?: never;
         /** Mark one of the current user's notifications as read */
         patch: operations["markRead"];
+        trace?: never;
+    };
+    "/api/notifications/read-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Mark every one of the current user's notifications as read */
+        patch: operations["markAllRead"];
         trace?: never;
     };
     "/api/categories/{id}/image": {
@@ -539,6 +660,23 @@ export interface paths {
         patch: operations["updateStatus"];
         trace?: never;
     };
+    "/api/bookings/{id}/reassign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Swap the assigned professional while they have not accepted yet - status PENDING only (admin only). The old professional, the new one and the customer are all notified */
+        patch: operations["reassign"];
+        trace?: never;
+    };
     "/api/bookings/{id}/cancel": {
         parameters: {
             query?: never;
@@ -552,7 +690,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        /** Cancel a booking (customer only, before completion); the body with an optional reason may be omitted */
+        /** Cancel a booking before completion - the owning customer, or an admin on their behalf (the customer is then notified); the body with an optional reason may be omitted */
         patch: operations["cancel"];
         trace?: never;
     };
@@ -605,6 +743,40 @@ export interface paths {
         head?: never;
         /** Accept a sent quotation (customer only) */
         patch: operations["accept"];
+        trace?: never;
+    };
+    "/api/admin/customers/{id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Suspend (reason required) or reinstate a customer. A suspended customer cannot sign in, their sessions end and their token stops working immediately; open bookings are left for an admin to handle (admin only) */
+        patch: operations["setStatus"];
+        trace?: never;
+    };
+    "/api/admin/customers/{id}/flag": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Flag a customer for review, or clear the flag. A flag is internal and changes nothing the customer can see or do (admin only) */
+        patch: operations["setFlag"];
         trace?: never;
     };
     "/api/vision/transform/{id}": {
@@ -692,6 +864,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/portfolio/styles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every style label in use with its item count, most used first, then suggested labels nobody uses yet with a count of 0 - for the style filter and the tag picker (admin only) */
+        get: operations["styles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/portfolio/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Headline numbers and per-category / per-status counts for the portfolio screen (admin only) */
+        get: operations["stats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/notifications": {
         parameters: {
             query?: never;
@@ -718,6 +924,74 @@ export interface paths {
         };
         /** Get the current user's unread notification count */
         get: operations["unreadCount"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/moodboards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the current customer moodboards */
+        get: operations["list_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/explore/styles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Style labels in use on visible designs with how many designs carry each, most used first */
+        get: operations["styles_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/explore/designs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Browse designs. category matches a category and its subcategories; style may be repeated and matches ANY of them; search matches title, description or a style label. Sorted by the admin's curated order then newest (sortBy=curated, default), or newest first (sortBy=newest) */
+        get: operations["list_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/explore/designs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One design in full: the whole gallery, style labels and the project facts the admin filled in */
+        get: operations["get_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -767,7 +1041,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Rank candidate professionals for a booking awaiting assignment (admin only) */
+        /** Rank candidate professionals, with the score breakdown, for a booking awaiting assignment or still waiting for its professional to accept (admin only) */
         get: operations["recommendations"];
         put?: never;
         post?: never;
@@ -801,11 +1075,181 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List bookings awaiting professional assignment, oldest first (admin only) */
+        /** List bookings awaiting professional assignment, urgent first and then oldest first (admin only) */
         get: operations["awaitingAssignment"];
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/stats/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Headline numbers: average time from request to first assignment over the last 30 days, and the platform-wide average rating (admin only). Either is null when there is no data yet */
+        get: operations["summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/stats/requests-by-day": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Requests created, completed and cancelled per day for from..to inclusive (yyyy-MM-dd, at most 180 days), one row per day. Days are cut in the optional IANA zone, default UTC (admin only) */
+        get: operations["requestsByDay"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/quotations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Paged list of every quotation with both people and the booking context (admin only). status is the display status (SENT excludes expired; EXPIRED = sent and past its valid-until). unanswered=true keeps SENT quotations waiting at least unansweredDays (default 3). search matches 'QT-884', 'GRV-2034', a bare id, or a customer/professional name */
+        get: operations["list_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/quotations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One quotation with its line items, rejection reason, timeline times and the professional's rating and specialization (admin only) */
+        get: operations["get_4"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/quotations/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Headline numbers and per-status counts. from and to (created dates, both or neither) set the window; without them the figures cover all time and there is no previous-period rate (admin only) */
+        get: operations["stats_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/customers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Paged customer list with their booking and spend figures (admin only). Filters: search (name, email or phone), city, status, segment, minSpend, minBookings. Order: sortBy (createdAt, fullName, bookingCount, totalSpend, lastBookingAt) and direction */
+        get: operations["getCustomers_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/customers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One customer's contact details, booking and spend figures, status and admin note (admin only) */
+        get: operations["getCustomer"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/customers/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Headline numbers for the customers screen: totals, new this month vs the same days last month, active this month, repeat clients, flagged and suspended counts. Months are cut in the optional IANA zone, default UTC (admin only) */
+        get: operations["stats_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/activity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The most recent booking events across the platform, newest first (default 20, at most 50). Built from the booking timeline (admin only) */
+        get: operations["recent"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete the current user's account (anonymises it and ends every session; refused while requests are open) */
+        delete: operations["deleteAccount"];
         options?: never;
         head?: never;
         patch?: never;
@@ -838,6 +1282,9 @@ export interface components {
             averageRating?: number;
             /** Format: int32 */
             ratingCount?: number;
+            /** @enum {string} */
+            approvalStatus?: "PENDING" | "APPROVED" | "REJECTED" | "SUSPENDED";
+            approvalNote?: string;
         };
         UserProfileResponse: {
             /** Format: int64 */
@@ -860,6 +1307,20 @@ export interface components {
             coverImageUrl?: string;
             styleTag?: string;
             priceEstimate?: number;
+            /** @enum {string} */
+            status?: "ACTIVE" | "DRAFT";
+            images?: string[];
+            styleTags?: string[];
+            areaSqft?: number;
+            projectDuration?: string;
+            roomSize?: string;
+            budgetMin?: number;
+            budgetMax?: number;
+            materials?: string;
+            /** Format: int32 */
+            displayOrder?: number;
+            badge?: string;
+            coverAspectRatio?: number;
         };
         CategoryResponse: {
             /** Format: int64 */
@@ -872,6 +1333,14 @@ export interface components {
             /** Format: int64 */
             parentId?: number;
             subcategories?: components["schemas"]["CategoryResponse"][];
+            active?: boolean;
+            /** Format: int32 */
+            displayOrder?: number;
+            icon?: string;
+            blurb?: string;
+            scope?: string;
+            browseGroup?: string;
+            typicalJobs?: string[];
         };
         PortfolioItemResponse: {
             /** Format: int64 */
@@ -887,6 +1356,33 @@ export interface components {
             styleTag?: string;
             /** Format: date-time */
             createdAt?: string;
+            /** @enum {string} */
+            status?: "ACTIVE" | "DRAFT";
+            images?: string[];
+            styleTags?: string[];
+            areaSqft?: number;
+            projectDuration?: string;
+            roomSize?: string;
+            budgetMin?: number;
+            budgetMax?: number;
+            materials?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+            /** Format: int64 */
+            bookingRefCount?: number;
+            /** Format: int64 */
+            activeBookingRefCount?: number;
+            /** Format: int32 */
+            displayOrder?: number;
+            badge?: string;
+            coverAspectRatio?: number;
+        };
+        ReplaceMoodboardRequest: {
+            items: string[];
+        };
+        MoodboardResponse: {
+            key?: string;
+            items?: string[];
         };
         UpdateCategoryRequest: {
             name: string;
@@ -896,6 +1392,14 @@ export interface components {
             imageUrl?: string;
             /** Format: int64 */
             parentId?: number;
+            active?: boolean;
+            /** Format: int32 */
+            displayOrder?: number;
+            icon?: string;
+            blurb?: string;
+            scope?: string;
+            browseGroup?: string;
+            typicalJobs?: string[];
         };
         QuotationLineItemRequest: {
             description: string;
@@ -937,6 +1441,37 @@ export interface components {
             /** Format: date-time */
             validUntil?: string;
         };
+        CustomerNoteRequest: {
+            note?: string;
+        };
+        AdminCustomerResponse: {
+            /** Format: int64 */
+            id?: number;
+            fullName?: string;
+            email?: string;
+            phone?: string;
+            emailVerified?: boolean;
+            /** Format: date-time */
+            createdAt?: string;
+            city?: string;
+            /** Format: int64 */
+            bookingCount?: number;
+            /** Format: int64 */
+            cancellationCount?: number;
+            /** Format: int64 */
+            reviewCount?: number;
+            totalSpend?: number;
+            /** Format: date-time */
+            lastBookingAt?: string;
+            /** @enum {string} */
+            status?: "ACTIVE" | "FLAGGED" | "SUSPENDED";
+            flagged?: boolean;
+            flagReason?: string;
+            suspensionReason?: string;
+            note?: string;
+            /** Format: date-time */
+            noteUpdatedAt?: string;
+        };
         VisionTransformAccepted: {
             id?: string;
             /** @enum {string} */
@@ -944,6 +1479,11 @@ export interface components {
         };
         UploadResponse: {
             url?: string;
+        };
+        RegisterDeviceRequest: {
+            token: string;
+            /** @enum {string} */
+            platform: "IOS" | "ANDROID";
         };
         MediaUploadResponse: {
             secureUrl?: string;
@@ -964,6 +1504,14 @@ export interface components {
             imageUrl?: string;
             /** Format: int64 */
             parentId?: number;
+            active?: boolean;
+            /** Format: int32 */
+            displayOrder?: number;
+            icon?: string;
+            blurb?: string;
+            scope?: string;
+            browseGroup?: string;
+            typicalJobs?: string[];
         };
         BookingRequest: {
             /** @enum {string} */
@@ -981,6 +1529,8 @@ export interface components {
             location?: string;
             inspirationImageUrls?: string[];
             urgent?: boolean;
+            /** Format: int64 */
+            portfolioItemId?: number;
         };
         BookingResponse: {
             /** Format: int64 */
@@ -1128,6 +1678,68 @@ export interface components {
         ForgotPasswordResponse: {
             message?: string;
         };
+        AdminQuotationResponse: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            bookingId?: number;
+            /** @enum {string} */
+            status?: "DRAFT" | "SENT" | "ACCEPTED" | "REJECTED";
+            /** @enum {string} */
+            displayStatus?: "DRAFT" | "SENT" | "ACCEPTED" | "REJECTED" | "EXPIRED";
+            totalAmount?: number;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            sentAt?: string;
+            /** Format: date-time */
+            viewedAt?: string;
+            /** Format: date-time */
+            respondedAt?: string;
+            /** Format: date-time */
+            validUntil?: string;
+            /** Format: date-time */
+            lastReminderAt?: string;
+            /** Format: int64 */
+            daysSinceSent?: number;
+            unanswered?: boolean;
+            /** Format: int64 */
+            customerId?: number;
+            customerName?: string;
+            /** Format: int64 */
+            professionalId?: number;
+            professionalName?: string;
+            categoryName?: string;
+            location?: string;
+            rejectionReason?: string;
+            notes?: string;
+            lineItems?: components["schemas"]["QuotationLineItemResponse"][];
+            professionalRating?: number;
+            professionalSpecialization?: string;
+        };
+        ProfessionalApprovalRequest: {
+            /** @enum {string} */
+            status: "PENDING" | "APPROVED" | "REJECTED" | "SUSPENDED";
+            reason?: string;
+        };
+        ProfessionalPublicProfileResponse: {
+            /** Format: int64 */
+            id?: number;
+            fullName?: string;
+            bio?: string;
+            /** Format: int32 */
+            yearsExperience?: number;
+            specialization?: string;
+            city?: string;
+            /** @enum {string} */
+            availabilityStatus?: "AVAILABLE" | "UNAVAILABLE";
+            averageRating?: number;
+            /** Format: int32 */
+            ratingCount?: number;
+            /** @enum {string} */
+            approvalStatus?: "PENDING" | "APPROVED" | "REJECTED" | "SUSPENDED";
+            approvalNote?: string;
+        };
         UpdateCategoryImageRequest: {
             imageUrl: string;
         };
@@ -1135,12 +1747,26 @@ export interface components {
             /** @enum {string} */
             status: "PENDING_ASSIGNMENT" | "PENDING" | "CONFIRMED" | "CANCELLED" | "COMPLETED";
         };
+        ReassignProfessionalRequest: {
+            /** Format: int64 */
+            professionalId: number;
+            reason?: string;
+        };
         ReasonRequest: {
             reason?: string;
         };
         AssignProfessionalRequest: {
             /** Format: int64 */
             professionalId: number;
+        };
+        CustomerStatusRequest: {
+            /** @enum {string} */
+            status: "ACTIVE" | "SUSPENDED";
+            reason?: string;
+        };
+        CustomerFlagRequest: {
+            flagged: boolean;
+            reason?: string;
         };
         VisionJobResponse: {
             id?: string;
@@ -1173,21 +1799,6 @@ export interface components {
             totalPages?: number;
             last?: boolean;
         };
-        ProfessionalPublicProfileResponse: {
-            /** Format: int64 */
-            id?: number;
-            fullName?: string;
-            bio?: string;
-            /** Format: int32 */
-            yearsExperience?: number;
-            specialization?: string;
-            city?: string;
-            /** @enum {string} */
-            availabilityStatus?: "AVAILABLE" | "UNAVAILABLE";
-            averageRating?: number;
-            /** Format: int32 */
-            ratingCount?: number;
-        };
         PageResponsePublicReviewResponse: {
             content?: components["schemas"]["PublicReviewResponse"][];
             /** Format: int32 */
@@ -1210,8 +1821,8 @@ export interface components {
             /** Format: date-time */
             createdAt?: string;
         };
-        PageResponsePortfolioItemSummaryResponse: {
-            content?: components["schemas"]["PortfolioItemSummaryResponse"][];
+        PageResponsePortfolioListItemResponse: {
+            content?: components["schemas"]["PortfolioListItemResponse"][];
             /** Format: int32 */
             page?: number;
             /** Format: int32 */
@@ -1222,11 +1833,69 @@ export interface components {
             totalPages?: number;
             last?: boolean;
         };
+        PortfolioListItemResponse: {
+            /** Format: int64 */
+            id?: number;
+            title?: string;
+            categoryName?: string;
+            coverImageUrl?: string;
+            priceEstimate?: number;
+            styleTag?: string;
+            /** Format: int64 */
+            categoryId?: number;
+            /** @enum {string} */
+            status?: "ACTIVE" | "DRAFT";
+            styleTags?: string[];
+            images?: string[];
+            /** Format: int64 */
+            professionalId?: number;
+            professionalName?: string;
+            /** Format: int64 */
+            bookingRefCount?: number;
+            /** Format: int64 */
+            activeBookingRefCount?: number;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+            /** Format: int32 */
+            displayOrder?: number;
+            badge?: string;
+            coverAspectRatio?: number;
+        };
+        StyleCount: {
+            name?: string;
+            /** Format: int64 */
+            count?: number;
+        };
+        CategoryCount: {
+            /** Format: int64 */
+            categoryId?: number;
+            name?: string;
+            /** Format: int64 */
+            count?: number;
+        };
+        PortfolioStatsResponse: {
+            /** Format: int64 */
+            totalItems?: number;
+            /** Format: int64 */
+            categoryCount?: number;
+            /** Format: int64 */
+            activeBookingRefs?: number;
+            /** Format: int64 */
+            protectedItemCount?: number;
+            avgPriceEstimate?: number;
+            topStyle?: components["schemas"]["StyleCount"];
+            byCategory?: components["schemas"]["CategoryCount"][];
+            byStatus?: {
+                [key: string]: number;
+            };
+        };
         NotificationResponse: {
             /** Format: int64 */
             id?: number;
             /** @enum {string} */
-            type?: "BOOKING_NEW_REQUEST" | "BOOKING_SUBMITTED" | "BOOKING_ASSIGNED" | "BOOKING_STATUS_CHANGED" | "BOOKING_CANCELLED" | "QUOTATION_SENT" | "QUOTATION_ACCEPTED" | "QUOTATION_REJECTED";
+            type?: "BOOKING_SUBMITTED" | "BOOKING_NEW_REQUEST" | "BOOKING_ASSIGNED" | "BOOKING_STATUS_CHANGED" | "BOOKING_CANCELLED" | "QUOTATION_SENT" | "QUOTATION_ACCEPTED" | "QUOTATION_REJECTED" | "PROFESSIONAL_SIGNUP" | "PROFESSIONAL_APPROVAL_UPDATED";
             title?: string;
             body?: string;
             /** Format: int64 */
@@ -1250,6 +1919,62 @@ export interface components {
         UnreadCountResponse: {
             /** Format: int64 */
             count?: number;
+        };
+        MoodboardsResponse: {
+            moodboards?: components["schemas"]["MoodboardResponse"][];
+        };
+        ExploreDesignResponse: {
+            /** Format: int64 */
+            id?: number;
+            title?: string;
+            summary?: string;
+            /** Format: int64 */
+            categoryId?: number;
+            categoryName?: string;
+            coverImageUrl?: string;
+            coverAspectRatio?: number;
+            badge?: string;
+            styleTags?: string[];
+            /** Format: int32 */
+            imageCount?: number;
+            priceEstimate?: number;
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        PageResponseExploreDesignResponse: {
+            content?: components["schemas"]["ExploreDesignResponse"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+            last?: boolean;
+        };
+        ExploreDesignDetailResponse: {
+            /** Format: int64 */
+            id?: number;
+            title?: string;
+            description?: string;
+            /** Format: int64 */
+            categoryId?: number;
+            categoryName?: string;
+            coverImageUrl?: string;
+            coverAspectRatio?: number;
+            badge?: string;
+            styleTags?: string[];
+            images?: string[];
+            priceEstimate?: number;
+            areaSqft?: number;
+            projectDuration?: string;
+            roomSize?: string;
+            budgetMin?: number;
+            budgetMax?: number;
+            materials?: string;
+            /** Format: date-time */
+            createdAt?: string;
         };
         PageResponseBookingResponse: {
             content?: components["schemas"]["BookingResponse"][];
@@ -1291,6 +2016,23 @@ export interface components {
             availabilityStatus?: "AVAILABLE" | "UNAVAILABLE";
             /** Format: int32 */
             score?: number;
+            breakdown?: components["schemas"]["ScoreBreakdown"];
+            /** Format: int64 */
+            activeBookings?: number;
+        };
+        ScoreBreakdown: {
+            /** Format: int32 */
+            specialization?: number;
+            /** Format: int32 */
+            portfolio?: number;
+            /** Format: int32 */
+            experience?: number;
+            /** Format: int32 */
+            location?: number;
+            /** Format: int32 */
+            rating?: number;
+            /** Format: int32 */
+            budgetFit?: number;
         };
         BookingCountsResponse: {
             byStatus?: {
@@ -1298,6 +2040,104 @@ export interface components {
             };
             /** Format: int64 */
             awaitingQuotationResponse?: number;
+        };
+        AdminSummaryResponse: {
+            /** Format: int64 */
+            avgTimeToAssignMinutes?: number;
+            /** Format: int64 */
+            assignedSampleSize?: number;
+            /** Format: int32 */
+            windowDays?: number;
+            avgRating?: number;
+            /** Format: int64 */
+            ratingCount?: number;
+        };
+        DailyRequestStats: {
+            /** Format: date */
+            date?: string;
+            /** Format: int64 */
+            created?: number;
+            /** Format: int64 */
+            completed?: number;
+            /** Format: int64 */
+            cancelled?: number;
+        };
+        PageResponseAdminQuotationResponse: {
+            content?: components["schemas"]["AdminQuotationResponse"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+            last?: boolean;
+        };
+        AdminQuotationStatsResponse: {
+            /** Format: date */
+            from?: string;
+            /** Format: date */
+            to?: string;
+            totalQuotedValue?: number;
+            /** Format: int64 */
+            quotationCount?: number;
+            avgQuotationValue?: number;
+            acceptanceRate?: number;
+            acceptanceRatePrev?: number;
+            /** Format: int64 */
+            unansweredCount?: number;
+            /** Format: int32 */
+            unansweredDays?: number;
+            byStatus?: {
+                [key: string]: number;
+            };
+        };
+        PageResponseAdminCustomerResponse: {
+            content?: components["schemas"]["AdminCustomerResponse"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+            last?: boolean;
+        };
+        AdminCustomerStatsResponse: {
+            /** Format: int64 */
+            totalCustomers?: number;
+            /** Format: int64 */
+            newThisMonth?: number;
+            /** Format: int64 */
+            newPrevMonth?: number;
+            /** Format: int64 */
+            activeThisMonth?: number;
+            /** Format: int64 */
+            repeatClients?: number;
+            /** Format: int64 */
+            flaggedCount?: number;
+            /** Format: int64 */
+            suspendedCount?: number;
+        };
+        AdminActivityResponse: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            bookingId?: number;
+            /** @enum {string} */
+            eventType?: "SUBMITTED" | "ASSIGNED" | "STATUS_CHANGED" | "QUOTATION_SENT" | "QUOTATION_ACCEPTED" | "QUOTATION_REJECTED" | "CANCELLED" | "COMPLETED";
+            /** @enum {string} */
+            fromStatus?: "PENDING_ASSIGNMENT" | "PENDING" | "CONFIRMED" | "CANCELLED" | "COMPLETED";
+            /** @enum {string} */
+            toStatus?: "PENDING_ASSIGNMENT" | "PENDING" | "CONFIRMED" | "CANCELLED" | "COMPLETED";
+            note?: string;
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        UnregisterDeviceRequest: {
+            token: string;
         };
     };
     responses: never;
@@ -1376,7 +2216,9 @@ export interface operations {
     };
     update: {
         parameters: {
-            query?: never;
+            query?: {
+                professionalId?: number;
+            };
             header?: never;
             path: {
                 id: number;
@@ -1417,6 +2259,32 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    replace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReplaceMoodboardRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MoodboardResponse"];
+                };
             };
         };
     };
@@ -1466,7 +2334,7 @@ export interface operations {
             };
         };
     };
-    get_1: {
+    get_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -1514,6 +2382,32 @@ export interface operations {
             };
         };
     };
+    setNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CustomerNoteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdminCustomerResponse"];
+                };
+            };
+        };
+    };
     submit: {
         parameters: {
             query?: {
@@ -1554,7 +2448,7 @@ export interface operations {
     upload: {
         parameters: {
             query: {
-                purpose: "PORTFOLIO_COVER" | "AVATAR" | "BOOKING_INSPIRATION";
+                purpose: "PORTFOLIO_COVER" | "PORTFOLIO_IMAGE" | "AVATAR" | "BOOKING_INSPIRATION";
             };
             header?: never;
             path?: never;
@@ -1585,10 +2479,12 @@ export interface operations {
             query?: {
                 category?: number;
                 search?: string;
-                style?: string;
+                style?: string[];
+                professionalId?: number;
+                status?: "ACTIVE" | "DRAFT";
                 page?: number;
                 size?: number;
-                /** @description Sort field: createdAt, priceEstimate, title */
+                /** @description createdAt (default), updatedAt, title, priceEstimate or mostReferenced */
                 sortBy?: string;
                 direction?: string;
             };
@@ -1604,14 +2500,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["PageResponsePortfolioItemSummaryResponse"];
+                    "*/*": components["schemas"]["PageResponsePortfolioListItemResponse"];
                 };
             };
         };
     };
     create: {
         parameters: {
-            query?: never;
+            query?: {
+                professionalId?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -1630,6 +2528,50 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["PortfolioItemResponse"];
                 };
+            };
+        };
+    };
+    registerDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterDeviceRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    unregisterDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UnregisterDeviceRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -1664,7 +2606,9 @@ export interface operations {
     };
     getAll: {
         parameters: {
-            query?: never;
+            query?: {
+                includeInactive?: boolean;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -1711,6 +2655,16 @@ export interface operations {
             query?: {
                 status?: ("PENDING_ASSIGNMENT" | "PENDING" | "CONFIRMED" | "CANCELLED" | "COMPLETED")[];
                 actionNeeded?: boolean;
+                requestType?: "FULL_HOME_PROJECT" | "INDIVIDUAL_SERVICE";
+                categoryId?: number;
+                city?: string;
+                urgent?: boolean;
+                assigned?: boolean;
+                professionalId?: number;
+                customerId?: number;
+                from?: string;
+                to?: string;
+                q?: string;
                 page?: number;
                 size?: number;
             };
@@ -1777,6 +2731,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["BookingResponse"];
+                };
+            };
+        };
+    };
+    get_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ReviewResponse"];
                 };
             };
         };
@@ -2179,6 +3155,78 @@ export interface operations {
             };
         };
     };
+    adminLogin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OtpResponse"];
+                };
+            };
+        };
+    };
+    sendReminder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdminQuotationResponse"];
+                };
+            };
+        };
+    };
+    decideApproval: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProfessionalApprovalRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProfessionalPublicProfileResponse"];
+                };
+            };
+        };
+    };
     markRead: {
         parameters: {
             query?: never;
@@ -2186,6 +3234,24 @@ export interface operations {
             path: {
                 id: number;
             };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    markAllRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
             cookie?: never;
         };
         requestBody?: never;
@@ -2237,6 +3303,32 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["BookingStatusUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BookingResponse"];
+                };
+            };
+        };
+    };
+    reassign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReassignProfessionalRequest"];
             };
         };
         responses: {
@@ -2351,6 +3443,58 @@ export interface operations {
             };
         };
     };
+    setStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CustomerStatusRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdminCustomerResponse"];
+                };
+            };
+        };
+    };
+    setFlag: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CustomerFlagRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdminCustomerResponse"];
+                };
+            };
+        };
+    };
     get: {
         parameters: {
             query?: never;
@@ -2405,6 +3549,8 @@ export interface operations {
                 availability?: "AVAILABLE" | "UNAVAILABLE";
                 minExperience?: number;
                 minRating?: number;
+                /** @description Only professionals in this approval state; omit for all */
+                approvalStatus?: "PENDING" | "APPROVED" | "REJECTED" | "SUSPENDED";
                 page?: number;
                 size?: number;
                 /** @description Sort field: averageRating, yearsExperience, fullName, createdAt */
@@ -2475,6 +3621,46 @@ export interface operations {
             };
         };
     };
+    styles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StyleCount"][];
+                };
+            };
+        };
+    };
+    stats: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PortfolioStatsResponse"];
+                };
+            };
+        };
+    };
     list: {
         parameters: {
             query?: {
@@ -2514,6 +3700,96 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["UnreadCountResponse"];
+                };
+            };
+        };
+    };
+    list_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MoodboardsResponse"];
+                };
+            };
+        };
+    };
+    styles_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StyleCount"][];
+                };
+            };
+        };
+    };
+    list_2: {
+        parameters: {
+            query?: {
+                category?: number;
+                style?: string[];
+                search?: string;
+                /** @description curated (default) or newest */
+                sortBy?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResponseExploreDesignResponse"];
+                };
+            };
+        };
+    };
+    get_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExploreDesignDetailResponse"];
                 };
             };
         };
@@ -2624,6 +3900,250 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["PageResponseBookingResponse"];
                 };
+            };
+        };
+    };
+    summary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdminSummaryResponse"];
+                };
+            };
+        };
+    };
+    requestsByDay: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+                zone?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DailyRequestStats"][];
+                };
+            };
+        };
+    };
+    list_3: {
+        parameters: {
+            query?: {
+                status?: "DRAFT" | "SENT" | "ACCEPTED" | "REJECTED" | "EXPIRED";
+                unanswered?: boolean;
+                unansweredDays?: number;
+                search?: string;
+                professionalId?: number;
+                customerId?: number;
+                bookingId?: number;
+                from?: string;
+                to?: string;
+                zone?: string;
+                /** @description createdAt (default), totalAmount, validUntil, sentAt or unansweredFirst */
+                sortBy?: string;
+                direction?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResponseAdminQuotationResponse"];
+                };
+            };
+        };
+    };
+    get_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdminQuotationResponse"];
+                };
+            };
+        };
+    };
+    stats_1: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                zone?: string;
+                unansweredDays?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdminQuotationStatsResponse"];
+                };
+            };
+        };
+    };
+    getCustomers_1: {
+        parameters: {
+            query: {
+                ids: number[];
+                search?: string;
+                city?: string;
+                status?: "ACTIVE" | "FLAGGED" | "SUSPENDED";
+                /** @description REPEAT (2+ bookings), HIGH_VALUE (spend at or above minSpend, default 100000) or FLAGGED */
+                segment?: "REPEAT" | "HIGH_VALUE" | "FLAGGED";
+                minSpend?: number;
+                minBookings?: number;
+                sortBy?: string;
+                direction?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResponseAdminCustomerResponse"] | components["schemas"]["AdminCustomerResponse"][];
+                };
+            };
+        };
+    };
+    getCustomer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdminCustomerResponse"];
+                };
+            };
+        };
+    };
+    stats_2: {
+        parameters: {
+            query?: {
+                zone?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdminCustomerStatsResponse"];
+                };
+            };
+        };
+    };
+    recent: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdminActivityResponse"][];
+                };
+            };
+        };
+    };
+    deleteAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

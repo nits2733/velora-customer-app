@@ -4,7 +4,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { MasonryGallery } from '@/components/explore/MasonryGallery';
 import { RichRoomPage } from '@/components/room/RichRoomPage';
 import { roomConfigFor } from '@/content/rooms';
 import { AppText } from '@/components/ui/AppText';
@@ -13,14 +12,11 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { Pressable } from '@/components/ui/Pressable';
 import { RemoteImage } from '@/components/ui/RemoteImage';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { galleryItems } from '@/content/explore';
-import { roomFallbackImage, roomFallbackImages } from '@/content/home';
-import { useAsync } from '@/hooks/useAsync';
-import { categoryService } from '@/services/categoryService';
+import { LiveRoomIdeas, useLiveRoomIdeas } from '@/components/room/LiveRoomIdeas';
+import { useCategories } from '@/hooks/useCategories';
 import { colors, radius, screenGutter } from '@/theme';
 
 const HERO_H = 260;
-const MAX_IDEAS = 8;
 
 /**
  * One room: its description, the design ideas for that room, and the two things a customer can do next,
@@ -30,16 +26,13 @@ export default function RoomScreen() {
   const { id, type, style } = useLocalSearchParams<{ id: string; type?: string; style?: string }>();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const categories = useAsync(categoryService.list);
+  const categories = useCategories();
 
   const room = useMemo(
     () => (categories.data ?? []).find((c) => String(c.id) === id && c.serviceGroup === 'HOME_PROJECT') ?? null,
     [categories.data, id],
   );
-  const ideas = useMemo(
-    () => (room ? galleryItems.filter((g) => g.room === room.name).sort((a, b) => a.rank - b.rank) : []),
-    [room],
-  );
+  const live = useLiveRoomIdeas(room?.id);
   const loading = categories.loading && !categories.data;
 
   // Rooms with a full config get the rich page; the rest keep this simple one until they have one.
@@ -58,7 +51,7 @@ export default function RoomScreen() {
         <View style={styles.hero}>
           {room ? (
             <RemoteImage
-              src={room.imageUrl ?? roomFallbackImages[room.name.toLowerCase()] ?? roomFallbackImage}
+              src={room.imageUrl}
               width={width}
               height={HERO_H}
               style={StyleSheet.absoluteFill}
@@ -118,11 +111,8 @@ export default function RoomScreen() {
                 <AppText variant="h2" accessibilityRole="header" style={styles.ideasTitle}>
                   Ideas for your {room.name.toLowerCase()}
                 </AppText>
-                {ideas.length ? (
-                  <MasonryGallery
-                    items={ideas.slice(0, MAX_IDEAS)}
-                    onOpen={(itemId) => router.push({ pathname: '/item/[id]', params: { id: itemId } })}
-                  />
+                {live.loading || live.cards.length ? (
+                  <LiveRoomIdeas categoryId={room.id} roomName={room.name} />
                 ) : (
                   <AppText variant="body" color={colors.inkSoft}>
                     Design ideas for this space are on the way. You can still ask Grihvasu to plan it with you.

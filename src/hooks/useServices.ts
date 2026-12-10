@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
-import { IMG } from '@/content/home';
-import { ALL_SERVICES, OTHER_GROUP, defaultServiceIcon, fullHome, heroPromos, serviceMeta, serviceOrder, type HeroPromo, type IconName } from '@/content/services';
+import { ALL_SERVICES, OTHER_GROUP, defaultServiceIcon, fullHome, heroPromos, isIconName, serviceMeta, serviceOrder, type HeroPromo, type IconName } from '@/content/services';
 import type { Category } from '@/types/api';
 
 export interface ServiceItem {
@@ -18,19 +17,24 @@ export interface ServiceItem {
 
 export type ResolvedPromo = HeroPromo & { serviceId?: number };
 
-function toService(c: Category): ServiceItem {
+const text = (value: string | undefined | null) => value?.trim() || undefined;
+
+/** The API's presentation first, then the app's own entry for that name, then plain defaults. */
+export function toService(c: Category): ServiceItem {
   const meta = serviceMeta[c.name.toLowerCase()];
+  const jobs = (c.typicalJobs ?? []).map((j) => j.trim()).filter(Boolean);
   return {
     id: c.id,
     name: c.name,
     description: c.description ?? '',
-    icon: meta?.icon ?? defaultServiceIcon,
-    group: meta?.group ?? OTHER_GROUP,
+    icon: isIconName(c.icon) ? c.icon : (meta?.icon ?? defaultServiceIcon),
+    group: text(c.browseGroup) ?? meta?.group ?? OTHER_GROUP,
     keywords: meta?.keywords ?? [],
-    image: c.imageUrl ?? meta?.image ?? IMG.shell,
-    blurb: meta?.blurb ?? c.description ?? '',
-    scope: meta?.scope ?? c.description ?? '',
-    jobs: meta?.jobs ?? [],
+    // Exactly what the backend sent. No picture is guessed from the name; a missing one shows a plain placeholder.
+    image: c.imageUrl?.trim() ?? '',
+    blurb: text(c.blurb) ?? meta?.blurb ?? c.description ?? '',
+    scope: text(c.scope) ?? meta?.scope ?? c.description ?? '',
+    jobs: jobs.length ? jobs : (meta?.jobs ?? []),
   };
 }
 
@@ -45,6 +49,18 @@ const rank = (name: string) => {
   return i < 0 ? serviceOrder.length : i;
 };
 
+/**
+ * Display order. The API sends the catalogue already ordered, so the order it arrives in stands. The built-in
+ * `serviceOrder` is only a fallback, and only when the admin has set no order on any of the categories.
+ */
+export function orderServices<T extends { name: string }>(items: readonly { item: T; displayOrder?: number }[]): T[] {
+  const ordered = items.some((x) => x.displayOrder !== undefined);
+  return items
+    .map((x, index) => ({ ...x, index }))
+    .sort((a, b) => (ordered ? a.index - b.index : rank(a.item.name) - rank(b.item.name) || a.index - b.index))
+    .map((x) => x.item);
+}
+
 /** Search + one-level service filtering over the individual services returned by the categories API. */
 export function useServices(categories: Category[] | null) {
   const [query, setQuery] = useState('');
@@ -53,10 +69,11 @@ export function useServices(categories: Category[] | null) {
 
   const services = useMemo(
     () =>
-      (categories ?? [])
-        .filter((c) => c.serviceGroup === 'INDIVIDUAL_SERVICE')
-        .map(toService)
-        .sort((x, y) => rank(x.name) - rank(y.name)),
+      orderServices(
+        (categories ?? [])
+          .filter((c) => c.serviceGroup === 'INDIVIDUAL_SERVICE')
+          .map((c) => ({ item: toService(c), displayOrder: c.displayOrder })),
+      ),
     [categories],
   );
 

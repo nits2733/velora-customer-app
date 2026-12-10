@@ -1,4 +1,6 @@
 import { galleryItems } from '@/content/explore';
+import { apiDesigns } from '@/state/apiDesigns';
+import { parseApiKey } from './exploreFeed';
 import { allRoomDesigns } from '@/content/rooms';
 import { serviceCatalog } from '@/content/serviceDetails';
 import type { Answers, ItemConfig, ItemSpec, Option, Question, ServiceConfig } from '@/content/serviceDetails/types';
@@ -82,9 +84,23 @@ export interface AttachedDesign {
 
 const serviceDesigns = () => Object.values(serviceCatalog).flatMap((s) => s.inspiration.designs ?? []);
 
+/** The design from the live library to link to the request: the first one attached. The server takes one; any others travel in the notes. */
+export function portfolioItemIdFor(ids: readonly string[]): number | undefined {
+  for (const id of ids) {
+    const n = parseApiKey(id);
+    if (n !== null) return n;
+  }
+  return undefined;
+}
+
+function liveDesign(id: string): AttachedDesign | undefined {
+  const known = apiDesigns.get(id);
+  return known ? { id, title: known.title, image: known.image ?? undefined } : undefined;
+}
+
 export function designsById(ids: string[]): AttachedDesign[] {
   return ids
-    .map((id): AttachedDesign | undefined => galleryItems.find((g) => g.id === id) ?? serviceDesigns().find((g) => g.id === id) ?? allRoomDesigns().find((g) => g.id === id))
+    .map((id): AttachedDesign | undefined => liveDesign(id) ?? galleryItems.find((g) => g.id === id) ?? serviceDesigns().find((g) => g.id === id) ?? allRoomDesigns().find((g) => g.id === id))
     .filter((g): g is AttachedDesign => !!g);
 }
 
@@ -279,5 +295,6 @@ export function toProjectRequest(config: ServiceConfig, brief: Brief, location: 
     notes: briefNotes(config, brief),
     urgent: config.urgentWhen?.(brief.answers) ? true : undefined,
     inspirationImageUrls: [...uploaded.floorPlans, ...uploaded.photos, ...designImages].slice(0, 12),
+    portfolioItemId: portfolioItemIdFor(brief.designs),
   };
 }

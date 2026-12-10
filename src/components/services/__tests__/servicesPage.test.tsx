@@ -1,9 +1,10 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent,  screen } from '@testing-library/react-native';
+import { renderWithQuery as render } from '@/testing/queryWrapper';
 import { router } from 'expo-router';
 import ServicesScreen from '@/app/(tabs)/services';
 import type { Category } from '@/types/api';
 
-jest.mock('expo-router', () => ({ router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true }, useLocalSearchParams: () => ({}) }));
+jest.mock('expo-router', () => ({ useFocusEffect: () => {}, router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true }, useLocalSearchParams: () => ({}) }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('expo-haptics', () => ({ impactAsync: jest.fn(() => Promise.resolve()), selectionAsync: jest.fn(() => Promise.resolve()), ImpactFeedbackStyle: { Light: 'light' } }));
 jest.mock('expo-linear-gradient', () => ({ LinearGradient: 'LinearGradient' }));
@@ -45,6 +46,7 @@ describe('Services page', () => {
   it('has one discovery area with two modes and no second navigation row', async () => {
     await render(<ServicesScreen />);
     await screen.findByText('Find the right service');
+    await screen.findAllByLabelText(/^Plumbing\. /); // the live categories arrive after the page itself
     expect(screen.getByRole('tab', { name: /^Individual Services./ })).toBeTruthy();
     expect(screen.getByRole('tab', { name: /^Full Home Services./ })).toBeTruthy();
     for (const gone of ['All Services', 'Renovation', 'Kitchens & Wardrobes', 'Painting & Finishes', 'Furniture & Joinery', 'Bathrooms & Essential Works'])
@@ -54,12 +56,14 @@ describe('Services page', () => {
   it('shows the six individual services as image-led cards in a fixed order, Plumbing included', async () => {
     await render(<ServicesScreen />);
     await screen.findByText('Find the right service');
+    await screen.findAllByLabelText(/^Plumbing\. /); // the live categories arrive after the page itself
     expect(tileNames()).toEqual(['Painting', 'Plumbing', 'Electrical', 'Carpentry', 'False Ceiling', 'Modular Kitchen']);
   });
 
   it('opens a service from its card', async () => {
     await render(<ServicesScreen />);
     await screen.findByText('Find the right service');
+    await screen.findAllByLabelText(/^Plumbing\. /); // the live categories arrive after the page itself
     await fireEvent.press(screen.getByLabelText(/^Plumbing\. /));
     expect(router.push).toHaveBeenLastCalledWith({ pathname: '/service/[id]', params: { id: String(idOf('Plumbing')) } });
   });
@@ -108,6 +112,7 @@ describe('Services page', () => {
   it('combines trust and process: three things Grihvasu does, then four steps and the quotation note', async () => {
     await render(<ServicesScreen />);
     await screen.findByText('Find the right service');
+    await screen.findAllByLabelText(/^Plumbing\. /); // the live categories arrive after the page itself
     expect(screen.getByText("You don't manage the professionals. We do.")).toBeTruthy();
     for (const l of ['We assign the professional', 'We verify the work', 'We coordinate the experience']) expect(screen.getByText(l)).toBeTruthy();
     expect(screen.getAllByLabelText(/^Step \d\./)).toHaveLength(4);
@@ -135,6 +140,7 @@ describe('Services page', () => {
   it('offers every service as a shortcut, and a shortcut searches', async () => {
     await render(<ServicesScreen />);
     await screen.findByText('Find the right service');
+    await screen.findAllByLabelText(/^Plumbing\. /); // the live categories arrive after the page itself
     for (const n of names) expect(screen.getByLabelText(`Search ${n}`)).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Search Electrical'));
     expect(tileNames()).toEqual(['Electrical']);

@@ -15,12 +15,12 @@ import { Pressable } from '@/components/ui/Pressable';
 import { RemoteImage } from '@/components/ui/RemoteImage';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { FULL_HOME_KEY, resolveConfig } from '@/content/serviceDetails';
-import { useAsync } from '@/hooks/useAsync';
+import { useCategories } from '@/hooks/useCategories';
 import { useLocation } from '@/hooks/useLocation';
 import { useCreateRequest } from '@/hooks/useRequests';
-import { categoryService } from '@/services/categoryService';
 import { MAX_FLOOR_PLANS, MAX_PHOTOS, pickPhotos, uploadService } from '@/services/uploadService';
 import { briefStore, useBrief } from '@/state/briefStore';
+import { createWithDesignFallback } from '@/utils/createRequest';
 import { colors, fonts, radius, screenGutter } from '@/theme';
 import { BUDGETS, LOCATION_MAX, SLOTS, TIMELINES, dayOptions, scheduledAtFor } from '@/utils/bookingForm';
 import {
@@ -86,7 +86,7 @@ const NEXT_STEPS = [
 function ProjectRequestContent() {
   const { service, room: roomParam } = useLocalSearchParams<{ service?: string; room?: string }>();
   const insets = useSafeAreaInsets();
-  const categories = useAsync(categoryService.list);
+  const categories = useCategories();
   const detected = useLocation();
   const create = useCreateRequest();
 
@@ -187,7 +187,7 @@ function ProjectRequestContent() {
         setStep(4);
         return;
       }
-      const booking = await create.mutateAsync(toProjectRequest(config, brief, place, resolveCategoryId(config, brief, list), uploaded));
+      const booking = await createWithDesignFallback(create.mutateAsync, toProjectRequest(config, brief, place, resolveCategoryId(config, brief, list), uploaded));
       briefStore.clear(config.key);
       router.replace({ pathname: '/request/[id]', params: { id: String(booking.id) } });
     } catch (error) {

@@ -100,3 +100,21 @@ describe('parseTimelineEvent and parsePage', () => {
     expect(parsePage({}, (x: number) => x)).toEqual({ content: [], page: 0, totalElements: 0, last: true });
   });
 });
+
+describe('parseBooking: the design a request was inspired by', () => {
+  it('is null when the request was not based on a design', () => {
+    expect(parseBooking(minimalBooking).portfolioItem).toBeNull();
+  });
+
+  it('keeps the title, cover and style the server embeds', () => {
+    const booking = parseBooking({
+      ...minimalBooking,
+      portfolioItem: { id: 12, title: 'Scandinavian Reading Nook', categoryName: 'Living Room', coverImageUrl: 'https://img.example.com/a.jpg', priceEstimate: 62000, styleTag: 'scandinavian' },
+    });
+    expect(booking.portfolioItem).toEqual({ id: 12, title: 'Scandinavian Reading Nook', categoryName: 'Living Room', coverImageUrl: 'https://img.example.com/a.jpg', priceEstimate: 62000, styleTag: 'scandinavian' });
+  });
+
+  it('ignores an embedded design with no title instead of showing a blank row', () => {
+    expect(parseBooking({ ...minimalBooking, portfolioItem: { id: 12, title: '  ' } }).portfolioItem).toBeNull();
+  });
+});

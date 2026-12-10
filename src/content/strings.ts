@@ -260,6 +260,8 @@ export const strings = {
       cancelReason: 'Reason you gave',
     },
     headerTitle: 'Request details',
+    inspiredBy: 'Inspired by',
+    inspiredByOpen: (title: string) => `Inspired by ${title}. Open the design`,
     assignedBy: 'Assigned by Grihvasu',
     hero: {
       finding: 'Grihvasu is assigning a professional to your request. This page updates as it moves forward.',

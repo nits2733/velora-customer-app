@@ -8,6 +8,7 @@
  * so a service added in the admin dashboard still shows up.
  */
 import type { Feather } from '@expo/vector-icons';
+import feather from '@expo/vector-icons/build/vendor/react-native-vector-icons/glyphmaps/Feather.json';
 import { CLOUD_IMG } from './images';
 
 export type IconName = keyof typeof Feather.glyphMap;
@@ -23,8 +24,6 @@ interface ServiceMeta {
   icon: IconName;
   group: (typeof serviceGroups)[number];
   keywords: string[];
-  /** Fallback cover when the category has no `imageUrl` from the API. */
-  image: string;
   /** Outcome-led one-liner; the API descriptions are installation-focused. */
   blurb: string;
   /** What the service covers, in plain words, for the Services tab rows. */
@@ -34,15 +33,18 @@ interface ServiceMeta {
 }
 
 export const serviceMeta: Record<string, ServiceMeta> = {
-  'modular kitchen': { icon: 'grid', group: 'Kitchens & Wardrobes', keywords: ['kitchen', 'cabinet', 'wardrobe', 'storage', 'modular', 'kitchen renovation', 'kitchen makeover', 'kitchen design', 'countertop'], image: CLOUD_IMG.popularKitchenLHandleless, blurb: 'Storage-smart kitchens planned around how you cook.', scope: 'Cabinetry and kitchen installations.', jobs: ['Cabinetry', 'Storage fittings', 'Kitchen layouts'] },
-  painting: { icon: 'edit-3', group: 'Painting & Finishes', keywords: ['paint', 'wall', 'limewash', 'texture', 'finish', 'interior', 'exterior', 'wall painting', 'repaint', 'putty'], image: CLOUD_IMG.popularPaintingLimewash, blurb: 'Fresh walls and clean finishes in colours that suit your light.', scope: 'Walls, finishes and colour transformations.', jobs: ['Interior walls', 'Exterior walls', 'Texture finishes'] },
-  'false ceiling': { icon: 'layers', group: 'Painting & Finishes', keywords: ['ceiling', 'lighting', 'cove', 'gypsum', 'finish', 'cove lighting', 'pop', 'ceiling design'], image: CLOUD_IMG.popularCeilingLayeredStepped, blurb: 'Layered ceilings with concealed lighting for a finished look.', scope: 'Ceiling designs and installation.', jobs: ['Gypsum ceilings', 'Cove lighting', 'Layered designs'] },
-  carpentry: { icon: 'tool', group: 'Furniture & Joinery', keywords: ['furniture', 'wood', 'woodwork', 'joinery', 'custom', 'bespoke', 'storage', 'wardrobe', 'cupboard', 'shelves', 'door'], image: CLOUD_IMG.popularCarpentryWardrobeStorage, blurb: 'Made-to-measure wood furniture and storage for your rooms.', scope: 'Furniture, wardrobes and woodwork.', jobs: ['Wardrobes', 'Custom furniture', 'Storage units'] },
-  plumbing: { icon: 'droplet', group: 'Bathrooms & Essential Works', keywords: ['bathroom', 'pipe', 'fitting', 'fixture', 'water', 'leak', 'tap', 'geyser', 'toilet', 'drain', 'leakage', 'sanitary'], image: CLOUD_IMG.servicesPlumbing1, blurb: 'Leak-free fittings and fixtures for kitchens and bathrooms.', scope: 'Repairs, fittings and installations.', jobs: ['Leak repairs', 'Taps and fixtures', 'Drains and pipework'] },
-  electrical: { icon: 'zap', group: 'Bathrooms & Essential Works', keywords: ['wiring', 'lighting', 'switch', 'fan', 'power', 'electric', 'fan installation', 'socket', 'light fitting', 'mcb', 'rewiring'], image: CLOUD_IMG.servicesElectrical1, blurb: 'Safe, tidy wiring, switches and lighting.', scope: 'Wiring, lighting and installations.', jobs: ['Wiring and switches', 'Fan and light fitting', 'Power points'] },
+  'modular kitchen': { icon: 'grid', group: 'Kitchens & Wardrobes', keywords: ['kitchen', 'cabinet', 'wardrobe', 'storage', 'modular', 'kitchen renovation', 'kitchen makeover', 'kitchen design', 'countertop'], blurb: 'Storage-smart kitchens planned around how you cook.', scope: 'Cabinetry and kitchen installations.', jobs: ['Cabinetry', 'Storage fittings', 'Kitchen layouts'] },
+  painting: { icon: 'edit-3', group: 'Painting & Finishes', keywords: ['paint', 'wall', 'limewash', 'texture', 'finish', 'interior', 'exterior', 'wall painting', 'repaint', 'putty'], blurb: 'Fresh walls and clean finishes in colours that suit your light.', scope: 'Walls, finishes and colour transformations.', jobs: ['Interior walls', 'Exterior walls', 'Texture finishes'] },
+  'false ceiling': { icon: 'layers', group: 'Painting & Finishes', keywords: ['ceiling', 'lighting', 'cove', 'gypsum', 'finish', 'cove lighting', 'pop', 'ceiling design'], blurb: 'Layered ceilings with concealed lighting for a finished look.', scope: 'Ceiling designs and installation.', jobs: ['Gypsum ceilings', 'Cove lighting', 'Layered designs'] },
+  carpentry: { icon: 'tool', group: 'Furniture & Joinery', keywords: ['furniture', 'wood', 'woodwork', 'joinery', 'custom', 'bespoke', 'storage', 'wardrobe', 'cupboard', 'shelves', 'door'], blurb: 'Made-to-measure wood furniture and storage for your rooms.', scope: 'Furniture, wardrobes and woodwork.', jobs: ['Wardrobes', 'Custom furniture', 'Storage units'] },
+  plumbing: { icon: 'droplet', group: 'Bathrooms & Essential Works', keywords: ['bathroom', 'pipe', 'fitting', 'fixture', 'water', 'leak', 'tap', 'geyser', 'toilet', 'drain', 'leakage', 'sanitary'], blurb: 'Leak-free fittings and fixtures for kitchens and bathrooms.', scope: 'Repairs, fittings and installations.', jobs: ['Leak repairs', 'Taps and fixtures', 'Drains and pipework'] },
+  electrical: { icon: 'zap', group: 'Bathrooms & Essential Works', keywords: ['wiring', 'lighting', 'switch', 'fan', 'power', 'electric', 'fan installation', 'socket', 'light fitting', 'mcb', 'rewiring'], blurb: 'Safe, tidy wiring, switches and lighting.', scope: 'Wiring, lighting and installations.', jobs: ['Wiring and switches', 'Fan and light fitting', 'Power points'] },
 };
 
 export const defaultServiceIcon: IconName = 'tool';
+
+/** True for a name this app can draw. The admin types the icon name, so an unknown one must not crash a tile. */
+export const isIconName = (name: string | null | undefined): name is IconName => !!name && Object.prototype.hasOwnProperty.call(feather, name);
 
 export const FULL_HOME_ID = 'full-home';
 

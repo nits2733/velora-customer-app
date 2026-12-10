@@ -15,8 +15,7 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { resolveConfig, routeIdFor } from '@/content/serviceDetails';
 import { priorityIds, selectedItems, selectedRooms } from '@/utils/projectBrief';
-import { useAsync } from '@/hooks/useAsync';
-import { categoryService } from '@/services/categoryService';
+import { useCategories } from '@/hooks/useCategories';
 import { briefStore, hasProgress, useBrief } from '@/state/briefStore';
 import { colors, screenGutter } from '@/theme';
 import { firstSentences } from '@/utils/solutionBrief';
@@ -28,7 +27,7 @@ import { firstSentences } from '@/utils/solutionBrief';
 export default function ServiceDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
-  const categories = useAsync(categoryService.list);
+  const categories = useCategories();
 
   const list = useMemo(() => categories.data ?? [], [categories.data]);
   const config = useMemo(() => resolveConfig(id, list), [id, list]);

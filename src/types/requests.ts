@@ -83,6 +83,18 @@ export interface Booking {
   cancellationReason: string | null;
   /** The customer flagged this as time-sensitive. It orders the admin queue; it promises no response time. */
   urgent: boolean;
+  /** The design from the live library the customer based this request on, when they chose one. */
+  portfolioItem: InspiredBy | null;
+}
+
+/** What the server embeds about the design a request was inspired by. */
+export interface InspiredBy {
+  id: number;
+  title: string;
+  categoryName: string | null;
+  coverImageUrl: string | null;
+  priceEstimate: number | null;
+  styleTag: string | null;
 }
 
 export interface QuotationLineItem {
@@ -140,12 +152,12 @@ export class ContractError extends Error {
   }
 }
 
-function req<T>(value: T | null | undefined, field: string): T {
+export function req<T>(value: T | null | undefined, field: string): T {
   if (value === null || value === undefined) throw new ContractError(`missing ${field}`);
   return value;
 }
 
-const orNull = <T>(v: T | null | undefined): T | null => v ?? null;
+export const orNull = <T>(v: T | null | undefined): T | null => v ?? null;
 
 function oneOf<T extends string>(record: Record<T, true>, value: string | undefined): T | Unknown {
   return value !== undefined && value in record ? (value as T) : 'UNKNOWN';
@@ -190,6 +202,18 @@ export function parseBooking(dto: Schemas['BookingResponse']): Booking {
     reviewed: dto.reviewed ?? false,
     cancellationReason: orNull(dto.cancellationReason),
     urgent: dto.urgent ?? false,
+    portfolioItem: dto.portfolioItem?.id !== undefined && dto.portfolioItem.title?.trim() ? parseInspiredBy(dto.portfolioItem) : null,
+  };
+}
+
+function parseInspiredBy(dto: Schemas['PortfolioItemSummaryResponse']): InspiredBy {
+  return {
+    id: req(dto.id, 'portfolioItem.id'),
+    title: req(dto.title?.trim(), 'portfolioItem.title'),
+    categoryName: orNull(dto.categoryName?.trim() || null),
+    coverImageUrl: orNull(dto.coverImageUrl?.trim() || null),
+    priceEstimate: dto.priceEstimate && dto.priceEstimate > 0 ? dto.priceEstimate : null,
+    styleTag: orNull(dto.styleTag?.trim() || null),
   };
 }
 

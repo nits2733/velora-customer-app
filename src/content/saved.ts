@@ -20,7 +20,7 @@ export const savedKindLabel: Record<SavedKind, string> = {
   service: 'Services',
 };
 
-export type SavedPath = '/room/design/[id]' | '/item/[id]' | '/aesthetic/[id]' | '/solution/[id]' | '/service/[id]';
+export type SavedPath = '/design/[id]' | '/room/design/[id]' | '/item/[id]' | '/aesthetic/[id]' | '/solution/[id]' | '/service/[id]';
 
 export interface SavedEntry {
   key: string;

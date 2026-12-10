@@ -62,6 +62,12 @@ export const favorites = {
     else at.set(id, Date.now());
     emit(true);
   },
+  /** Takes an item off the list for good, e.g. a design that is no longer published. A no-op when it is not saved. */
+  remove(id: string) {
+    touched.add(id);
+    if (!at.delete(id)) return;
+    emit(true);
+  },
   subscribe(l: () => void) {
     listeners.add(l);
     return () => {

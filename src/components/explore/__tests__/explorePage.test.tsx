@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { renderWithQuery as render } from '@/testing/queryWrapper';
 import { router } from 'expo-router';
 import ExploreScreen from '@/app/(tabs)/explore';
 import ItemDetailScreen from '@/app/item/[id]';
@@ -7,7 +8,7 @@ import { servicesFor } from '@/content/inspirationServices';
 import type { Category } from '@/types/api';
 
 let mockParams: Record<string, string> = {};
-jest.mock('expo-router', () => ({ router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true }, useLocalSearchParams: () => mockParams }));
+jest.mock('expo-router', () => ({ useFocusEffect: () => {}, router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true }, useLocalSearchParams: () => mockParams }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('expo-haptics', () => ({ impactAsync: jest.fn(() => Promise.resolve()), selectionAsync: jest.fn(() => Promise.resolve()), ImpactFeedbackStyle: { Light: 'light' } }));
 jest.mock('expo-linear-gradient', () => ({ LinearGradient: 'LinearGradient' }));
@@ -24,6 +25,14 @@ const categories = [
   { id: 24, name: 'Painting', serviceGroup: 'INDIVIDUAL_SERVICE', description: 'Walls' },
 ] as Category[];
 jest.mock('@/services/categoryService', () => ({ categoryService: { list: jest.fn(() => Promise.resolve(categories)) } }));
+jest.mock('@/services/exploreService', () => ({
+  EXPLORE_PAGE_SIZE: 20,
+  exploreService: {
+    list: jest.fn(() => Promise.resolve({ content: [], page: 0, totalElements: 0, last: true })),
+    styles: jest.fn(() => Promise.resolve([])),
+    get: jest.fn(() => Promise.reject(new Error('not used'))),
+  },
+}));
 
 beforeEach(() => {
   mockParams = {};
@@ -146,9 +155,10 @@ describe('Explore filters', () => {
   it('applies the style chosen in Home’s filter sheet when it arrives', async () => {
     mockParams = { style: 'Japandi', tag: '', apply: '111' };
     await render(<ExploreScreen />);
-    const text = flat();
-    expect(text).toContain('Fluted Oak Study Nook');
-    expect(text).not.toContain('Walnut Dining Hall');
+    // The style goes to the server; no bundled design is shown in place of the answer.
+    const { exploreService } = jest.requireMock('@/services/exploreService');
+    await waitFor(() => expect(exploreService.list).toHaveBeenCalledWith(expect.objectContaining({ styles: ['Japandi'] }), expect.anything()));
+    expect(flat()).not.toContain('Fluted Oak Study Nook');
   });
 });
 

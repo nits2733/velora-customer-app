@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Pressable } from '@/components/ui/Pressable';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { defaultServiceIcon, serviceFlair } from '@/content/home';
-import { FULL_HOME_ID } from '@/content/services';
+import { FULL_HOME_ID, isIconName } from '@/content/services';
 import type { Category } from '@/types/api';
 import { colors, radius, screenGutter, shadow } from '@/theme';
 
@@ -58,7 +58,7 @@ export function ServicesGrid({ services, loading }: Props) {
         id: String(c.id),
         name: c.name,
         subtitle: flair?.subtitle ?? 'Trade service',
-        icon: (flair?.icon ?? defaultServiceIcon) as IconName,
+        icon: isIconName(c.icon) ? c.icon : ((flair?.icon ?? defaultServiceIcon) as IconName),
       };
     }),
   ];

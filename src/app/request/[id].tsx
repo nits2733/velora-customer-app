@@ -215,6 +215,31 @@ function RequestDetailContent() {
               ) : null}
             </View>
 
+            {data.portfolioItem ? (
+              <Pressable
+                style={[styles.card, styles.inspired]}
+                onPress={() => router.push({ pathname: '/design/[id]', params: { id: String(data.portfolioItem!.id) } })}
+                accessibilityRole="button"
+                accessibilityLabel={strings.detail.inspiredByOpen(data.portfolioItem.title)}
+              >
+                {data.portfolioItem.coverImageUrl ? <RemoteImage src={data.portfolioItem.coverImageUrl} width={72} height={72} style={styles.inspiredImg} /> : null}
+                <View style={styles.inspiredCopy}>
+                  <AppText variant="captionStrong" color={colors.inkSoft}>
+                    {strings.detail.inspiredBy}
+                  </AppText>
+                  <AppText variant="bodyStrong" numberOfLines={2}>
+                    {data.portfolioItem.title}
+                  </AppText>
+                  {[data.portfolioItem.categoryName, data.portfolioItem.styleTag].filter(Boolean).length ? (
+                    <AppText variant="caption" color={colors.inkSoft} numberOfLines={1}>
+                      {[data.portfolioItem.categoryName, data.portfolioItem.styleTag].filter(Boolean).join(' · ')}
+                    </AppText>
+                  ) : null}
+                </View>
+                <Feather name="chevron-right" size={18} color={colors.inkMuted} />
+              </Pressable>
+            ) : null}
+
             {data.professional ? (
               <View style={styles.card}>
                 <AppText variant="h3" accessibilityRole="header">
@@ -338,6 +363,9 @@ const styles = StyleSheet.create({
   chip: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.pill },
   card: { marginHorizontal: screenGutter, padding: 16, gap: 12, borderRadius: radius.lg, backgroundColor: colors.surface, ...shadow.card },
   fact: { gap: 2 },
+  inspired: { flexDirection: 'row', alignItems: 'center' },
+  inspiredImg: { width: 72, height: 72, borderRadius: radius.md },
+  inspiredCopy: { flex: 1, gap: 2 },
   photos: { gap: 8 },
   photoRow: { gap: 8 },
   photo: { width: 96, height: 96, borderRadius: radius.md },
