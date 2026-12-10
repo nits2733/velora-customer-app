@@ -1975,6 +1975,10 @@ export interface components {
             materials?: string;
             /** Format: date-time */
             createdAt?: string;
+            /** @description Pins on images[0]; list order is the pin number. Omitted when empty. */
+            hotspots?: components["schemas"]["ExploreHotspot"][];
+            /** @description Omitted when empty. */
+            materialDetails?: components["schemas"]["ExploreMaterialDetail"][];
         };
         PageResponseBookingResponse: {
             content?: components["schemas"]["BookingResponse"][];
@@ -2138,6 +2142,22 @@ export interface components {
         };
         UnregisterDeviceRequest: {
             token: string;
+        };
+        /** @description A pin on the cover photo. x and y are fractions 0..1 from the left and top of the cover image. */
+        ExploreHotspot: {
+            /** Format: double */
+            x?: number;
+            /** Format: double */
+            y?: number;
+            title?: string;
+            body?: string;
+        };
+        ExploreMaterialDetail: {
+            name?: string;
+            finish?: string;
+            description?: string;
+            suitability?: string;
+            alternative?: string;
         };
     };
     responses: never;

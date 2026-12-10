@@ -24,7 +24,27 @@ export interface ExploreDesign {
   createdAt: string | null;
 }
 
+/** A numbered pin on the cover photo. x and y are fractions (0 to 1) from the photo's left and top. */
+export interface DesignPin {
+  x: number;
+  y: number;
+  title: string;
+  body: string | null;
+}
+
+/** What the admin wrote about one material. Every field but the name may be absent. */
+export interface MaterialDetail {
+  name: string;
+  finish: string | null;
+  description: string | null;
+  suitability: string | null;
+  alternative: string | null;
+}
+
 export interface ExploreDesignDetail extends ExploreDesign {
+  /** In pin-number order. Empty when the admin placed none. */
+  hotspots: DesignPin[];
+  materialDetails: MaterialDetail[];
   /** The whole gallery; the first is the cover. */
   images: string[];
   description: string | null;
@@ -66,6 +86,16 @@ export function parseExploreDesignDetail(dto: Schemas['ExploreDesignDetailRespon
   const images = (dto.images ?? []).map((u) => u.trim()).filter(Boolean);
   return {
     ...base,
+    hotspots: (dto.hotspots ?? []).flatMap((h) => {
+      const title = clean(h.title);
+      const inRange = (n: number | undefined): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 1;
+      // A pin without a title or with a position off the photo cannot be shown honestly, so it is left out.
+      return title && inRange(h.x) && inRange(h.y) ? [{ x: h.x, y: h.y, title, body: clean(h.body) }] : [];
+    }),
+    materialDetails: (dto.materialDetails ?? []).flatMap((m) => {
+      const name = clean(m.name);
+      return name ? [{ name, finish: clean(m.finish), description: clean(m.description), suitability: clean(m.suitability), alternative: clean(m.alternative) }] : [];
+    }),
     images: images.length ? images : base.coverImageUrl ? [base.coverImageUrl] : [],
     description: clean(dto.description),
     areaSqft: positive(dto.areaSqft),
