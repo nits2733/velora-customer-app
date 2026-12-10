@@ -61,11 +61,11 @@ export function useCategories(): CategoriesState {
 /** Marks the catalogue stale so the next screen to use it fetches again; for flows that know the catalogue just changed. */
 export function useInvalidateCatalogue() {
   const client = useQueryClient();
-  return useCallback(() => Promise.all([client.invalidateQueries({ queryKey: categoryKeys.all }), client.invalidateQueries({ queryKey: ['explore'] })]), [client]);
+  return useCallback(() => Promise.all([client.invalidateQueries({ queryKey: categoryKeys.all }), client.invalidateQueries({ queryKey: ['explore'] }), client.invalidateQueries({ queryKey: ['offers'] })]), [client]);
 }
 
 /** What the catalogue shows customers: the categories and everything the Explore endpoints serve. */
-const CATALOGUE_KEYS = [categoryKeys.all, ['explore'] as const];
+const CATALOGUE_KEYS = [categoryKeys.all, ['explore'] as const, ['offers'] as const];
 
 /**
  * Tab screens stay mounted, so they would otherwise keep a stale catalogue until the app is backgrounded. When the
